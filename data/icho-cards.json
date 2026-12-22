@@ -1,0 +1,2301 @@
+[
+  {
+    "id": "c-1.2.7-1",
+    "moduleCode": "1.2.7 · Q1",
+    "prompt": "A student proposes the quantum number set (n = 3, l = 3, m_l = 0, m_s = +½) for an electron in a potassium atom. Build this state, judge whether it is Allowed or Forbidden, and give the orbital count (n²) and electron capacity (2n²) of the n = 3 shell.",
+    "keyEquations": [
+      "0 ≤ l ≤ n − 1",
+      "−l ≤ m_l ≤ +l",
+      "Orbitals = n²",
+      "Max e⁻ = 2n²"
+    ],
+    "expectedAnswer": {
+      "n": 3,
+      "l": 3,
+      "ml": 0,
+      "allowed": false,
+      "orbCap": 9,
+      "eCap": 18
+    },
+    "solutionSteps": [
+      "The angular momentum quantum number must satisfy 0 ≤ l ≤ n − 1.",
+      "For n = 3, allowed l values are 0 (3s), 1 (3p), and 2 (3d). Therefore l = 3 is FORBIDDEN.",
+      "The n = 3 shell contains n² = 9 orbitals holding at most 2n² = 18 electrons."
+    ],
+    "lessonTakeaway": "Always check l < n before checking m_l or m_s."
+  },
+  {
+    "id": "c-1.3.1-1",
+    "moduleCode": "1.3.1 · Q1",
+    "prompt": "A neutron-deficient nuclide has a neutral atomic mass difference ΔM = 0.80 MeV to its daughter (Z−1). Is positron emission (β⁺) Allowed or Blocked (< 1.022 MeV)? Which competing mode IS allowed?",
+    "keyEquations": [
+      "β⁺ gate: ΔM ≥ 2m_e c² = 1.022 MeV",
+      "EC gate: ΔM > 0"
+    ],
+    "expectedAnswer": {
+      "mode": "EC",
+      "gate": "blocked"
+    },
+    "solutionSteps": [
+      "Neutral atomic mass difference ΔM = 0.80 MeV is LESS than 2m_e c² = 1.022 MeV.",
+      "Therefore β⁺ emission is strictly BLOCKED (energetically forbidden).",
+      "Electron capture (EC) requires only ΔM > 0 (plus tiny binding energy), so EC is allowed."
+    ],
+    "lessonTakeaway": "Between 0 and 1.022 MeV, ONLY electron capture (EC) can convert a proton into a neutron."
+  },
+  {
+    "id": "c-1.1.1-1",
+    "moduleCode": "1.1.1 · Q1",
+    "prompt": "Construct the ion ⁵⁶Fe³⁺ (Z = 26, N = 30) using the Nuclide Counter and verify its electron count.",
+    "keyEquations": [
+      "A = Z + N",
+      "q = Z − e⁻"
+    ],
+    "expectedAnswer": {
+      "Z": 26,
+      "N": 30,
+      "e": 23
+    },
+    "solutionSteps": [
+      "Iron always has Z = 26 protons. Mass number A = 56 gives N = 56 − 26 = 30 neutrons.",
+      "Charge +3 means 3 fewer electrons than protons: e⁻ = 26 − 3 = 23."
+    ],
+    "lessonTakeaway": "Protons fix the element; electrons fix the charge."
+  },
+  {
+    "id": "c-1.1.2-1",
+    "moduleCode": "1.1.2 · Q1",
+    "prompt": "An unknown monohalogenated organic compound shows an M : M+2 ratio of roughly 3 : 1 in its mass spectrum. Set the Cl and Br counts.",
+    "keyEquations": [
+      "³⁵Cl:³⁷Cl = 75.8 : 24.2 ≈ 3:1",
+      "⁷⁹Br:⁸¹Br = 50.7 : 49.3 ≈ 1:1"
+    ],
+    "expectedAnswer": {
+      "cl": 1,
+      "br": 0
+    },
+    "solutionSteps": [
+      "A 3:1 M:M+2 ratio is the unmistakable fingerprint of a single chlorine atom (75.8:24.2).",
+      "Bromine produces a ~1:1 doublet (50.7:49.3)."
+    ],
+    "lessonTakeaway": "Memorize Cl = 3:1, Br = 1:1, Cl₂ = 9:6:1, Br₂ = 1:2:1."
+  },
+  {
+    "id": "c-1.2.1-1",
+    "moduleCode": "1.2.1 · Q2",
+    "prompt": "Select the transition for He⁺ (Z = 2) from n₂ = 3 down to n₁ = 2 and identify its wavelength λ in nm (H Balmer-α is 656 nm).",
+    "keyEquations": [
+      "ΔE = 13.6 Z² (1/n₁² − 1/n₂²) eV",
+      "λ = 1240 / ΔE (nm)"
+    ],
+    "expectedAnswer": {
+      "species": "He+",
+      "n2": 3,
+      "n1": 2,
+      "num": 164
+    },
+    "solutionSteps": [
+      "Hydrogen-like energy scales as Z². For He⁺, Z² = 4.",
+      "ΔE(He⁺) = 4 × ΔE(H) = 4 × 1.89 eV = 7.56 eV.",
+      "λ = 1240 / 7.56 ≈ 164 nm (UV region, 4× shorter than H Balmer-α)."
+    ],
+    "lessonTakeaway": "Always square Z for He⁺ (×4) and Li²⁺ (×9)."
+  },
+  {
+    "id": "c-1.2.2-1",
+    "moduleCode": "1.2.2 · Q1",
+    "prompt": "How many radial nodes and angular nodes does a 2s orbital have?",
+    "keyEquations": [
+      "Radial nodes = n − l − 1",
+      "Angular nodes = l",
+      "Total = n − 1"
+    ],
+    "expectedAnswer": {
+      "radial": 1,
+      "angular": 0
+    },
+    "solutionSteps": [
+      "For 2s, n = 2 and l = 0.",
+      "Radial nodes = 2 − 0 − 1 = 1; angular nodes = l = 0."
+    ],
+    "lessonTakeaway": "The 2s inner lobe inside r = 2a₀ gives it core penetration below 2p."
+  },
+  {
+    "id": "c-1.2.3-1",
+    "moduleCode": "1.2.3 · Q1",
+    "prompt": "Two 2p orbitals approach side-on (parallel axes) with matching phases on each side. Select the bond symmetry and confirm whether lobe colors represent electric charge.",
+    "keyEquations": [
+      "σ: head-on",
+      "π: side-on",
+      "Lobe sign = ψ phase"
+    ],
+    "expectedAnswer": {
+      "sym": "pi",
+      "phaseNote": true
+    },
+    "solutionSteps": [
+      "Side-on parallel overlap forms a π bond with a nodal plane containing the internuclear axis.",
+      "Same-phase overlap is constructive (bonding); signs indicate ψ phase, never charge."
+    ],
+    "lessonTakeaway": "Bonding = same wavefunction phase overlap, not opposite-charge attraction."
+  },
+  {
+    "id": "c-1.2.4-1",
+    "moduleCode": "1.2.4 · Q1",
+    "prompt": "Assign all 5 d-orbitals into the Upper (e_g) and Lower (t_2g) energy shelves for an Octahedral (O_h) crystal field.",
+    "keyEquations": [
+      "e_g: +0.6 Δ_o (2 orbitals)",
+      "t_2g: −0.4 Δ_o (3 orbitals)"
+    ],
+    "expectedAnswer": {
+      "geom": "Oh",
+      "upper": [
+        "dz2",
+        "dx2y2"
+      ]
+    },
+    "solutionSteps": [
+      "In O_h, ligands approach along the ±x, ±y, ±z axes.",
+      "d_z² and d_x²−y² point straight at ligands → raised to e_g (+0.6 Δ_o).",
+      "d_xy, d_xz, d_yz lie between axes → stabilized to t_2g (−0.4 Δ_o)."
+    ],
+    "lessonTakeaway": "Barycentre check: 2(+0.6) + 3(−0.4) = 0.00 Δ_o."
+  },
+  {
+    "id": "c-1.2.5-1",
+    "moduleCode": "1.2.5 · Q1",
+    "prompt": "If you halve the length L of a 1D quantum box (L → L/2), how does the energy E_n change, and how do consecutive levels behave as n grows?",
+    "keyEquations": [
+      "E_n = n²h² / (8mL²)",
+      "Internal nodes = n − 1"
+    ],
+    "expectedAnswer": {
+      "factor": "×4",
+      "trend": "Widens (∝n²)"
+    },
+    "solutionSteps": [
+      "E_n ∝ 1/L², so halving L multiplies E_n by 1/(0.5)² = ×4.",
+      "Levels space out as 1, 4, 9, 16… (widens with n)."
+    ],
+    "lessonTakeaway": "Tighter confinement = much higher kinetic energy (∝ 1/L²)."
+  },
+  {
+    "id": "c-1.2.6-1",
+    "moduleCode": "1.2.6 · Q1",
+    "prompt": "What percentage of the time is a hydrogen 1s electron found closer to the nucleus than r = a₀?",
+    "keyEquations": [
+      "P(r) = 4(r²/a₀³)e^(−2r/a₀)",
+      "∫₀ᵃ⁰ P(r)dr = 1 − 5e⁻²"
+    ],
+    "expectedAnswer": {
+      "num": 32.3,
+      "probChoice": "shell"
+    },
+    "solutionSteps": [
+      "Integrating P(r) = 4r²e⁻²ʳ from 0 to 1 gives 1 − 5e⁻² ≈ 0.323 = 32.3%.",
+      "The remaining 67.7% lies outside r = a₀."
+    ],
+    "lessonTakeaway": "At r = 0, |ψ|² is maximum, while P(r) = 4πr²|ψ|² = 0."
+  },
+  {
+    "id": "c-1.2.8-1",
+    "moduleCode": "1.2.8 · Q1",
+    "prompt": "Light below the threshold frequency (ν < ν₀) shines on zinc. If you triple the light intensity (3×), what happens to ejected photoelectrons?",
+    "keyEquations": [
+      "K_max = hν − Φ",
+      "ν₀ = Φ / h"
+    ],
+    "expectedAnswer": {
+      "factor": "Blocked (0 e⁻)"
+    },
+    "solutionSteps": [
+      "Photoelectric emission is a 1-photon : 1-electron quantum event.",
+      "Since hν < Φ, tripling intensity yields 3× more low-energy photons—still 0 e⁻ ejected."
+    ],
+    "lessonTakeaway": "Frequency controls K_max; intensity controls current only when ν ≥ ν₀."
+  },
+  {
+    "id": "c-1.2.9-1",
+    "moduleCode": "1.2.9 · Q1",
+    "prompt": "You squeeze an electron through a slit half as wide (Δx → Δx/2). What happens to its minimum momentum uncertainty Δp?",
+    "keyEquations": [
+      "Δx · Δp ≥ ℏ / 2",
+      "Δv = Δp / m"
+    ],
+    "expectedAnswer": {
+      "factor": "↑ Δp / ↑ Δv"
+    },
+    "solutionSteps": [
+      "From Δx·Δp ≥ ℏ/2, halving Δx at least doubles Δp (and Δv = Δp/m)."
+    ],
+    "lessonTakeaway": "Uncertainty is intrinsic wavepacket duality, not instrument error."
+  },
+  {
+    "id": "c-1.3.2-1",
+    "moduleCode": "1.3.2 · Q1",
+    "prompt": "Exactly 4.5 half-lives (4.5 t½) elapse for a radioactive sample. What exact percentage remains?",
+    "keyEquations": [
+      "N(t)/N₀ = (½)^(t/t½)",
+      "t½ = ln(2)/k"
+    ],
+    "expectedAnswer": {
+      "num": 4.42
+    },
+    "solutionSteps": [
+      "Exact fraction = (0.5)^4.5 = 0.04419 = 4.42% remaining (95.58% decayed)."
+    ],
+    "lessonTakeaway": "Never linearly interpolate an exponential half-life curve."
+  },
+  {
+    "id": "c-1.3.3-1",
+    "moduleCode": "1.3.3 · Q1",
+    "prompt": "Calculate Δm in ⁶⁰Co → ⁶⁰Ni + β⁻ + ν̄ using neutral atomic masses. Should you subtract m_e a second time?",
+    "keyEquations": [
+      "Q = [m_atom(parent) − m_atom(daughter)] c²"
+    ],
+    "expectedAnswer": {
+      "factor": "No change"
+    },
+    "solutionSteps": [
+      "Neutral ⁶⁰Co has 27 e⁻; neutral ⁶⁰Ni has 28 e⁻ (the 27 original + 1 emitted β⁻).",
+      "Therefore Δm = m_atom(⁶⁰Co) − m_atom(⁶⁰Ni) directly."
+    ],
+    "lessonTakeaway": "Neutral masses cancel m_e in β⁻, NOT in β⁺ (which costs 2m_e)."
+  },
+  {
+    "id": "c-1.3.4-1",
+    "moduleCode": "1.3.4 · Q1",
+    "prompt": "Classify uranium-238 (²³⁸U) with respect to thermal neutrons in a reactor.",
+    "keyEquations": [
+      "²³⁸U + n⁰ → ²³⁹U → ²³⁹Np → ²³⁹Pu"
+    ],
+    "expectedAnswer": {
+      "nuclearClass": "Fertile"
+    },
+    "solutionSteps": [
+      "²³⁸U captures a thermal neutron and undergoes two β⁻ decays to breed fissile ²³⁹Pu."
+    ],
+    "lessonTakeaway": "Natural uranium is 99.28% fertile ²³⁸U and only 0.72% fissile ²³⁵U."
+  },
+  {
+    "id": "c-2.1.2-1",
+    "moduleCode": "2.1.2 · Q1",
+    "prompt": "In SF₄ (SN = 5, 1 lone pair), where does the lone pair sit, what is the molecular shape, and is SF₄ polar?",
+    "keyEquations": [
+      "Equatorial: 2×90°",
+      "Axial: 3×90°"
+    ],
+    "expectedAnswer": {
+      "sn": 5,
+      "lp": 1,
+      "pos": "Equatorial",
+      "shape": "Seesaw",
+      "polar": "Polar"
+    },
+    "solutionSteps": [
+      "Equatorial placement minimizes 90° lone-pair–bond-pair repulsions (2 vs 3).",
+      "Molecular shape is Seesaw; axial S–F dipoles cancel, leaving a net equatorial dipole (Polar)."
+    ],
+    "lessonTakeaway": "In TBP (SN = 5), lone pairs ALWAYS occupy equatorial positions."
+  },
+  {
+    "id": "c-2.4.2-1",
+    "moduleCode": "2.4.2 · Q1",
+    "prompt": "For N₂ (strong s–p mixing), what is the bond order of N₂⁺ and which orbital loses the electron upon ionization?",
+    "keyEquations": [
+      "BO = (n_b − n_a)/2",
+      "N₂: ... (π₂ₚ)⁴ (σ₂ₚ)²"
+    ],
+    "expectedAnswer": {
+      "mixing": "strong",
+      "bo": 2.5,
+      "unpaired": 1,
+      "mag": "Paramagnetic"
+    },
+    "solutionSteps": [
+      "N₂ has 10 valence e⁻: σ₂ₛ² σ*₂ₛ² π₂ₚ⁴ σ₂ₚ² (BO = 3.0).",
+      "Ionization removes one σ₂ₚ electron → BO = 2.5, 1 unpaired e⁻ (Paramagnetic)."
+    ],
+    "lessonTakeaway": "Use s–p mixing (π₂ₚ below σ₂ₚ) for B₂, C₂, N₂, N₂⁺, NO."
+  },
+  {
+    "id": "c-3.1.1-1",
+    "moduleCode": "3.1.1 · Q1",
+    "prompt": "Balance the combustion/oxidation equation using the interactive coefficient steppers: Fe + O₂ → Fe₂O₃.",
+    "keyEquations": [
+      "Conservation of atoms: LHS = RHS"
+    ],
+    "expectedAnswer": {
+      "coeffs": [
+        4,
+        3,
+        2
+      ],
+      "eqParts": [
+        "Fe",
+        "O₂",
+        "Fe₂O₃"
+      ],
+      "splitIdx": 2
+    },
+    "solutionSteps": [
+      "Balance oxygen first with LCM(2,3) = 6 → 3 O₂ and 2 Fe₂O₃.",
+      "Then balance iron → 4 Fe."
+    ],
+    "lessonTakeaway": "Always verify every atom count on both sides."
+  },
+  {
+    "id": "c-3.1.6-1",
+    "moduleCode": "3.1.6 · Q1",
+    "prompt": "A 25.0 mL aliquot is pipetted from a 250.0 mL volumetric flask and contains 0.0020 mol analyte. Select the aliquot scale factor and calculate total moles in the original 250.0 mL flask.",
+    "keyEquations": [
+      "n_total = n_aliquot × (V_flask / V_aliquot)"
+    ],
+    "expectedAnswer": {
+      "scale": "×10",
+      "num": 0.02
+    },
+    "solutionSteps": [
+      "Scale factor = 250.0 / 25.0 = ×10.",
+      "n_total = 0.0020 mol × 10 = 0.020 mol."
+    ],
+    "lessonTakeaway": "Always multiply aliquot moles by V_flask / V_aliquot."
+  },
+  {
+    "id": "c-4.4-1",
+    "moduleCode": "4.4 · Q1",
+    "prompt": "Select the primary reason the first ionization energy (IE₁) of oxygen is LOWER than nitrogen despite oxygen having a higher nuclear charge Z.",
+    "keyEquations": [
+      "N: 1s²2s²2p³ (↑ ↑ ↑)",
+      "O: 1s²2s²2p⁴ (↑↓ ↑ ↑)"
+    ],
+    "expectedAnswer": {
+      "dipReason": "Half-filled p pairing repulsion (N→O)"
+    },
+    "solutionSteps": [
+      "Nitrogen has three unpaired 2p³ electrons (half-filled exchange stability).",
+      "Oxygen places a 4th electron in an occupied 2p orbital, introducing pairing repulsion that lowers IE₁."
+    ],
+    "lessonTakeaway": "Period 2 IE₁ dips: Be→B (2s→2p) and N→O (2p⁴ pairing repulsion)."
+  },
+  {
+    "id": "u01-111-q1",
+    "unit": "Unit 01",
+    "moduleCode": "1.1.1 · Q1",
+    "title": "Counting of Nucleons, Ions & Nuclides (Q1/5)",
+    "isBeyondSyllabus": false,
+    "prompt": "For $^{40}_{20}\\text{Ca}^{2+}$, give the neutron number $N$ and the number of electrons.",
+    "question": "For $^{40}_{20}\\text{Ca}^{2+}$, give the neutron number $N$ and the number of electrons.",
+    "prerequisitesHint": "$Z$ = protons (element identity), $A = Z + N$ = total nucleons, and $e^- = Z - q$. Ionization changes only the electron cloud.",
+    "markScheme": [
+      "N = 40 - 20 = 20 neutrons; electrons = 20 - 2 = 18."
+    ],
+    "workedSolution": "$N = A - Z = 40 - 20 = 20$; electrons $= Z - q = 20 - 2 = 18$.",
+    "trapMisconception": "Subtracting or adding the ionic charge to $N$ or $A$, or confusing isotopes (same $Z$), isobars (same $A$), and isotones (same $N$).",
+    "trapWhy": "Charge lives solely in the electron cloud; nuclear $Z$ and $A$ are untouched by ionization. In $^{40}\\text{Ca}^{2+}$, subtracting 2 from $N$ accidentally gives 18 (the electron count), masking the error.",
+    "tldr": "Charge changes electrons only (e = Z - q); same Z = isotope, same A = isobar, same N = isotone.",
+    "lessonCore": "Every nuclide is fixed by $Z$ (protons, setting the element) and $N$ (neutrons), with mass number $A = Z + N$. Ions gain or lose electrons without altering the nucleus.",
+    "keyEquations": [
+      "A = Z + N",
+      "e^- = Z - q"
+    ],
+    "connections": [
+      {
+        "label": "1.1.2 · Isotopes",
+        "targetId": "u01-112-q1"
+      },
+      {
+        "label": "1.3.1 · Radioactivity",
+        "targetId": "u01-131-q1"
+      }
+    ]
+  },
+  {
+    "id": "u01-111-q2",
+    "unit": "Unit 01",
+    "moduleCode": "1.1.1 · Q2",
+    "title": "Counting of Nucleons, Ions & Nuclides (Q2/5)",
+    "isBeyondSyllabus": false,
+    "prompt": "A handout lists $^{56}_{26}\\text{Fe}^{2+}$, $^{56}_{27}\\text{Fe}$, $^{14}_{7}\\text{N}$, and $^{14}_{7}\\text{N}^{3-}$. Which entry contradicts itself and why? Give $N$ and $e^-$ for the three valid entries.",
+    "question": "A handout lists $^{56}_{26}\\text{Fe}^{2+}$, $^{56}_{27}\\text{Fe}$, $^{14}_{7}\\text{N}$, and $^{14}_{7}\\text{N}^{3-}$. Which entry contradicts itself and why? Give $N$ and $e^-$ for the three valid entries.",
+    "prerequisitesHint": "$Z$ = protons (element identity), $A = Z + N$ = total nucleons, and $e^- = Z - q$. Ionization changes only the electron cloud.",
+    "markScheme": [
+      "56_27Fe contradicts itself (Z = 27 is Co, not Fe). Valid: Fe2+ (N=30, e=24), N (N=7, e=7), N3- (N=7, e=10)."
+    ],
+    "workedSolution": "$^{56}_{27}\\text{Fe}$ is impossible because $Z=27$ is cobalt, not iron (likely from copying $A=56$ and misreading $Z$). Valid entries: $^{56}_{26}\\text{Fe}^{2+}$ ($N=30, e^-=24$), $^{14}_{7}\\text{N}$ ($N=7, e^-=7$), $^{14}_{7}\\text{N}^{3-}$ ($N=7, e^-=10$).",
+    "trapMisconception": "Subtracting or adding the ionic charge to $N$ or $A$, or confusing isotopes (same $Z$), isobars (same $A$), and isotones (same $N$).",
+    "trapWhy": "Charge lives solely in the electron cloud; nuclear $Z$ and $A$ are untouched by ionization. In $^{40}\\text{Ca}^{2+}$, subtracting 2 from $N$ accidentally gives 18 (the electron count), masking the error.",
+    "tldr": "Charge changes electrons only (e = Z - q); same Z = isotope, same A = isobar, same N = isotone.",
+    "lessonCore": "Every nuclide is fixed by $Z$ (protons, setting the element) and $N$ (neutrons), with mass number $A = Z + N$. Ions gain or lose electrons without altering the nucleus.",
+    "keyEquations": [
+      "A = Z + N",
+      "e^- = Z - q"
+    ],
+    "connections": [
+      {
+        "label": "1.1.2 · Isotopes",
+        "targetId": "u01-112-q1"
+      },
+      {
+        "label": "1.3.1 · Radioactivity",
+        "targetId": "u01-131-q1"
+      }
+    ]
+  },
+  {
+    "id": "u01-111-q3",
+    "unit": "Unit 01",
+    "moduleCode": "1.1.1 · Q3",
+    "title": "Counting of Nucleons, Ions & Nuclides (Q3/5)",
+    "isBeyondSyllabus": false,
+    "prompt": "Does $^{35}_{17}\\text{Cl}^-$ have the same neutron count as $^{35}_{17}\\text{Cl}$? How many electrons does $^{238}_{92}\\text{U}^{4+}$ have?",
+    "question": "Does $^{35}_{17}\\text{Cl}^-$ have the same neutron count as $^{35}_{17}\\text{Cl}$? How many electrons does $^{238}_{92}\\text{U}^{4+}$ have?",
+    "prerequisitesHint": "$Z$ = protons (element identity), $A = Z + N$ = total nucleons, and $e^- = Z - q$. Ionization changes only the electron cloud.",
+    "markScheme": [
+      "Yes, both have N = 18 neutrons; 238_92U4+ has 92 - 4 = 88 electrons (N = 146)."
+    ],
+    "workedSolution": "**Yes**: $N = 35 - 17 = 18$ in both (the $-1$ charge adds one electron, from 17 to 18). $^{238}_{92}\\text{U}^{4+}$ has $92 - 4 = 88$ electrons ($N = 146$).",
+    "trapMisconception": "Subtracting or adding the ionic charge to $N$ or $A$, or confusing isotopes (same $Z$), isobars (same $A$), and isotones (same $N$).",
+    "trapWhy": "Charge lives solely in the electron cloud; nuclear $Z$ and $A$ are untouched by ionization. In $^{40}\\text{Ca}^{2+}$, subtracting 2 from $N$ accidentally gives 18 (the electron count), masking the error.",
+    "tldr": "Charge changes electrons only (e = Z - q); same Z = isotope, same A = isobar, same N = isotone.",
+    "lessonCore": "Every nuclide is fixed by $Z$ (protons, setting the element) and $N$ (neutrons), with mass number $A = Z + N$. Ions gain or lose electrons without altering the nucleus.",
+    "keyEquations": [
+      "A = Z + N",
+      "e^- = Z - q"
+    ],
+    "connections": [
+      {
+        "label": "1.1.2 · Isotopes",
+        "targetId": "u01-112-q1"
+      },
+      {
+        "label": "1.3.1 · Radioactivity",
+        "targetId": "u01-131-q1"
+      }
+    ]
+  },
+  {
+    "id": "u01-111-q4",
+    "unit": "Unit 01",
+    "moduleCode": "1.1.1 · Q4",
+    "title": "Counting of Nucleons, Ions & Nuclides (Q4/5)",
+    "isBeyondSyllabus": false,
+    "prompt": "Is $^{1}_{1}\\text{H}^+$ (a bare proton) an isotope of hydrogen?",
+    "question": "Is $^{1}_{1}\\text{H}^+$ (a bare proton) an isotope of hydrogen?",
+    "prerequisitesHint": "$Z$ = protons (element identity), $A = Z + N$ = total nucleons, and $e^- = Z - q$. Ionization changes only the electron cloud.",
+    "markScheme": [
+      "Yes, same Z = 1 and A = 1; isotopes are defined by the nucleus, not charge state."
+    ],
+    "workedSolution": "**Yes**: $^{1}_{1}\\text{H}^+$ has the same $Z=1$ and $A=1$ as $^{1}_{1}\\text{H}$, just in a $+1$ charge state.",
+    "trapMisconception": "Subtracting or adding the ionic charge to $N$ or $A$, or confusing isotopes (same $Z$), isobars (same $A$), and isotones (same $N$).",
+    "trapWhy": "Charge lives solely in the electron cloud; nuclear $Z$ and $A$ are untouched by ionization. In $^{40}\\text{Ca}^{2+}$, subtracting 2 from $N$ accidentally gives 18 (the electron count), masking the error.",
+    "tldr": "Charge changes electrons only (e = Z - q); same Z = isotope, same A = isobar, same N = isotone.",
+    "lessonCore": "Every nuclide is fixed by $Z$ (protons, setting the element) and $N$ (neutrons), with mass number $A = Z + N$. Ions gain or lose electrons without altering the nucleus.",
+    "keyEquations": [
+      "A = Z + N",
+      "e^- = Z - q"
+    ],
+    "connections": [
+      {
+        "label": "1.1.2 · Isotopes",
+        "targetId": "u01-112-q1"
+      },
+      {
+        "label": "1.3.1 · Radioactivity",
+        "targetId": "u01-131-q1"
+      }
+    ]
+  },
+  {
+    "id": "u01-111-q5",
+    "unit": "Unit 01",
+    "moduleCode": "1.1.1 · Q5",
+    "title": "Counting of Nucleons, Ions & Nuclides (Q5/5)",
+    "isBeyondSyllabus": false,
+    "prompt": "Why are $^{14}_{6}\\text{C}$ and $^{14}_{7}\\text{N}$ isobars rather than isotopes, and give an isotone of $^{13}_{6}\\text{C}$.",
+    "question": "Why are $^{14}_{6}\\text{C}$ and $^{14}_{7}\\text{N}$ isobars rather than isotopes, and give an isotone of $^{13}_{6}\\text{C}$.",
+    "prerequisitesHint": "$Z$ = protons (element identity), $A = Z + N$ = total nucleons, and $e^- = Z - q$. Ionization changes only the electron cloud.",
+    "markScheme": [
+      "14C and 14N share A = 14 but have different Z (6 vs 7), so they are isobars. An isotone of 13C (N = 7) is 14N or 15O."
+    ],
+    "workedSolution": "$^{14}_{6}\\text{C}$ and $^{14}_{7}\\text{N}$ have the same $A=14$ but different $Z$, making them **isobars**. $^{13}_{6}\\text{C}$ has $N = 13 - 6 = 7$ neutrons, so any nuclide with $N=7$ and $Z \\ne 6$ (such as $^{14}_{7}\\text{N}$ or $^{15}_{8}\\text{O}$) is an **isotone**.",
+    "trapMisconception": "Subtracting or adding the ionic charge to $N$ or $A$, or confusing isotopes (same $Z$), isobars (same $A$), and isotones (same $N$).",
+    "trapWhy": "Charge lives solely in the electron cloud; nuclear $Z$ and $A$ are untouched by ionization. In $^{40}\\text{Ca}^{2+}$, subtracting 2 from $N$ accidentally gives 18 (the electron count), masking the error.",
+    "tldr": "Charge changes electrons only (e = Z - q); same Z = isotope, same A = isobar, same N = isotone.",
+    "lessonCore": "Every nuclide is fixed by $Z$ (protons, setting the element) and $N$ (neutrons), with mass number $A = Z + N$. Ions gain or lose electrons without altering the nucleus.",
+    "keyEquations": [
+      "A = Z + N",
+      "e^- = Z - q"
+    ],
+    "connections": [
+      {
+        "label": "1.1.2 · Isotopes",
+        "targetId": "u01-112-q1"
+      },
+      {
+        "label": "1.3.1 · Radioactivity",
+        "targetId": "u01-131-q1"
+      }
+    ]
+  },
+  {
+    "id": "u01-112-q1",
+    "unit": "Unit 01",
+    "moduleCode": "1.1.2 · Q1",
+    "title": "Isotopes, Relative Atomic Mass & MS Patterns (Q1/5)",
+    "isBeyondSyllabus": false,
+    "prompt": "Boron is $19.9\\%\\ ^{10}\\text{B}$ ($10.0129\\text{ u}$) and $80.1\\%\\ ^{11}\\text{B}$ ($11.0093\\text{ u}$). Calculate $A_r$.",
+    "question": "Boron is $19.9\\%\\ ^{10}\\text{B}$ ($10.0129\\text{ u}$) and $80.1\\%\\ ^{11}\\text{B}$ ($11.0093\\text{ u}$). Calculate $A_r$.",
+    "prerequisitesHint": "Convert percentages to fractions for $A_r = \\sum f_i m_i$. For halogens, expand $(a+b)^n$ with $\\text{Cl} \\approx 3:1$ ($^{35}\\text{Cl}:^{37}\\text{Cl}$) and $\\text{Br} \\approx 1:1$ ($^{79}\\text{Br}:^{81}\\text{Br}$).",
+    "markScheme": [
+      "Ar = 0.199(10.0129) + 0.801(11.0093) = 10.81 (4 s.f.)."
+    ],
+    "workedSolution": "$A_r = 0.199(10.0129) + 0.801(11.0093) = 1.9926 + 8.8184 = 10.811 \\approx 10.81$.",
+    "trapMisconception": "Counting the number of MS peaks as the number of halogen atoms, using $0.242$ once for $M+4$, or averaging isotope masses $50:50$.",
+    "trapWhy": "An $n$-halogen cluster has $n+1$ peaks (two peaks means $1$ halogen, three means $2$). $M+4$ requires two independent $^{37}\\text{Cl}$ substitutions, so the probability is squared.",
+    "tldr": "n halogens give n+1 MS peaks; Cl ~ 3:1, Br ~ 1:1; Ar is an abundance-weighted mean, never a 50:50 average.",
+    "lessonCore": "Isotopes share $Z$ and chemical identity but differ in $N$ and mass. Tabulated atomic weights reflect natural fractional abundances, while mass spectrometry resolves individual isotopologues via binomial peak clusters.",
+    "keyEquations": [
+      "A_r = \\sum_i f_i m_i",
+      "(a + b)^n \\text{ for } n \\text{ halogens}"
+    ],
+    "connections": [
+      {
+        "label": "1.1.1 · Nucleons",
+        "targetId": "u01-111-q1"
+      },
+      {
+        "label": "1.3.2 · Decay Rates",
+        "targetId": "u01-132-q1"
+      }
+    ]
+  },
+  {
+    "id": "u01-112-q2",
+    "unit": "Unit 01",
+    "moduleCode": "1.1.2 · Q2",
+    "title": "Isotopes, Relative Atomic Mass & MS Patterns (Q2/5)",
+    "isBeyondSyllabus": false,
+    "prompt": "A mass spectrum of $\\text{CH}_3\\text{Cl}$ shows $M$ and $M+2$ peaks in a $3:1$ ratio. How many $\\text{Cl}$ atoms are present, and what pattern would two $\\text{Cl}$ atoms give?",
+    "question": "A mass spectrum of $\\text{CH}_3\\text{Cl}$ shows $M$ and $M+2$ peaks in a $3:1$ ratio. How many $\\text{Cl}$ atoms are present, and what pattern would two $\\text{Cl}$ atoms give?",
+    "prerequisitesHint": "Convert percentages to fractions for $A_r = \\sum f_i m_i$. For halogens, expand $(a+b)^n$ with $\\text{Cl} \\approx 3:1$ ($^{35}\\text{Cl}:^{37}\\text{Cl}$) and $\\text{Br} \\approx 1:1$ ($^{79}\\text{Br}:^{81}\\text{Br}$).",
+    "markScheme": [
+      "1 Cl atom (75.8:24.2 ~ 3:1). Two Cl atoms give M : M+2 : M+4 = 9 : 6 : 1 (approx 100 : 64 : 10)."
+    ],
+    "workedSolution": "**One chlorine** ($75.8:24.2 \\approx 3:1$). Two chlorines expand $(3+1)^2$ to give **three peaks** ($M, M+2, M+4$) in ratio **$9:6:1$**.",
+    "trapMisconception": "Counting the number of MS peaks as the number of halogen atoms, using $0.242$ once for $M+4$, or averaging isotope masses $50:50$.",
+    "trapWhy": "An $n$-halogen cluster has $n+1$ peaks (two peaks means $1$ halogen, three means $2$). $M+4$ requires two independent $^{37}\\text{Cl}$ substitutions, so the probability is squared.",
+    "tldr": "n halogens give n+1 MS peaks; Cl ~ 3:1, Br ~ 1:1; Ar is an abundance-weighted mean, never a 50:50 average.",
+    "lessonCore": "Isotopes share $Z$ and chemical identity but differ in $N$ and mass. Tabulated atomic weights reflect natural fractional abundances, while mass spectrometry resolves individual isotopologues via binomial peak clusters.",
+    "keyEquations": [
+      "A_r = \\sum_i f_i m_i",
+      "(a + b)^n \\text{ for } n \\text{ halogens}"
+    ],
+    "connections": [
+      {
+        "label": "1.1.1 · Nucleons",
+        "targetId": "u01-111-q1"
+      },
+      {
+        "label": "1.3.2 · Decay Rates",
+        "targetId": "u01-132-q1"
+      }
+    ]
+  },
+  {
+    "id": "u01-112-q3",
+    "unit": "Unit 01",
+    "moduleCode": "1.1.2 · Q3",
+    "title": "Isotopes, Relative Atomic Mass & MS Patterns (Q3/5)",
+    "isBeyondSyllabus": false,
+    "prompt": "Why does a dibromo molecule give a $1:2:1$ ($M:M+2:M+4$) pattern, and what are the $M:M+2:M+4$ heights for $\\text{CH}_2\\text{BrCl}$?",
+    "question": "Why does a dibromo molecule give a $1:2:1$ ($M:M+2:M+4$) pattern, and what are the $M:M+2:M+4$ heights for $\\text{CH}_2\\text{BrCl}$?",
+    "prerequisitesHint": "Convert percentages to fractions for $A_r = \\sum f_i m_i$. For halogens, expand $(a+b)^n$ with $\\text{Cl} \\approx 3:1$ ($^{35}\\text{Cl}:^{37}\\text{Cl}$) and $\\text{Br} \\approx 1:1$ ($^{79}\\text{Br}:^{81}\\text{Br}$).",
+    "markScheme": [
+      "Two Br atoms expand (1+1)^2 = 1:2:1. CH2BrCl multiplies (0.75 + 0.25)(0.50 + 0.50) to give 3 : 4 : 1 at m/z 128, 130, 132."
+    ],
+    "workedSolution": "$^{79}\\text{Br}$ and $^{81}\\text{Br}$ are nearly $1:1$, so $(1+1)^2 = 1:2:1$. For $\\text{CH}_2\\text{BrCl}$: $M = 0.75 \\times 0.50 = 0.375$, $M+2 = (0.25 \\times 0.50) + (0.75 \\times 0.50) = 0.500$, $M+4 = 0.25 \\times 0.50 = 0.125$, giving **$3:4:1$** at $m/z\\ 128, 130, 132$.",
+    "trapMisconception": "Counting the number of MS peaks as the number of halogen atoms, using $0.242$ once for $M+4$, or averaging isotope masses $50:50$.",
+    "trapWhy": "An $n$-halogen cluster has $n+1$ peaks (two peaks means $1$ halogen, three means $2$). $M+4$ requires two independent $^{37}\\text{Cl}$ substitutions, so the probability is squared.",
+    "tldr": "n halogens give n+1 MS peaks; Cl ~ 3:1, Br ~ 1:1; Ar is an abundance-weighted mean, never a 50:50 average.",
+    "lessonCore": "Isotopes share $Z$ and chemical identity but differ in $N$ and mass. Tabulated atomic weights reflect natural fractional abundances, while mass spectrometry resolves individual isotopologues via binomial peak clusters.",
+    "keyEquations": [
+      "A_r = \\sum_i f_i m_i",
+      "(a + b)^n \\text{ for } n \\text{ halogens}"
+    ],
+    "connections": [
+      {
+        "label": "1.1.1 · Nucleons",
+        "targetId": "u01-111-q1"
+      },
+      {
+        "label": "1.3.2 · Decay Rates",
+        "targetId": "u01-132-q1"
+      }
+    ]
+  },
+  {
+    "id": "u01-112-q4",
+    "unit": "Unit 01",
+    "moduleCode": "1.1.2 · Q4",
+    "title": "Isotopes, Relative Atomic Mass & MS Patterns (Q4/5)",
+    "isBeyondSyllabus": false,
+    "prompt": "Using real abundances ($75.8\\%\\ ^{35}\\text{Cl}$, $24.2\\%\\ ^{37}\\text{Cl}$), what is the probability of the $M+4$ peak for a dichloro compound?",
+    "question": "Using real abundances ($75.8\\%\\ ^{35}\\text{Cl}$, $24.2\\%\\ ^{37}\\text{Cl}$), what is the probability of the $M+4$ peak for a dichloro compound?",
+    "prerequisitesHint": "Convert percentages to fractions for $A_r = \\sum f_i m_i$. For halogens, expand $(a+b)^n$ with $\\text{Cl} \\approx 3:1$ ($^{35}\\text{Cl}:^{37}\\text{Cl}$) and $\\text{Br} \\approx 1:1$ ($^{79}\\text{Br}:^{81}\\text{Br}$).",
+    "markScheme": [
+      "P(M+4) = (0.242)^2 = 0.0586 (~5.9%), not 24%."
+    ],
+    "workedSolution": "Both chlorines must be $^{37}\\text{Cl}$: $(0.242)^2 = 0.0586 \\approx 5.9\\%$.",
+    "trapMisconception": "Counting the number of MS peaks as the number of halogen atoms, using $0.242$ once for $M+4$, or averaging isotope masses $50:50$.",
+    "trapWhy": "An $n$-halogen cluster has $n+1$ peaks (two peaks means $1$ halogen, three means $2$). $M+4$ requires two independent $^{37}\\text{Cl}$ substitutions, so the probability is squared.",
+    "tldr": "n halogens give n+1 MS peaks; Cl ~ 3:1, Br ~ 1:1; Ar is an abundance-weighted mean, never a 50:50 average.",
+    "lessonCore": "Isotopes share $Z$ and chemical identity but differ in $N$ and mass. Tabulated atomic weights reflect natural fractional abundances, while mass spectrometry resolves individual isotopologues via binomial peak clusters.",
+    "keyEquations": [
+      "A_r = \\sum_i f_i m_i",
+      "(a + b)^n \\text{ for } n \\text{ halogens}"
+    ],
+    "connections": [
+      {
+        "label": "1.1.1 · Nucleons",
+        "targetId": "u01-111-q1"
+      },
+      {
+        "label": "1.3.2 · Decay Rates",
+        "targetId": "u01-132-q1"
+      }
+    ]
+  },
+  {
+    "id": "u01-112-q5",
+    "unit": "Unit 01",
+    "moduleCode": "1.1.2 · Q5",
+    "title": "Isotopes, Relative Atomic Mass & MS Patterns (Q5/5)",
+    "isBeyondSyllabus": false,
+    "prompt": "Why is carbon's average atomic mass $12.011$ rather than $12.000$, and which one—mass number or average atomic mass—is always an integer?",
+    "question": "Why is carbon's average atomic mass $12.011$ rather than $12.000$, and which one—mass number or average atomic mass—is always an integer?",
+    "prerequisitesHint": "Convert percentages to fractions for $A_r = \\sum f_i m_i$. For halogens, expand $(a+b)^n$ with $\\text{Cl} \\approx 3:1$ ($^{35}\\text{Cl}:^{37}\\text{Cl}$) and $\\text{Br} \\approx 1:1$ ($^{79}\\text{Br}:^{81}\\text{Br}$).",
+    "markScheme": [
+      "Natural C is ~98.9% 12C and ~1.1% 13C. Mass number (A) is always an integer; average atomic mass (Ar) is not."
+    ],
+    "workedSolution": "Natural carbon contains $98.9\\%\\ ^{12}\\text{C}$ and $1.1\\%\\ ^{13}\\text{C}$, pulling the weighted mean to $12.011$. **Mass number ($A$)** is always an integer.",
+    "trapMisconception": "Counting the number of MS peaks as the number of halogen atoms, using $0.242$ once for $M+4$, or averaging isotope masses $50:50$.",
+    "trapWhy": "An $n$-halogen cluster has $n+1$ peaks (two peaks means $1$ halogen, three means $2$). $M+4$ requires two independent $^{37}\\text{Cl}$ substitutions, so the probability is squared.",
+    "tldr": "n halogens give n+1 MS peaks; Cl ~ 3:1, Br ~ 1:1; Ar is an abundance-weighted mean, never a 50:50 average.",
+    "lessonCore": "Isotopes share $Z$ and chemical identity but differ in $N$ and mass. Tabulated atomic weights reflect natural fractional abundances, while mass spectrometry resolves individual isotopologues via binomial peak clusters.",
+    "keyEquations": [
+      "A_r = \\sum_i f_i m_i",
+      "(a + b)^n \\text{ for } n \\text{ halogens}"
+    ],
+    "connections": [
+      {
+        "label": "1.1.1 · Nucleons",
+        "targetId": "u01-111-q1"
+      },
+      {
+        "label": "1.3.2 · Decay Rates",
+        "targetId": "u01-132-q1"
+      }
+    ]
+  },
+  {
+    "id": "u01-121-q1",
+    "unit": "Unit 01",
+    "moduleCode": "1.2.1 · Q1",
+    "title": "Hydrogen Energy Levels, Rydberg & Ionization (Q1/5)",
+    "isBeyondSyllabus": false,
+    "prompt": "Find the vacuum wavelength of the $4 \\to 2$ hydrogen transition ($R_H = 1.0967758 \\times 10^7\\text{ m}^{-1}$) and name the series.",
+    "question": "Find the vacuum wavelength of the $4 \\to 2$ hydrogen transition ($R_H = 1.0967758 \\times 10^7\\text{ m}^{-1}$) and name the series.",
+    "prerequisitesHint": "Use $\\frac{1}{\\lambda} = R_H\\left(\\frac{1}{n_1^2} - \\frac{1}{n_2^2}\\right)$ and $E_n = -13.598\\,Z^2 / n^2\\text{ eV}$ for one-electron ions.",
+    "markScheme": [
+      "1/lambda = RH(1/4 - 1/16) = 2.0565e6 m^-1 -> lambda = 486.3 nm (Balmer series, H_beta)."
+    ],
+    "workedSolution": "$\\frac{1}{\\lambda} = 1.0967758 \\times 10^7\\left(\\frac{1}{2^2} - \\frac{1}{4^2}\\right) = 2.0565 \\times 10^6\\text{ m}^{-1} \\implies \\lambda = 486.3\\text{ nm}$. Since $n_1 = 2$, this is the **Balmer** series ($\\text{H}_\\beta$).",
+    "trapMisconception": "Forgetting to square $n$ in Rydberg or $E_n$, naming the series from the upper level $n_2$, or reporting $+1.511\\text{ eV}$ as the energy of the $n=3$ level.",
+    "trapWhy": "The series name is fixed by the lower level $n_1$ (Lyman $=1$, Balmer $=2$, Paschen $=3$). Bound states have negative energy ($-13.598/n^2$), while ionization energy is the positive gap to $E=0$.",
+    "tldr": "Series = lower n1; always square n; bound energies are negative (-13.598 Z^2/n^2 eV), IE is positive.",
+    "lessonCore": "Hydrogenic energy levels depend only on $n$ and $Z$, converging toward $E=0$ as $n \\to \\infty$. Transitions emit or absorb photons matching $|E_2 - E_1| = hc/\\lambda$.",
+    "keyEquations": [
+      "\\frac{1}{\\lambda} = R_H\\left(\\frac{1}{n_1^2} - \\frac{1}{n_2^2}\\right)",
+      "E_n = -13.598\\,\\frac{Z^2}{n^2}\\text{ eV}"
+    ],
+    "connections": [
+      {
+        "label": "1.2.5 · Schrödinger",
+        "targetId": "u01-125-q1"
+      },
+      {
+        "label": "1.2.7 · Quantum Numbers",
+        "targetId": "u01-127-q1"
+      }
+    ]
+  },
+  {
+    "id": "u01-121-q2",
+    "unit": "Unit 01",
+    "moduleCode": "1.2.1 · Q2",
+    "title": "Hydrogen Energy Levels, Rydberg & Ionization (Q2/5)",
+    "isBeyondSyllabus": false,
+    "prompt": "What energy is needed to ionize hydrogen from $n=1$, and from $n=3$ (given $E_1 = -13.598\\text{ eV}$)?",
+    "question": "What energy is needed to ionize hydrogen from $n=1$, and from $n=3$ (given $E_1 = -13.598\\text{ eV}$)?",
+    "prerequisitesHint": "Use $\\frac{1}{\\lambda} = R_H\\left(\\frac{1}{n_1^2} - \\frac{1}{n_2^2}\\right)$ and $E_n = -13.598\\,Z^2 / n^2\\text{ eV}$ for one-electron ions.",
+    "markScheme": [
+      "From n=1: 13.598 eV. From n=3: 13.598 / 3^2 = 1.511 eV."
+    ],
+    "workedSolution": "From $n=1$: **$13.598\\text{ eV}$**. From $n=3$: $\\Delta E = 13.598 / 3^2 = 1.511\\text{ eV}$ (the level itself sits at $-1.511\\text{ eV}$).",
+    "trapMisconception": "Forgetting to square $n$ in Rydberg or $E_n$, naming the series from the upper level $n_2$, or reporting $+1.511\\text{ eV}$ as the energy of the $n=3$ level.",
+    "trapWhy": "The series name is fixed by the lower level $n_1$ (Lyman $=1$, Balmer $=2$, Paschen $=3$). Bound states have negative energy ($-13.598/n^2$), while ionization energy is the positive gap to $E=0$.",
+    "tldr": "Series = lower n1; always square n; bound energies are negative (-13.598 Z^2/n^2 eV), IE is positive.",
+    "lessonCore": "Hydrogenic energy levels depend only on $n$ and $Z$, converging toward $E=0$ as $n \\to \\infty$. Transitions emit or absorb photons matching $|E_2 - E_1| = hc/\\lambda$.",
+    "keyEquations": [
+      "\\frac{1}{\\lambda} = R_H\\left(\\frac{1}{n_1^2} - \\frac{1}{n_2^2}\\right)",
+      "E_n = -13.598\\,\\frac{Z^2}{n^2}\\text{ eV}"
+    ],
+    "connections": [
+      {
+        "label": "1.2.5 · Schrödinger",
+        "targetId": "u01-125-q1"
+      },
+      {
+        "label": "1.2.7 · Quantum Numbers",
+        "targetId": "u01-127-q1"
+      }
+    ]
+  },
+  {
+    "id": "u01-121-q3",
+    "unit": "Unit 01",
+    "moduleCode": "1.2.1 · Q3",
+    "title": "Hydrogen Energy Levels, Rydberg & Ionization (Q3/5)",
+    "isBeyondSyllabus": false,
+    "prompt": "Why does the Balmer series have both a longest wavelength and a shortest wavelength?",
+    "question": "Why does the Balmer series have both a longest wavelength and a shortest wavelength?",
+    "prerequisitesHint": "Use $\\frac{1}{\\lambda} = R_H\\left(\\frac{1}{n_1^2} - \\frac{1}{n_2^2}\\right)$ and $E_n = -13.598\\,Z^2 / n^2\\text{ eV}$ for one-electron ions.",
+    "markScheme": [
+      "Lower level is fixed at n1 = 2; upper level spans n2 = 3 (smallest gap, longest lambda = 656.3 nm) to infinity (largest gap, series limit = 3.400 eV)."
+    ],
+    "workedSolution": "With $n_1 = 2$ fixed, $n_2 = 3$ gives the minimum gap ($\\lambda_{\\max} = 656.3\\text{ nm}$), while $n_2 \\to \\infty$ gives the maximum bound gap ($\\Delta E = 13.598/4 = 3.400\\text{ eV}$, shortest $\\lambda$).",
+    "trapMisconception": "Forgetting to square $n$ in Rydberg or $E_n$, naming the series from the upper level $n_2$, or reporting $+1.511\\text{ eV}$ as the energy of the $n=3$ level.",
+    "trapWhy": "The series name is fixed by the lower level $n_1$ (Lyman $=1$, Balmer $=2$, Paschen $=3$). Bound states have negative energy ($-13.598/n^2$), while ionization energy is the positive gap to $E=0$.",
+    "tldr": "Series = lower n1; always square n; bound energies are negative (-13.598 Z^2/n^2 eV), IE is positive.",
+    "lessonCore": "Hydrogenic energy levels depend only on $n$ and $Z$, converging toward $E=0$ as $n \\to \\infty$. Transitions emit or absorb photons matching $|E_2 - E_1| = hc/\\lambda$.",
+    "keyEquations": [
+      "\\frac{1}{\\lambda} = R_H\\left(\\frac{1}{n_1^2} - \\frac{1}{n_2^2}\\right)",
+      "E_n = -13.598\\,\\frac{Z^2}{n^2}\\text{ eV}"
+    ],
+    "connections": [
+      {
+        "label": "1.2.5 · Schrödinger",
+        "targetId": "u01-125-q1"
+      },
+      {
+        "label": "1.2.7 · Quantum Numbers",
+        "targetId": "u01-127-q1"
+      }
+    ]
+  },
+  {
+    "id": "u01-121-q4",
+    "unit": "Unit 01",
+    "moduleCode": "1.2.1 · Q4",
+    "title": "Hydrogen Energy Levels, Rydberg & Ionization (Q4/5)",
+    "isBeyondSyllabus": false,
+    "prompt": "Predict the ionization energy of $\\text{Li}^{2+}$ given that the ionization energy of $\\text{He}^+$ is $54.36\\text{ eV}$.",
+    "question": "Predict the ionization energy of $\\text{Li}^{2+}$ given that the ionization energy of $\\text{He}^+$ is $54.36\\text{ eV}$.",
+    "prerequisitesHint": "Use $\\frac{1}{\\lambda} = R_H\\left(\\frac{1}{n_1^2} - \\frac{1}{n_2^2}\\right)$ and $E_n = -13.598\\,Z^2 / n^2\\text{ eV}$ for one-electron ions.",
+    "markScheme": [
+      "E scales as Z^2: IE(Li2+) = IE(He+) x (3/2)^2 = 54.36 x 9/4 = 122.31 eV."
+    ],
+    "workedSolution": "Both $\\text{He}^+$ ($Z=2$) and $\\text{Li}^{2+}$ ($Z=3$) are one-electron ions with $IE \\propto Z^2$: $IE(\\text{Li}^{2+}) = 54.36 \\times (3/2)^2 = 122.31\\text{ eV}$.",
+    "trapMisconception": "Forgetting to square $n$ in Rydberg or $E_n$, naming the series from the upper level $n_2$, or reporting $+1.511\\text{ eV}$ as the energy of the $n=3$ level.",
+    "trapWhy": "The series name is fixed by the lower level $n_1$ (Lyman $=1$, Balmer $=2$, Paschen $=3$). Bound states have negative energy ($-13.598/n^2$), while ionization energy is the positive gap to $E=0$.",
+    "tldr": "Series = lower n1; always square n; bound energies are negative (-13.598 Z^2/n^2 eV), IE is positive.",
+    "lessonCore": "Hydrogenic energy levels depend only on $n$ and $Z$, converging toward $E=0$ as $n \\to \\infty$. Transitions emit or absorb photons matching $|E_2 - E_1| = hc/\\lambda$.",
+    "keyEquations": [
+      "\\frac{1}{\\lambda} = R_H\\left(\\frac{1}{n_1^2} - \\frac{1}{n_2^2}\\right)",
+      "E_n = -13.598\\,\\frac{Z^2}{n^2}\\text{ eV}"
+    ],
+    "connections": [
+      {
+        "label": "1.2.5 · Schrödinger",
+        "targetId": "u01-125-q1"
+      },
+      {
+        "label": "1.2.7 · Quantum Numbers",
+        "targetId": "u01-127-q1"
+      }
+    ]
+  },
+  {
+    "id": "u01-121-q5",
+    "unit": "Unit 01",
+    "moduleCode": "1.2.1 · Q5",
+    "title": "Hydrogen Energy Levels, Rydberg & Ionization (Q5/5)",
+    "isBeyondSyllabus": false,
+    "prompt": "What two experimental features of real atomic spectra does the simple hydrogen energy-level ladder fail to explain?",
+    "question": "What two experimental features of real atomic spectra does the simple hydrogen energy-level ladder fail to explain?",
+    "prerequisitesHint": "Use $\\frac{1}{\\lambda} = R_H\\left(\\frac{1}{n_1^2} - \\frac{1}{n_2^2}\\right)$ and $E_n = -13.598\\,Z^2 / n^2\\text{ eV}$ for one-electron ions.",
+    "markScheme": [
+      "Fails to explain line intensities (requires selection rules/transition probabilities) and fine-structure splitting (requires spin and relativity)."
+    ],
+    "workedSolution": "It cannot predict **line intensities** (needs selection rules) or **fine splitting** (needs electron spin and relativistic corrections).",
+    "trapMisconception": "Forgetting to square $n$ in Rydberg or $E_n$, naming the series from the upper level $n_2$, or reporting $+1.511\\text{ eV}$ as the energy of the $n=3$ level.",
+    "trapWhy": "The series name is fixed by the lower level $n_1$ (Lyman $=1$, Balmer $=2$, Paschen $=3$). Bound states have negative energy ($-13.598/n^2$), while ionization energy is the positive gap to $E=0$.",
+    "tldr": "Series = lower n1; always square n; bound energies are negative (-13.598 Z^2/n^2 eV), IE is positive.",
+    "lessonCore": "Hydrogenic energy levels depend only on $n$ and $Z$, converging toward $E=0$ as $n \\to \\infty$. Transitions emit or absorb photons matching $|E_2 - E_1| = hc/\\lambda$.",
+    "keyEquations": [
+      "\\frac{1}{\\lambda} = R_H\\left(\\frac{1}{n_1^2} - \\frac{1}{n_2^2}\\right)",
+      "E_n = -13.598\\,\\frac{Z^2}{n^2}\\text{ eV}"
+    ],
+    "connections": [
+      {
+        "label": "1.2.5 · Schrödinger",
+        "targetId": "u01-125-q1"
+      },
+      {
+        "label": "1.2.7 · Quantum Numbers",
+        "targetId": "u01-127-q1"
+      }
+    ]
+  },
+  {
+    "id": "u01-122-q1",
+    "unit": "Unit 01",
+    "moduleCode": "1.2.2 · Q1",
+    "title": "Shape of s-Orbitals, Radial Nodes & Penetration (Q1/5)",
+    "isBeyondSyllabus": false,
+    "prompt": "How many radial and angular nodes does a $3s$ orbital have?",
+    "question": "How many radial and angular nodes does a $3s$ orbital have?",
+    "prerequisitesHint": "Radial nodes $= n - l - 1$, angular nodes $= l$. Distinguish point density $|\\psi|^2$ from the radial distribution function $P(r) = 4\\pi r^2 |\\psi|^2$.",
+    "markScheme": [
+      "2 radial nodes (n - 1 = 2) and 0 angular nodes (l = 0)."
+    ],
+    "workedSolution": "Radial nodes $= n - l - 1 = 3 - 0 - 1 = 2$; angular nodes $= l = 0$. Total $= n - 1 = 2$.",
+    "trapMisconception": "Answering $r = 0$ for the most probable radius, claiming $2s$ is lower in energy than $2p$ because it is 'smaller', or giving $3s$ an angular node.",
+    "trapWhy": "Quoting $r=0$ confuses point density $|\\psi|^2$ with radial shell probability $P(r)$. And $2s$ is actually *larger* on average than $2p$—its energy advantage comes strictly from inner-lobe penetration.",
+    "tldr": "s orbitals have 0 angular and n-1 radial nodes; 1s peaks at a0 (mean 1.5 a0); 2s beats 2p by core penetration, not smaller size.",
+    "lessonCore": "An $s$ orbital ($l=0$) is spherically symmetric with $n-1$ spherical radial nodes. Multiplying $|\\psi|^2$ by $4\\pi r^2$ converts point density into radial shell probability $P(r)$.",
+    "keyEquations": [
+      "P(r) = 4\\pi r^2 |\\psi|^2",
+      "r_{\\text{mp}}(1s) = a_0 = 52.9\\text{ pm}, \\quad \\langle r \\rangle_{1s} = 1.5\\,a_0 = 79.4\\text{ pm}"
+    ],
+    "connections": [
+      {
+        "label": "1.2.6 · |psi|^2 Probability",
+        "targetId": "u01-126-q1"
+      },
+      {
+        "label": "1.2.3 · p-Orbitals",
+        "targetId": "u01-123-q1"
+      }
+    ]
+  },
+  {
+    "id": "u01-122-q2",
+    "unit": "Unit 01",
+    "moduleCode": "1.2.2 · Q2",
+    "title": "Shape of s-Orbitals, Radial Nodes & Penetration (Q2/5)",
+    "isBeyondSyllabus": false,
+    "prompt": "For a hydrogen $1s$ electron, is the electron more likely to be found at $r = 0$ or at $r = a_0$ ($52.9\\text{ pm}$)?",
+    "question": "For a hydrogen $1s$ electron, is the electron more likely to be found at $r = 0$ or at $r = a_0$ ($52.9\\text{ pm}$)?",
+    "prerequisitesHint": "Radial nodes $= n - l - 1$, angular nodes $= l$. Distinguish point density $|\\psi|^2$ from the radial distribution function $P(r) = 4\\pi r^2 |\\psi|^2$.",
+    "markScheme": [
+      "At r = a0 = 52.9 pm. |psi|^2 peaks at r = 0, but the shell volume 4*pi*r^2 dr vanishes at r = 0, so P(r) peaks at a0."
+    ],
+    "workedSolution": "At **$r = a_0 = 52.9\\text{ pm}$**. Point probability density $|\\psi|^2$ is highest at $r=0$, but the shell volume $4\\pi r^2\\,dr$ is zero at $r=0$, so the radial distribution $P(r) = 4\\pi r^2 |\\psi|^2$ peaks at $a_0$.",
+    "trapMisconception": "Answering $r = 0$ for the most probable radius, claiming $2s$ is lower in energy than $2p$ because it is 'smaller', or giving $3s$ an angular node.",
+    "trapWhy": "Quoting $r=0$ confuses point density $|\\psi|^2$ with radial shell probability $P(r)$. And $2s$ is actually *larger* on average than $2p$—its energy advantage comes strictly from inner-lobe penetration.",
+    "tldr": "s orbitals have 0 angular and n-1 radial nodes; 1s peaks at a0 (mean 1.5 a0); 2s beats 2p by core penetration, not smaller size.",
+    "lessonCore": "An $s$ orbital ($l=0$) is spherically symmetric with $n-1$ spherical radial nodes. Multiplying $|\\psi|^2$ by $4\\pi r^2$ converts point density into radial shell probability $P(r)$.",
+    "keyEquations": [
+      "P(r) = 4\\pi r^2 |\\psi|^2",
+      "r_{\\text{mp}}(1s) = a_0 = 52.9\\text{ pm}, \\quad \\langle r \\rangle_{1s} = 1.5\\,a_0 = 79.4\\text{ pm}"
+    ],
+    "connections": [
+      {
+        "label": "1.2.6 · |psi|^2 Probability",
+        "targetId": "u01-126-q1"
+      },
+      {
+        "label": "1.2.3 · p-Orbitals",
+        "targetId": "u01-123-q1"
+      }
+    ]
+  },
+  {
+    "id": "u01-122-q3",
+    "unit": "Unit 01",
+    "moduleCode": "1.2.2 · Q3",
+    "title": "Shape of s-Orbitals, Radial Nodes & Penetration (Q3/5)",
+    "isBeyondSyllabus": false,
+    "prompt": "What is the mean radius $\\langle r \\rangle$ of a $1s$ electron in hydrogen, and how much wider on average is $2s$ than $1s$?",
+    "question": "What is the mean radius $\\langle r \\rangle$ of a $1s$ electron in hydrogen, and how much wider on average is $2s$ than $1s$?",
+    "prerequisitesHint": "Radial nodes $= n - l - 1$, angular nodes $= l$. Distinguish point density $|\\psi|^2$ from the radial distribution function $P(r) = 4\\pi r^2 |\\psi|^2$.",
+    "markScheme": [
+      "<r>_1s = 1.5 a0 = 79.4 pm; since <r> scales as n^2, 2s is 2^2/1^2 = 4 times wider on average than 1s."
+    ],
+    "workedSolution": "$\\langle r \\rangle_{1s} = 1.5\\,a_0 = 79.4\\text{ pm}$. Because $\\langle r \\rangle \\propto n^2$, $2s$ is $2^2/1^2 = 4$ times wider on average than $1s$.",
+    "trapMisconception": "Answering $r = 0$ for the most probable radius, claiming $2s$ is lower in energy than $2p$ because it is 'smaller', or giving $3s$ an angular node.",
+    "trapWhy": "Quoting $r=0$ confuses point density $|\\psi|^2$ with radial shell probability $P(r)$. And $2s$ is actually *larger* on average than $2p$—its energy advantage comes strictly from inner-lobe penetration.",
+    "tldr": "s orbitals have 0 angular and n-1 radial nodes; 1s peaks at a0 (mean 1.5 a0); 2s beats 2p by core penetration, not smaller size.",
+    "lessonCore": "An $s$ orbital ($l=0$) is spherically symmetric with $n-1$ spherical radial nodes. Multiplying $|\\psi|^2$ by $4\\pi r^2$ converts point density into radial shell probability $P(r)$.",
+    "keyEquations": [
+      "P(r) = 4\\pi r^2 |\\psi|^2",
+      "r_{\\text{mp}}(1s) = a_0 = 52.9\\text{ pm}, \\quad \\langle r \\rangle_{1s} = 1.5\\,a_0 = 79.4\\text{ pm}"
+    ],
+    "connections": [
+      {
+        "label": "1.2.6 · |psi|^2 Probability",
+        "targetId": "u01-126-q1"
+      },
+      {
+        "label": "1.2.3 · p-Orbitals",
+        "targetId": "u01-123-q1"
+      }
+    ]
+  },
+  {
+    "id": "u01-122-q4",
+    "unit": "Unit 01",
+    "moduleCode": "1.2.2 · Q4",
+    "title": "Shape of s-Orbitals, Radial Nodes & Penetration (Q4/5)",
+    "isBeyondSyllabus": false,
+    "prompt": "Why is $E(2s)$ below $E(2p)$ in lithium even though $\\langle r \\rangle_{2s} = 6a_0 > \\langle r \\rangle_{2p} = 5a_0$?",
+    "question": "Why is $E(2s)$ below $E(2p)$ in lithium even though $\\langle r \\rangle_{2s} = 6a_0 > \\langle r \\rangle_{2p} = 5a_0$?",
+    "prerequisitesHint": "Radial nodes $= n - l - 1$, angular nodes $= l$. Distinguish point density $|\\psi|^2$ from the radial distribution function $P(r) = 4\\pi r^2 |\\psi|^2$.",
+    "markScheme": [
+      "2s has an inner radial lobe that penetrates into the 1s core, experiencing higher Z_eff and stabilization; 2p has a node at the nucleus."
+    ],
+    "workedSolution": "The $2s$ orbital has an **inner radial lobe** that penetrates inside the $1s$ core, feeling a larger $Z_{\\text{eff}}$ than $2p$ (which has a node at the nucleus and is more strongly screened).",
+    "trapMisconception": "Answering $r = 0$ for the most probable radius, claiming $2s$ is lower in energy than $2p$ because it is 'smaller', or giving $3s$ an angular node.",
+    "trapWhy": "Quoting $r=0$ confuses point density $|\\psi|^2$ with radial shell probability $P(r)$. And $2s$ is actually *larger* on average than $2p$—its energy advantage comes strictly from inner-lobe penetration.",
+    "tldr": "s orbitals have 0 angular and n-1 radial nodes; 1s peaks at a0 (mean 1.5 a0); 2s beats 2p by core penetration, not smaller size.",
+    "lessonCore": "An $s$ orbital ($l=0$) is spherically symmetric with $n-1$ spherical radial nodes. Multiplying $|\\psi|^2$ by $4\\pi r^2$ converts point density into radial shell probability $P(r)$.",
+    "keyEquations": [
+      "P(r) = 4\\pi r^2 |\\psi|^2",
+      "r_{\\text{mp}}(1s) = a_0 = 52.9\\text{ pm}, \\quad \\langle r \\rangle_{1s} = 1.5\\,a_0 = 79.4\\text{ pm}"
+    ],
+    "connections": [
+      {
+        "label": "1.2.6 · |psi|^2 Probability",
+        "targetId": "u01-126-q1"
+      },
+      {
+        "label": "1.2.3 · p-Orbitals",
+        "targetId": "u01-123-q1"
+      }
+    ]
+  },
+  {
+    "id": "u01-122-q5",
+    "unit": "Unit 01",
+    "moduleCode": "1.2.2 · Q5",
+    "title": "Shape of s-Orbitals, Radial Nodes & Penetration (Q5/5)",
+    "isBeyondSyllabus": false,
+    "prompt": "Why do the radial distribution peaks of $3s$ grow larger at larger $r$ even though $[\\psi(r)]^2$ decreases outward?",
+    "question": "Why do the radial distribution peaks of $3s$ grow larger at larger $r$ even though $[\\psi(r)]^2$ decreases outward?",
+    "prerequisitesHint": "Radial nodes $= n - l - 1$, angular nodes $= l$. Distinguish point density $|\\psi|^2$ from the radial distribution function $P(r) = 4\\pi r^2 |\\psi|^2$.",
+    "markScheme": [
+      "P(r) = 4*pi*r^2 |psi|^2; the geometric shell-volume factor 4*pi*r^2 grows rapidly with r, outweighing the decay of |psi|^2."
+    ],
+    "workedSolution": "Multiplying $[\\psi(r)]^2$ by the spherical shell area $4\\pi r^2$ amplifies outer shells because $r^2$ grows rapidly with distance.",
+    "trapMisconception": "Answering $r = 0$ for the most probable radius, claiming $2s$ is lower in energy than $2p$ because it is 'smaller', or giving $3s$ an angular node.",
+    "trapWhy": "Quoting $r=0$ confuses point density $|\\psi|^2$ with radial shell probability $P(r)$. And $2s$ is actually *larger* on average than $2p$—its energy advantage comes strictly from inner-lobe penetration.",
+    "tldr": "s orbitals have 0 angular and n-1 radial nodes; 1s peaks at a0 (mean 1.5 a0); 2s beats 2p by core penetration, not smaller size.",
+    "lessonCore": "An $s$ orbital ($l=0$) is spherically symmetric with $n-1$ spherical radial nodes. Multiplying $|\\psi|^2$ by $4\\pi r^2$ converts point density into radial shell probability $P(r)$.",
+    "keyEquations": [
+      "P(r) = 4\\pi r^2 |\\psi|^2",
+      "r_{\\text{mp}}(1s) = a_0 = 52.9\\text{ pm}, \\quad \\langle r \\rangle_{1s} = 1.5\\,a_0 = 79.4\\text{ pm}"
+    ],
+    "connections": [
+      {
+        "label": "1.2.6 · |psi|^2 Probability",
+        "targetId": "u01-126-q1"
+      },
+      {
+        "label": "1.2.3 · p-Orbitals",
+        "targetId": "u01-123-q1"
+      }
+    ]
+  },
+  {
+    "id": "u01-123-q1",
+    "unit": "Unit 01",
+    "moduleCode": "1.2.3 · Q1",
+    "title": "Shape & Orientation of p-Orbitals (Q1/5)",
+    "isBeyondSyllabus": false,
+    "prompt": "Give the radial and angular node counts for $2p$, $3p$, and $4p$.",
+    "question": "Give the radial and angular node counts for $2p$, $3p$, and $4p$.",
+    "prerequisitesHint": "For any $p$ orbital, $l=1$. Total nodes $= n - 1$, angular nodes $= l = 1$, radial nodes $= n - l - 1$.",
+    "markScheme": [
+      "2p (0 radial, 1 angular), 3p (1 radial, 1 angular), 4p (2 radial, 1 angular)."
+    ],
+    "workedSolution": "Using angular $= l = 1$ and radial $= n - l - 1 = n - 2$: **$2p$** has $0$ radial, $1$ angular; **$3p$** has $1$ radial, $1$ angular; **$4p$** has $2$ radial, $1$ angular.",
+    "trapMisconception": "Saying $p$ orbitals always make $\\pi$ bonds, counting a $p$ subshell as one orbital, or thinking lobe colors represent $+$ and $-$ electric charges.",
+    "trapWhy": "Bond symmetry ($\\sigma$ vs $\\pi$) depends on orientation relative to the internuclear axis, not the letter $p$. Lobe colors show mathematical phase of $\\psi$ (relevant for constructive/destructive overlap), not charge.",
+    "tldr": "p subshell = 3 orbitals (6 e-); 1 angular nodal plane through the nucleus + (n-2) radial nodes; head-on p overlap = sigma.",
+    "lessonCore": "The three $p$ orbitals ($l=1$) are directed along $x, y, z$, each bisected by one angular nodal plane through the nucleus. Head-on overlap along the bond axis forms a $\\sigma$ bond; side-on parallel overlap forms a $\\pi$ bond.",
+    "keyEquations": [
+      "\\text{Angular nodes} = l = 1",
+      "\\text{Radial nodes} = n - 2"
+    ],
+    "connections": [
+      {
+        "label": "1.2.2 · s-Orbitals",
+        "targetId": "u01-122-q1"
+      },
+      {
+        "label": "1.2.4 · d-Orbitals",
+        "targetId": "u01-124-q1"
+      }
+    ]
+  },
+  {
+    "id": "u01-123-q2",
+    "unit": "Unit 01",
+    "moduleCode": "1.2.3 · Q2",
+    "title": "Shape & Orientation of p-Orbitals (Q2/5)",
+    "isBeyondSyllabus": false,
+    "prompt": "How many electrons can the $n=3, l=1$ level hold, and why is that not the same as 'the $3p$ orbital'?",
+    "question": "How many electrons can the $n=3, l=1$ level hold, and why is that not the same as 'the $3p$ orbital'?",
+    "prerequisitesHint": "For any $p$ orbital, $l=1$. Total nodes $= n - 1$, angular nodes $= l = 1$, radial nodes $= n - l - 1$.",
+    "markScheme": [
+      "6 electrons across 2l+1 = 3 orbitals (3px, 3py, 3pz). 'The 3p orbital' refers to one of the three, while the subshell is all three."
+    ],
+    "workedSolution": "$2l + 1 = 3$ orbitals ($3p_x, 3p_y, 3p_z$) hold **$6$ electrons**. One $p$ orbital holds only $2$ electrons; 'the $3p$ subshell' is all three.",
+    "trapMisconception": "Saying $p$ orbitals always make $\\pi$ bonds, counting a $p$ subshell as one orbital, or thinking lobe colors represent $+$ and $-$ electric charges.",
+    "trapWhy": "Bond symmetry ($\\sigma$ vs $\\pi$) depends on orientation relative to the internuclear axis, not the letter $p$. Lobe colors show mathematical phase of $\\psi$ (relevant for constructive/destructive overlap), not charge.",
+    "tldr": "p subshell = 3 orbitals (6 e-); 1 angular nodal plane through the nucleus + (n-2) radial nodes; head-on p overlap = sigma.",
+    "lessonCore": "The three $p$ orbitals ($l=1$) are directed along $x, y, z$, each bisected by one angular nodal plane through the nucleus. Head-on overlap along the bond axis forms a $\\sigma$ bond; side-on parallel overlap forms a $\\pi$ bond.",
+    "keyEquations": [
+      "\\text{Angular nodes} = l = 1",
+      "\\text{Radial nodes} = n - 2"
+    ],
+    "connections": [
+      {
+        "label": "1.2.2 · s-Orbitals",
+        "targetId": "u01-122-q1"
+      },
+      {
+        "label": "1.2.4 · d-Orbitals",
+        "targetId": "u01-124-q1"
+      }
+    ]
+  },
+  {
+    "id": "u01-123-q3",
+    "unit": "Unit 01",
+    "moduleCode": "1.2.3 · Q3",
+    "title": "Shape & Orientation of p-Orbitals (Q3/5)",
+    "isBeyondSyllabus": false,
+    "prompt": "A $3p_x$ orbital points along the $x$-axis toward a neighbouring atom on the $x$-axis. Is the resulting bond $\\sigma$ or $\\pi$?",
+    "question": "A $3p_x$ orbital points along the $x$-axis toward a neighbouring atom on the $x$-axis. Is the resulting bond $\\sigma$ or $\\pi$?",
+    "prerequisitesHint": "For any $p$ orbital, $l=1$. Total nodes $= n - 1$, angular nodes $= l = 1$, radial nodes $= n - l - 1$.",
+    "markScheme": [
+      "Sigma bond, because the lobes meet head-on along the internuclear x-axis."
+    ],
+    "workedSolution": "**$\\sigma$ bond**: because the $x$-axis is the internuclear axis, the $3p_x$ lobes overlap head-on.",
+    "trapMisconception": "Saying $p$ orbitals always make $\\pi$ bonds, counting a $p$ subshell as one orbital, or thinking lobe colors represent $+$ and $-$ electric charges.",
+    "trapWhy": "Bond symmetry ($\\sigma$ vs $\\pi$) depends on orientation relative to the internuclear axis, not the letter $p$. Lobe colors show mathematical phase of $\\psi$ (relevant for constructive/destructive overlap), not charge.",
+    "tldr": "p subshell = 3 orbitals (6 e-); 1 angular nodal plane through the nucleus + (n-2) radial nodes; head-on p overlap = sigma.",
+    "lessonCore": "The three $p$ orbitals ($l=1$) are directed along $x, y, z$, each bisected by one angular nodal plane through the nucleus. Head-on overlap along the bond axis forms a $\\sigma$ bond; side-on parallel overlap forms a $\\pi$ bond.",
+    "keyEquations": [
+      "\\text{Angular nodes} = l = 1",
+      "\\text{Radial nodes} = n - 2"
+    ],
+    "connections": [
+      {
+        "label": "1.2.2 · s-Orbitals",
+        "targetId": "u01-122-q1"
+      },
+      {
+        "label": "1.2.4 · d-Orbitals",
+        "targetId": "u01-124-q1"
+      }
+    ]
+  },
+  {
+    "id": "u01-123-q4",
+    "unit": "Unit 01",
+    "moduleCode": "1.2.3 · Q4",
+    "title": "Shape & Orientation of p-Orbitals (Q4/5)",
+    "isBeyondSyllabus": false,
+    "prompt": "For a $2p_z$ orbital, where is the nodal plane, and what do the opposite colors/signs of the two lobes represent?",
+    "question": "For a $2p_z$ orbital, where is the nodal plane, and what do the opposite colors/signs of the two lobes represent?",
+    "prerequisitesHint": "For any $p$ orbital, $l=1$. Total nodes $= n - 1$, angular nodes $= l = 1$, radial nodes $= n - l - 1$.",
+    "markScheme": [
+      "The xy plane (z = 0) is the nodal plane. Opposite colors/signs indicate opposite wavefunction phases (+ vs -), NOT electric charge."
+    ],
+    "workedSolution": "The **$xy$ plane ($z=0$)** is the nodal plane ($\\psi=0$). Opposite lobe colors represent **opposite wavefunction phase signs** ($+$ vs $-$), not electrostatic charge.",
+    "trapMisconception": "Saying $p$ orbitals always make $\\pi$ bonds, counting a $p$ subshell as one orbital, or thinking lobe colors represent $+$ and $-$ electric charges.",
+    "trapWhy": "Bond symmetry ($\\sigma$ vs $\\pi$) depends on orientation relative to the internuclear axis, not the letter $p$. Lobe colors show mathematical phase of $\\psi$ (relevant for constructive/destructive overlap), not charge.",
+    "tldr": "p subshell = 3 orbitals (6 e-); 1 angular nodal plane through the nucleus + (n-2) radial nodes; head-on p overlap = sigma.",
+    "lessonCore": "The three $p$ orbitals ($l=1$) are directed along $x, y, z$, each bisected by one angular nodal plane through the nucleus. Head-on overlap along the bond axis forms a $\\sigma$ bond; side-on parallel overlap forms a $\\pi$ bond.",
+    "keyEquations": [
+      "\\text{Angular nodes} = l = 1",
+      "\\text{Radial nodes} = n - 2"
+    ],
+    "connections": [
+      {
+        "label": "1.2.2 · s-Orbitals",
+        "targetId": "u01-122-q1"
+      },
+      {
+        "label": "1.2.4 · d-Orbitals",
+        "targetId": "u01-124-q1"
+      }
+    ]
+  },
+  {
+    "id": "u01-123-q5",
+    "unit": "Unit 01",
+    "moduleCode": "1.2.3 · Q5",
+    "title": "Shape & Orientation of p-Orbitals (Q5/5)",
+    "isBeyondSyllabus": false,
+    "prompt": "Why does a $2p$ orbital have zero radial nodes while a $3p$ orbital has one?",
+    "question": "Why does a $2p$ orbital have zero radial nodes while a $3p$ orbital has one?",
+    "prerequisitesHint": "For any $p$ orbital, $l=1$. Total nodes $= n - 1$, angular nodes $= l = 1$, radial nodes $= n - l - 1$.",
+    "markScheme": [
+      "Total nodes = n - 1; since 1 node is always angular (l = 1), 2p has 1 - 1 = 0 radial nodes and 3p has 2 - 1 = 1 radial node."
+    ],
+    "workedSolution": "Total nodes equal $n - 1$. Because $l=1$ uses one node as an angular plane through the nucleus, $2p$ has $1 - 1 = 0$ radial nodes while $3p$ has $2 - 1 = 1$.",
+    "trapMisconception": "Saying $p$ orbitals always make $\\pi$ bonds, counting a $p$ subshell as one orbital, or thinking lobe colors represent $+$ and $-$ electric charges.",
+    "trapWhy": "Bond symmetry ($\\sigma$ vs $\\pi$) depends on orientation relative to the internuclear axis, not the letter $p$. Lobe colors show mathematical phase of $\\psi$ (relevant for constructive/destructive overlap), not charge.",
+    "tldr": "p subshell = 3 orbitals (6 e-); 1 angular nodal plane through the nucleus + (n-2) radial nodes; head-on p overlap = sigma.",
+    "lessonCore": "The three $p$ orbitals ($l=1$) are directed along $x, y, z$, each bisected by one angular nodal plane through the nucleus. Head-on overlap along the bond axis forms a $\\sigma$ bond; side-on parallel overlap forms a $\\pi$ bond.",
+    "keyEquations": [
+      "\\text{Angular nodes} = l = 1",
+      "\\text{Radial nodes} = n - 2"
+    ],
+    "connections": [
+      {
+        "label": "1.2.2 · s-Orbitals",
+        "targetId": "u01-122-q1"
+      },
+      {
+        "label": "1.2.4 · d-Orbitals",
+        "targetId": "u01-124-q1"
+      }
+    ]
+  },
+  {
+    "id": "u01-124-q1",
+    "unit": "Unit 01",
+    "moduleCode": "1.2.4 · Q1",
+    "title": "Shape & Orientation of d-Orbitals (Q1/5)",
+    "isBeyondSyllabus": false,
+    "prompt": "How many radial nodes and angular nodes does a $5d$ orbital have?",
+    "question": "How many radial nodes and angular nodes does a $5d$ orbital have?",
+    "prerequisitesHint": "For $d$ orbitals, $l = 2$, so there are $2l + 1 = 5$ orbitals, each with 2 angular nodes. Check barycentre conservation: $2(+0.6\\Delta_o) + 3(-0.4\\Delta_o) = 0$.",
+    "markScheme": [
+      "2 radial nodes (5 - 2 - 1 = 2) and 2 angular nodes (l = 2), total = 4."
+    ],
+    "workedSolution": "Angular nodes $= l = 2$; radial nodes $= n - l - 1 = 5 - 2 - 1 = 2$ (total $= n - 1 = 4$).",
+    "trapMisconception": "Swapping $+0.6\\Delta_o$ and $-0.4\\Delta_o$ between $e_g$ and $t_{2g}$, or forgetting that $3d$ has $0$ radial nodes while $5d$ has $2$.",
+    "trapWhy": "If $e_g$ were $+0.4\\Delta$ and $t_{2g}$ were $-0.6\\Delta$, the weighted barycentre would be $2(0.4) + 3(-0.6) = -1.0\\Delta \\ne 0$.",
+    "tldr": "5 d orbitals, always 2 angular nodes, n-3 radial nodes; octahedral eg (+0.6 Delta) > t2g (-0.4 Delta); tetrahedral e < t2.",
+    "lessonCore": "Five $d$ orbitals ($l=2$) hold up to 10 electrons. Four are four-lobed planar functions ($d_{xy}, d_{xz}, d_{yz}, d_{x^2-y^2}$) and $d_{z^2}$ has two $z$-lobes plus an $xy$-torus. Their directional orientation drives crystal-field splitting.",
+    "keyEquations": [
+      "3\\cos^2\\theta - 1 = 0 \\implies \\theta = 54.7^\\circ,\\ 125.3^\\circ",
+      "\\Delta_t \\approx \\frac{4}{9}\\Delta_o"
+    ],
+    "connections": [
+      {
+        "label": "1.2.3 · p-Orbitals",
+        "targetId": "u01-123-q1"
+      },
+      {
+        "label": "1.2.7 · Quantum Numbers",
+        "targetId": "u01-127-q1"
+      }
+    ]
+  },
+  {
+    "id": "u01-124-q2",
+    "unit": "Unit 01",
+    "moduleCode": "1.2.4 · Q2",
+    "title": "Shape & Orientation of d-Orbitals (Q2/5)",
+    "isBeyondSyllabus": false,
+    "prompt": "Why does $d_{z^2}$ have two conical nodes rather than two planar nodes?",
+    "question": "Why does $d_{z^2}$ have two conical nodes rather than two planar nodes?",
+    "prerequisitesHint": "For $d$ orbitals, $l = 2$, so there are $2l + 1 = 5$ orbitals, each with 2 angular nodes. Check barycentre conservation: $2(+0.6\\Delta_o) + 3(-0.4\\Delta_o) = 0$.",
+    "markScheme": [
+      "Its angular part is proportional to 3cos^2(theta) - 1, whose zeros occur at fixed angles theta = 54.7 deg and 125.3 deg (two cones around +/- z)."
+    ],
+    "workedSolution": "The angular part of $d_{z^2}$ is proportional to $2z^2 - x^2 - y^2 = r^2(3\\cos^2\\theta - 1)$, which vanishes at $\\cos\\theta = \\pm 1/\\sqrt{3}$ ($\\theta = 54.7^\\circ, 125.3^\\circ$) for all $\\phi$—tracing **two cones**.",
+    "trapMisconception": "Swapping $+0.6\\Delta_o$ and $-0.4\\Delta_o$ between $e_g$ and $t_{2g}$, or forgetting that $3d$ has $0$ radial nodes while $5d$ has $2$.",
+    "trapWhy": "If $e_g$ were $+0.4\\Delta$ and $t_{2g}$ were $-0.6\\Delta$, the weighted barycentre would be $2(0.4) + 3(-0.6) = -1.0\\Delta \\ne 0$.",
+    "tldr": "5 d orbitals, always 2 angular nodes, n-3 radial nodes; octahedral eg (+0.6 Delta) > t2g (-0.4 Delta); tetrahedral e < t2.",
+    "lessonCore": "Five $d$ orbitals ($l=2$) hold up to 10 electrons. Four are four-lobed planar functions ($d_{xy}, d_{xz}, d_{yz}, d_{x^2-y^2}$) and $d_{z^2}$ has two $z$-lobes plus an $xy$-torus. Their directional orientation drives crystal-field splitting.",
+    "keyEquations": [
+      "3\\cos^2\\theta - 1 = 0 \\implies \\theta = 54.7^\\circ,\\ 125.3^\\circ",
+      "\\Delta_t \\approx \\frac{4}{9}\\Delta_o"
+    ],
+    "connections": [
+      {
+        "label": "1.2.3 · p-Orbitals",
+        "targetId": "u01-123-q1"
+      },
+      {
+        "label": "1.2.7 · Quantum Numbers",
+        "targetId": "u01-127-q1"
+      }
+    ]
+  },
+  {
+    "id": "u01-124-q3",
+    "unit": "Unit 01",
+    "moduleCode": "1.2.4 · Q3",
+    "title": "Shape & Orientation of d-Orbitals (Q3/5)",
+    "isBeyondSyllabus": false,
+    "prompt": "Identify the nodal planes of $d_{xy}$ versus $d_{x^2-y^2}$.",
+    "question": "Identify the nodal planes of $d_{xy}$ versus $d_{x^2-y^2}$.",
+    "prerequisitesHint": "For $d$ orbitals, $l = 2$, so there are $2l + 1 = 5$ orbitals, each with 2 angular nodes. Check barycentre conservation: $2(+0.6\\Delta_o) + 3(-0.4\\Delta_o) = 0$.",
+    "markScheme": [
+      "d_xy has nodal planes x = 0 and y = 0; d_x2-y2 has nodal planes x = y and x = -y."
+    ],
+    "workedSolution": "**$d_{xy}$**: nodal planes $x=0$ and $y=0$ (lobes between axes). **$d_{x^2-y^2}$**: nodal planes $x=y$ and $x=-y$ (lobes along $x$ and $y$ axes).",
+    "trapMisconception": "Swapping $+0.6\\Delta_o$ and $-0.4\\Delta_o$ between $e_g$ and $t_{2g}$, or forgetting that $3d$ has $0$ radial nodes while $5d$ has $2$.",
+    "trapWhy": "If $e_g$ were $+0.4\\Delta$ and $t_{2g}$ were $-0.6\\Delta$, the weighted barycentre would be $2(0.4) + 3(-0.6) = -1.0\\Delta \\ne 0$.",
+    "tldr": "5 d orbitals, always 2 angular nodes, n-3 radial nodes; octahedral eg (+0.6 Delta) > t2g (-0.4 Delta); tetrahedral e < t2.",
+    "lessonCore": "Five $d$ orbitals ($l=2$) hold up to 10 electrons. Four are four-lobed planar functions ($d_{xy}, d_{xz}, d_{yz}, d_{x^2-y^2}$) and $d_{z^2}$ has two $z$-lobes plus an $xy$-torus. Their directional orientation drives crystal-field splitting.",
+    "keyEquations": [
+      "3\\cos^2\\theta - 1 = 0 \\implies \\theta = 54.7^\\circ,\\ 125.3^\\circ",
+      "\\Delta_t \\approx \\frac{4}{9}\\Delta_o"
+    ],
+    "connections": [
+      {
+        "label": "1.2.3 · p-Orbitals",
+        "targetId": "u01-123-q1"
+      },
+      {
+        "label": "1.2.7 · Quantum Numbers",
+        "targetId": "u01-127-q1"
+      }
+    ]
+  },
+  {
+    "id": "u01-124-q4",
+    "unit": "Unit 01",
+    "moduleCode": "1.2.4 · Q4",
+    "title": "Shape & Orientation of d-Orbitals (Q4/5)",
+    "isBeyondSyllabus": false,
+    "prompt": "An octahedral complex has $\\Delta_o = 18\\,000\\text{ cm}^{-1}$. Where do the $e_g$ and $t_{2g}$ sets lie relative to the barycentre?",
+    "question": "An octahedral complex has $\\Delta_o = 18\\,000\\text{ cm}^{-1}$. Where do the $e_g$ and $t_{2g}$ sets lie relative to the barycentre?",
+    "prerequisitesHint": "For $d$ orbitals, $l = 2$, so there are $2l + 1 = 5$ orbitals, each with 2 angular nodes. Check barycentre conservation: $2(+0.6\\Delta_o) + 3(-0.4\\Delta_o) = 0$.",
+    "markScheme": [
+      "eg (dz2, dx2-y2) rises by +0.6 Delta = +10,800 cm^-1; t2g (dxy, dxz, dyz) falls by -0.4 Delta = -7,200 cm^-1."
+    ],
+    "workedSolution": "**$e_g$** ($d_{z^2}, d_{x^2-y^2}$) rises by $+0.6\\Delta_o = +10\\,800\\text{ cm}^{-1}$; **$t_{2g}$** ($d_{xy}, d_{xz}, d_{yz}$) drops by $-0.4\\Delta_o = -7\\,200\\text{ cm}^{-1}$. Check: $2(10\\,800) + 3(-7\\,200) = 0$.",
+    "trapMisconception": "Swapping $+0.6\\Delta_o$ and $-0.4\\Delta_o$ between $e_g$ and $t_{2g}$, or forgetting that $3d$ has $0$ radial nodes while $5d$ has $2$.",
+    "trapWhy": "If $e_g$ were $+0.4\\Delta$ and $t_{2g}$ were $-0.6\\Delta$, the weighted barycentre would be $2(0.4) + 3(-0.6) = -1.0\\Delta \\ne 0$.",
+    "tldr": "5 d orbitals, always 2 angular nodes, n-3 radial nodes; octahedral eg (+0.6 Delta) > t2g (-0.4 Delta); tetrahedral e < t2.",
+    "lessonCore": "Five $d$ orbitals ($l=2$) hold up to 10 electrons. Four are four-lobed planar functions ($d_{xy}, d_{xz}, d_{yz}, d_{x^2-y^2}$) and $d_{z^2}$ has two $z$-lobes plus an $xy$-torus. Their directional orientation drives crystal-field splitting.",
+    "keyEquations": [
+      "3\\cos^2\\theta - 1 = 0 \\implies \\theta = 54.7^\\circ,\\ 125.3^\\circ",
+      "\\Delta_t \\approx \\frac{4}{9}\\Delta_o"
+    ],
+    "connections": [
+      {
+        "label": "1.2.3 · p-Orbitals",
+        "targetId": "u01-123-q1"
+      },
+      {
+        "label": "1.2.7 · Quantum Numbers",
+        "targetId": "u01-127-q1"
+      }
+    ]
+  },
+  {
+    "id": "u01-124-q5",
+    "unit": "Unit 01",
+    "moduleCode": "1.2.4 · Q5",
+    "title": "Shape & Orientation of d-Orbitals (Q5/5)",
+    "isBeyondSyllabus": false,
+    "prompt": "Why is the crystal-field splitting $\\Delta_t$ in a tetrahedral complex only about $\\frac{4}{9}\\Delta_o$, and which set lies lower?",
+    "question": "Why is the crystal-field splitting $\\Delta_t$ in a tetrahedral complex only about $\\frac{4}{9}\\Delta_o$, and which set lies lower?",
+    "prerequisitesHint": "For $d$ orbitals, $l = 2$, so there are $2l + 1 = 5$ orbitals, each with 2 angular nodes. Check barycentre conservation: $2(+0.6\\Delta_o) + 3(-0.4\\Delta_o) = 0$.",
+    "markScheme": [
+      "Tetrahedral has fewer ligands (4 vs 6) and none point directly at the d lobes; e (dz2, dx2-y2) lies lower and t2 (dxy, dxz, dyz) lies higher."
+    ],
+    "workedSolution": "With only 4 ligands and none pointing directly at any $d$ orbital, splitting drops to $\\Delta_t \\approx \\frac{4}{9}\\Delta_o$; the **$e$** set points farther from the tetrahedral ligands and lies **lower** than $t_2$.",
+    "trapMisconception": "Swapping $+0.6\\Delta_o$ and $-0.4\\Delta_o$ between $e_g$ and $t_{2g}$, or forgetting that $3d$ has $0$ radial nodes while $5d$ has $2$.",
+    "trapWhy": "If $e_g$ were $+0.4\\Delta$ and $t_{2g}$ were $-0.6\\Delta$, the weighted barycentre would be $2(0.4) + 3(-0.6) = -1.0\\Delta \\ne 0$.",
+    "tldr": "5 d orbitals, always 2 angular nodes, n-3 radial nodes; octahedral eg (+0.6 Delta) > t2g (-0.4 Delta); tetrahedral e < t2.",
+    "lessonCore": "Five $d$ orbitals ($l=2$) hold up to 10 electrons. Four are four-lobed planar functions ($d_{xy}, d_{xz}, d_{yz}, d_{x^2-y^2}$) and $d_{z^2}$ has two $z$-lobes plus an $xy$-torus. Their directional orientation drives crystal-field splitting.",
+    "keyEquations": [
+      "3\\cos^2\\theta - 1 = 0 \\implies \\theta = 54.7^\\circ,\\ 125.3^\\circ",
+      "\\Delta_t \\approx \\frac{4}{9}\\Delta_o"
+    ],
+    "connections": [
+      {
+        "label": "1.2.3 · p-Orbitals",
+        "targetId": "u01-123-q1"
+      },
+      {
+        "label": "1.2.7 · Quantum Numbers",
+        "targetId": "u01-127-q1"
+      }
+    ]
+  },
+  {
+    "id": "u01-125-q1",
+    "unit": "Unit 01",
+    "moduleCode": "1.2.5 · Q1",
+    "title": "The Simplest Schrödinger Equation & Particle in a Box (Q1/5)",
+    "isBeyondSyllabus": false,
+    "prompt": "Why must the ground state of a particle in a 1D box have $E_1 > 0$ (zero-point energy)?",
+    "question": "Why must the ground state of a particle in a 1D box have $E_1 > 0$ (zero-point energy)?",
+    "prerequisitesHint": "Inside a 1D box of length $L$, $-\\frac{\\hbar^2}{2m}\\frac{d^2\\psi}{dx^2} = E\\psi$ with $\\psi(0)=\\psi(L)=0$ gives $E_n = \\frac{n^2 h^2}{8mL^2}$.",
+    "markScheme": [
+      "psi must vanish at x=0 and x=L without being zero everywhere, so psi must curve (d^2 psi / dx^2 != 0), forcing E > 0."
+    ],
+    "workedSolution": "Boundary conditions require $\\psi(0) = \\psi(L) = 0$. A flat line ($E=0$) would have to be $\\psi = 0$ everywhere (no particle). Curvature is mandatory, so $-\\frac{\\hbar^2}{2m}\\psi'' = E\\psi$ forces **$E_1 > 0$**.",
+    "trapMisconception": "Assuming $E_1 = 0$ is allowed in a box, thinking energy spacings shrink in a box like in hydrogen, or assuming exact hydrogenic solutions apply unchanged to helium.",
+    "trapWhy": "Confining a wave to a finite box forces non-zero curvature and kinetic energy. And unlike hydrogen's $1/r$ Coulomb well, hard walls push levels farther apart as $n$ rises.",
+    "tldr": "Boundary conditions force curvature (E1 > 0); box E scales as n^2 / L^2 (spacings widen); multi-electron atoms need approximations.",
+    "lessonCore": "Quantization emerges naturally when wave boundary conditions restrict $\\psi$ to standing waves. For a 1D box, $E_n = n^2 h^2 / (8mL^2)$; for hydrogen, spherical boundary conditions generate $n, l, m_l$.",
+    "keyEquations": [
+      "-\\frac{\\hbar^2}{2m}\\frac{d^2\\psi}{dx^2} = E\\psi",
+      "E_n = \\frac{n^2 h^2}{8mL^2}"
+    ],
+    "connections": [
+      {
+        "label": "1.2.1 · Energy Levels",
+        "targetId": "u01-121-q1"
+      },
+      {
+        "label": "1.2.6 · |psi|^2 Probability",
+        "targetId": "u01-126-q1"
+      }
+    ]
+  },
+  {
+    "id": "u01-125-q2",
+    "unit": "Unit 01",
+    "moduleCode": "1.2.5 · Q2",
+    "title": "The Simplest Schrödinger Equation & Particle in a Box (Q2/5)",
+    "isBeyondSyllabus": false,
+    "prompt": "An electron is confined to a $0.50\\text{ nm}$ box instead of a $1.00\\text{ nm}$ box. By what factor does $E_1$ change?",
+    "question": "An electron is confined to a $0.50\\text{ nm}$ box instead of a $1.00\\text{ nm}$ box. By what factor does $E_1$ change?",
+    "prerequisitesHint": "Inside a 1D box of length $L$, $-\\frac{\\hbar^2}{2m}\\frac{d^2\\psi}{dx^2} = E\\psi$ with $\\psi(0)=\\psi(L)=0$ gives $E_n = \\frac{n^2 h^2}{8mL^2}$.",
+    "markScheme": [
+      "E1 is proportional to 1/L^2, so halving L from 1.00 nm to 0.50 nm increases E1 by a factor of 4."
+    ],
+    "workedSolution": "Since $E_1 = \\frac{h^2}{8mL^2} \\propto L^{-2}$, halving $L$ multiplies $E_1$ by $(1/0.5)^2 =$ **$4$**.",
+    "trapMisconception": "Assuming $E_1 = 0$ is allowed in a box, thinking energy spacings shrink in a box like in hydrogen, or assuming exact hydrogenic solutions apply unchanged to helium.",
+    "trapWhy": "Confining a wave to a finite box forces non-zero curvature and kinetic energy. And unlike hydrogen's $1/r$ Coulomb well, hard walls push levels farther apart as $n$ rises.",
+    "tldr": "Boundary conditions force curvature (E1 > 0); box E scales as n^2 / L^2 (spacings widen); multi-electron atoms need approximations.",
+    "lessonCore": "Quantization emerges naturally when wave boundary conditions restrict $\\psi$ to standing waves. For a 1D box, $E_n = n^2 h^2 / (8mL^2)$; for hydrogen, spherical boundary conditions generate $n, l, m_l$.",
+    "keyEquations": [
+      "-\\frac{\\hbar^2}{2m}\\frac{d^2\\psi}{dx^2} = E\\psi",
+      "E_n = \\frac{n^2 h^2}{8mL^2}"
+    ],
+    "connections": [
+      {
+        "label": "1.2.1 · Energy Levels",
+        "targetId": "u01-121-q1"
+      },
+      {
+        "label": "1.2.6 · |psi|^2 Probability",
+        "targetId": "u01-126-q1"
+      }
+    ]
+  },
+  {
+    "id": "u01-125-q3",
+    "unit": "Unit 01",
+    "moduleCode": "1.2.5 · Q3",
+    "title": "The Simplest Schrödinger Equation & Particle in a Box (Q3/5)",
+    "isBeyondSyllabus": false,
+    "prompt": "How do the energy-level spacings $\\Delta E = E_{n+1} - E_n$ behave as $n$ increases in a particle-in-a-box versus in a hydrogen atom?",
+    "question": "How do the energy-level spacings $\\Delta E = E_{n+1} - E_n$ behave as $n$ increases in a particle-in-a-box versus in a hydrogen atom?",
+    "prerequisitesHint": "Inside a 1D box of length $L$, $-\\frac{\\hbar^2}{2m}\\frac{d^2\\psi}{dx^2} = E\\psi$ with $\\psi(0)=\\psi(L)=0$ gives $E_n = \\frac{n^2 h^2}{8mL^2}$.",
+    "markScheme": [
+      "In a box, spacings grow linearly with n (proportional to 2n+1); in hydrogen, spacings shrink toward zero as levels converge at n -> infinity."
+    ],
+    "workedSolution": "In a **1D box**, $E_n \\propto n^2$, so $\\Delta E \\propto (2n+1)$ **widens** with $n$. In **hydrogen**, $E_n \\propto -1/n^2$, so levels **converge** toward $E=0$.",
+    "trapMisconception": "Assuming $E_1 = 0$ is allowed in a box, thinking energy spacings shrink in a box like in hydrogen, or assuming exact hydrogenic solutions apply unchanged to helium.",
+    "trapWhy": "Confining a wave to a finite box forces non-zero curvature and kinetic energy. And unlike hydrogen's $1/r$ Coulomb well, hard walls push levels farther apart as $n$ rises.",
+    "tldr": "Boundary conditions force curvature (E1 > 0); box E scales as n^2 / L^2 (spacings widen); multi-electron atoms need approximations.",
+    "lessonCore": "Quantization emerges naturally when wave boundary conditions restrict $\\psi$ to standing waves. For a 1D box, $E_n = n^2 h^2 / (8mL^2)$; for hydrogen, spherical boundary conditions generate $n, l, m_l$.",
+    "keyEquations": [
+      "-\\frac{\\hbar^2}{2m}\\frac{d^2\\psi}{dx^2} = E\\psi",
+      "E_n = \\frac{n^2 h^2}{8mL^2}"
+    ],
+    "connections": [
+      {
+        "label": "1.2.1 · Energy Levels",
+        "targetId": "u01-121-q1"
+      },
+      {
+        "label": "1.2.6 · |psi|^2 Probability",
+        "targetId": "u01-126-q1"
+      }
+    ]
+  },
+  {
+    "id": "u01-125-q4",
+    "unit": "Unit 01",
+    "moduleCode": "1.2.5 · Q4",
+    "title": "The Simplest Schrödinger Equation & Particle in a Box (Q4/5)",
+    "isBeyondSyllabus": false,
+    "prompt": "How many internal nodes are there in the standing-wave wavefunction of a 1D box for $n = 1, 2, 3$?",
+    "question": "How many internal nodes are there in the standing-wave wavefunction of a 1D box for $n = 1, 2, 3$?",
+    "prerequisitesHint": "Inside a 1D box of length $L$, $-\\frac{\\hbar^2}{2m}\\frac{d^2\\psi}{dx^2} = E\\psi$ with $\\psi(0)=\\psi(L)=0$ gives $E_n = \\frac{n^2 h^2}{8mL^2}$.",
+    "markScheme": [
+      "n - 1 internal nodes: 0 nodes for n=1, 1 node for n=2, 2 nodes for n=3."
+    ],
+    "workedSolution": "Standing waves with $n$ half-wavelengths have **$n - 1$ internal nodes**: $0$ ($n=1$), $1$ ($n=2$), $2$ ($n=3$).",
+    "trapMisconception": "Assuming $E_1 = 0$ is allowed in a box, thinking energy spacings shrink in a box like in hydrogen, or assuming exact hydrogenic solutions apply unchanged to helium.",
+    "trapWhy": "Confining a wave to a finite box forces non-zero curvature and kinetic energy. And unlike hydrogen's $1/r$ Coulomb well, hard walls push levels farther apart as $n$ rises.",
+    "tldr": "Boundary conditions force curvature (E1 > 0); box E scales as n^2 / L^2 (spacings widen); multi-electron atoms need approximations.",
+    "lessonCore": "Quantization emerges naturally when wave boundary conditions restrict $\\psi$ to standing waves. For a 1D box, $E_n = n^2 h^2 / (8mL^2)$; for hydrogen, spherical boundary conditions generate $n, l, m_l$.",
+    "keyEquations": [
+      "-\\frac{\\hbar^2}{2m}\\frac{d^2\\psi}{dx^2} = E\\psi",
+      "E_n = \\frac{n^2 h^2}{8mL^2}"
+    ],
+    "connections": [
+      {
+        "label": "1.2.1 · Energy Levels",
+        "targetId": "u01-121-q1"
+      },
+      {
+        "label": "1.2.6 · |psi|^2 Probability",
+        "targetId": "u01-126-q1"
+      }
+    ]
+  },
+  {
+    "id": "u01-125-q5",
+    "unit": "Unit 01",
+    "moduleCode": "1.2.5 · Q5",
+    "title": "The Simplest Schrödinger Equation & Particle in a Box (Q5/5)",
+    "isBeyondSyllabus": false,
+    "prompt": "Why does the exact Schrödinger equation have no closed-form analytical solution for helium or heavier atoms?",
+    "question": "Why does the exact Schrödinger equation have no closed-form analytical solution for helium or heavier atoms?",
+    "prerequisitesHint": "Inside a 1D box of length $L$, $-\\frac{\\hbar^2}{2m}\\frac{d^2\\psi}{dx^2} = E\\psi$ with $\\psi(0)=\\psi(L)=0$ gives $E_n = \\frac{n^2 h^2}{8mL^2}$.",
+    "markScheme": [
+      "Multi-electron atoms have an electron-electron repulsion potential that depends on the simultaneous positions of other electrons, preventing exact separation."
+    ],
+    "workedSolution": "Even helium has an inter-electron repulsion term $e^2/(4\\pi\\varepsilon_0 r_{12})$ depending on both electrons simultaneously, so it must be solved **approximately or numerically**.",
+    "trapMisconception": "Assuming $E_1 = 0$ is allowed in a box, thinking energy spacings shrink in a box like in hydrogen, or assuming exact hydrogenic solutions apply unchanged to helium.",
+    "trapWhy": "Confining a wave to a finite box forces non-zero curvature and kinetic energy. And unlike hydrogen's $1/r$ Coulomb well, hard walls push levels farther apart as $n$ rises.",
+    "tldr": "Boundary conditions force curvature (E1 > 0); box E scales as n^2 / L^2 (spacings widen); multi-electron atoms need approximations.",
+    "lessonCore": "Quantization emerges naturally when wave boundary conditions restrict $\\psi$ to standing waves. For a 1D box, $E_n = n^2 h^2 / (8mL^2)$; for hydrogen, spherical boundary conditions generate $n, l, m_l$.",
+    "keyEquations": [
+      "-\\frac{\\hbar^2}{2m}\\frac{d^2\\psi}{dx^2} = E\\psi",
+      "E_n = \\frac{n^2 h^2}{8mL^2}"
+    ],
+    "connections": [
+      {
+        "label": "1.2.1 · Energy Levels",
+        "targetId": "u01-121-q1"
+      },
+      {
+        "label": "1.2.6 · |psi|^2 Probability",
+        "targetId": "u01-126-q1"
+      }
+    ]
+  },
+  {
+    "id": "u01-126-q1",
+    "unit": "Unit 01",
+    "moduleCode": "1.2.6 · Q1",
+    "title": "Square of the Wavefunction, Probability & Uncertainty (Q1/5)",
+    "isBeyondSyllabus": false,
+    "prompt": "Why must we square the wavefunction ($|\\psi|^2$) rather than using $\\psi$ directly as probability?",
+    "question": "Why must we square the wavefunction ($|\\psi|^2$) rather than using $\\psi$ directly as probability?",
+    "prerequisitesHint": "Born interpretation: $dP = |\\psi|^2\\,dV$. Total probability over all space equals 1. Uncertainty: $\\Delta x\\,\\Delta p \\ge \\hbar/2$.",
+    "markScheme": [
+      "psi can be negative or complex, whereas probability must be real and non-negative; |psi|^2 = psi* psi guarantees this."
+    ],
+    "workedSolution": "$\\psi$ can be negative or complex, while probabilities must be real and $\\ge 0$. Taking $|\\psi|^2 = \\psi^*\\psi$ always yields a real, non-negative **probability density**.",
+    "trapMisconception": "Confusing $|\\psi|^2$ (probability density) with probability, or thinking Heisenberg's principle limits the precision of a single position detector.",
+    "trapWhy": "Probability is density $\\times$ volume ($|\\psi|^2\\,dV$). And uncertainty is a fundamental property of prepared quantum ensembles (wavepackets), not instrument error on one reading.",
+    "tldr": "|psi|^2 is probability density (always real >= 0); integral |psi|^2 dV = 1; shrinking Delta x by 4x raises min Delta p by 4x.",
+    "lessonCore": "Born's rule turns the complex wavefunction $\\psi$ into measurable statistics via $|\\psi|^2\\,dV$. Narrowing a spatial distribution inevitably broadens its momentum distribution via $\\Delta x\\,\\Delta p \\ge \\hbar/2$.",
+    "keyEquations": [
+      "dP = |\\psi|^2\\,dV, \\quad \\int |\\psi|^2\\,dV = 1",
+      "\\Delta x\\,\\Delta p \\ge \\frac{\\hbar}{2}"
+    ],
+    "connections": [
+      {
+        "label": "1.2.2 · s-Orbitals",
+        "targetId": "u01-122-q1"
+      },
+      {
+        "label": "1.2.5 · Schrödinger",
+        "targetId": "u01-125-q1"
+      }
+    ]
+  },
+  {
+    "id": "u01-126-q2",
+    "unit": "Unit 01",
+    "moduleCode": "1.2.6 · Q2",
+    "title": "Square of the Wavefunction, Probability & Uncertainty (Q2/5)",
+    "isBeyondSyllabus": false,
+    "prompt": "What does the normalization condition $\\int |\\psi|^2\\,dV = 1$ determine, and what does it leave unchanged?",
+    "question": "What does the normalization condition $\\int |\\psi|^2\\,dV = 1$ determine, and what does it leave unchanged?",
+    "prerequisitesHint": "Born interpretation: $dP = |\\psi|^2\\,dV$. Total probability over all space equals 1. Uncertainty: $\\Delta x\\,\\Delta p \\ge \\hbar/2$.",
+    "markScheme": [
+      "Normalization fixes the overall multiplicative constant in front of psi, without changing its shape or nodes."
+    ],
+    "workedSolution": "Normalization ($\\int |\\psi|^2\\,dV = 1$) fixes the **amplitude constant** in front of $\\psi$ so total probability is $1$, leaving the **shape and nodes unchanged**.",
+    "trapMisconception": "Confusing $|\\psi|^2$ (probability density) with probability, or thinking Heisenberg's principle limits the precision of a single position detector.",
+    "trapWhy": "Probability is density $\\times$ volume ($|\\psi|^2\\,dV$). And uncertainty is a fundamental property of prepared quantum ensembles (wavepackets), not instrument error on one reading.",
+    "tldr": "|psi|^2 is probability density (always real >= 0); integral |psi|^2 dV = 1; shrinking Delta x by 4x raises min Delta p by 4x.",
+    "lessonCore": "Born's rule turns the complex wavefunction $\\psi$ into measurable statistics via $|\\psi|^2\\,dV$. Narrowing a spatial distribution inevitably broadens its momentum distribution via $\\Delta x\\,\\Delta p \\ge \\hbar/2$.",
+    "keyEquations": [
+      "dP = |\\psi|^2\\,dV, \\quad \\int |\\psi|^2\\,dV = 1",
+      "\\Delta x\\,\\Delta p \\ge \\frac{\\hbar}{2}"
+    ],
+    "connections": [
+      {
+        "label": "1.2.2 · s-Orbitals",
+        "targetId": "u01-122-q1"
+      },
+      {
+        "label": "1.2.5 · Schrödinger",
+        "targetId": "u01-125-q1"
+      }
+    ]
+  },
+  {
+    "id": "u01-126-q3",
+    "unit": "Unit 01",
+    "moduleCode": "1.2.6 · Q3",
+    "title": "Square of the Wavefunction, Probability & Uncertainty (Q3/5)",
+    "isBeyondSyllabus": false,
+    "prompt": "For hydrogen $1s$, why is the probability of finding the electron *at* the nucleus ($r=0$) zero even though $|\\psi|^2$ is largest there?",
+    "question": "For hydrogen $1s$, why is the probability of finding the electron *at* the nucleus ($r=0$) zero even though $|\\psi|^2$ is largest there?",
+    "prerequisitesHint": "Born interpretation: $dP = |\\psi|^2\\,dV$. Total probability over all space equals 1. Uncertainty: $\\Delta x\\,\\Delta p \\ge \\hbar/2$.",
+    "markScheme": [
+      "At r = 0 the shell volume 4*pi*r^2 dr is zero, so P(0) = 4*pi*(0)^2 |psi(0)|^2 = 0."
+    ],
+    "workedSolution": "The point $r=0$ has **zero volume** ($4\\pi r^2\\,dr = 0$), so density $\\times$ volume $= 0$.",
+    "trapMisconception": "Confusing $|\\psi|^2$ (probability density) with probability, or thinking Heisenberg's principle limits the precision of a single position detector.",
+    "trapWhy": "Probability is density $\\times$ volume ($|\\psi|^2\\,dV$). And uncertainty is a fundamental property of prepared quantum ensembles (wavepackets), not instrument error on one reading.",
+    "tldr": "|psi|^2 is probability density (always real >= 0); integral |psi|^2 dV = 1; shrinking Delta x by 4x raises min Delta p by 4x.",
+    "lessonCore": "Born's rule turns the complex wavefunction $\\psi$ into measurable statistics via $|\\psi|^2\\,dV$. Narrowing a spatial distribution inevitably broadens its momentum distribution via $\\Delta x\\,\\Delta p \\ge \\hbar/2$.",
+    "keyEquations": [
+      "dP = |\\psi|^2\\,dV, \\quad \\int |\\psi|^2\\,dV = 1",
+      "\\Delta x\\,\\Delta p \\ge \\frac{\\hbar}{2}"
+    ],
+    "connections": [
+      {
+        "label": "1.2.2 · s-Orbitals",
+        "targetId": "u01-122-q1"
+      },
+      {
+        "label": "1.2.5 · Schrödinger",
+        "targetId": "u01-125-q1"
+      }
+    ]
+  },
+  {
+    "id": "u01-126-q4",
+    "unit": "Unit 01",
+    "moduleCode": "1.2.6 · Q4",
+    "title": "Square of the Wavefunction, Probability & Uncertainty (Q4/5)",
+    "isBeyondSyllabus": false,
+    "prompt": "In hydrogen $1s$, the probability inside $1\\,a_0$ is $32.3\\%$ and beyond $2\\,a_0$ is $23.8\\%$. What percentage lies between $1\\,a_0$ and $2\\,a_0$?",
+    "question": "In hydrogen $1s$, the probability inside $1\\,a_0$ is $32.3\\%$ and beyond $2\\,a_0$ is $23.8\\%$. What percentage lies between $1\\,a_0$ and $2\\,a_0$?",
+    "prerequisitesHint": "Born interpretation: $dP = |\\psi|^2\\,dV$. Total probability over all space equals 1. Uncertainty: $\\Delta x\\,\\Delta p \\ge \\hbar/2$.",
+    "markScheme": [
+      "100% - 32.3% - 23.8% = 43.9%."
+    ],
+    "workedSolution": "Mutually exclusive regions sum to $100\\%$: $100 - 32.3 - 23.8 =$ **$43.9\\%$**.",
+    "trapMisconception": "Confusing $|\\psi|^2$ (probability density) with probability, or thinking Heisenberg's principle limits the precision of a single position detector.",
+    "trapWhy": "Probability is density $\\times$ volume ($|\\psi|^2\\,dV$). And uncertainty is a fundamental property of prepared quantum ensembles (wavepackets), not instrument error on one reading.",
+    "tldr": "|psi|^2 is probability density (always real >= 0); integral |psi|^2 dV = 1; shrinking Delta x by 4x raises min Delta p by 4x.",
+    "lessonCore": "Born's rule turns the complex wavefunction $\\psi$ into measurable statistics via $|\\psi|^2\\,dV$. Narrowing a spatial distribution inevitably broadens its momentum distribution via $\\Delta x\\,\\Delta p \\ge \\hbar/2$.",
+    "keyEquations": [
+      "dP = |\\psi|^2\\,dV, \\quad \\int |\\psi|^2\\,dV = 1",
+      "\\Delta x\\,\\Delta p \\ge \\frac{\\hbar}{2}"
+    ],
+    "connections": [
+      {
+        "label": "1.2.2 · s-Orbitals",
+        "targetId": "u01-122-q1"
+      },
+      {
+        "label": "1.2.5 · Schrödinger",
+        "targetId": "u01-125-q1"
+      }
+    ]
+  },
+  {
+    "id": "u01-126-q5",
+    "unit": "Unit 01",
+    "moduleCode": "1.2.6 · Q5",
+    "title": "Square of the Wavefunction, Probability & Uncertainty (Q5/5)",
+    "isBeyondSyllabus": false,
+    "prompt": "If $\\Delta x$ is made four times smaller, by what factor does minimum $\\Delta p$ change, and why does Heisenberg's relation not prevent a single position measurement from being sharp?",
+    "question": "If $\\Delta x$ is made four times smaller, by what factor does minimum $\\Delta p$ change, and why does Heisenberg's relation not prevent a single position measurement from being sharp?",
+    "prerequisitesHint": "Born interpretation: $dP = |\\psi|^2\\,dV$. Total probability over all space equals 1. Uncertainty: $\\Delta x\\,\\Delta p \\ge \\hbar/2$.",
+    "markScheme": [
+      "Minimum Delta p increases by a factor of 4. A single measurement can be arbitrarily sharp; uncertainty bounds the spread across repeated identical preparations (and conjugate momentum spread)."
+    ],
+    "workedSolution": "Since $\\Delta x\\,\\Delta p \\ge \\hbar/2$, shrinking $\\Delta x$ by $4$ raises minimum $\\Delta p$ by **$4$**. A single position reading can be arbitrarily sharp; $\\Delta x$ and $\\Delta p$ measure the **statistical spread** over an ensemble, forcing momentum spread to blow up when position is tightly localized.",
+    "trapMisconception": "Confusing $|\\psi|^2$ (probability density) with probability, or thinking Heisenberg's principle limits the precision of a single position detector.",
+    "trapWhy": "Probability is density $\\times$ volume ($|\\psi|^2\\,dV$). And uncertainty is a fundamental property of prepared quantum ensembles (wavepackets), not instrument error on one reading.",
+    "tldr": "|psi|^2 is probability density (always real >= 0); integral |psi|^2 dV = 1; shrinking Delta x by 4x raises min Delta p by 4x.",
+    "lessonCore": "Born's rule turns the complex wavefunction $\\psi$ into measurable statistics via $|\\psi|^2\\,dV$. Narrowing a spatial distribution inevitably broadens its momentum distribution via $\\Delta x\\,\\Delta p \\ge \\hbar/2$.",
+    "keyEquations": [
+      "dP = |\\psi|^2\\,dV, \\quad \\int |\\psi|^2\\,dV = 1",
+      "\\Delta x\\,\\Delta p \\ge \\frac{\\hbar}{2}"
+    ],
+    "connections": [
+      {
+        "label": "1.2.2 · s-Orbitals",
+        "targetId": "u01-122-q1"
+      },
+      {
+        "label": "1.2.5 · Schrödinger",
+        "targetId": "u01-125-q1"
+      }
+    ]
+  },
+  {
+    "id": "u01-127-q1",
+    "unit": "Unit 01",
+    "moduleCode": "1.2.7 · Q1",
+    "title": "Quantum Numbers (n, l, ml) & Subshell Capacities (Q1/5)",
+    "isBeyondSyllabus": false,
+    "prompt": "Which of $(n=4, l=4)$ and $(n=4, l=3, m_l=-3)$ is allowed, and why?",
+    "question": "Which of $(n=4, l=4)$ and $(n=4, l=3, m_l=-3)$ is allowed, and why?",
+    "prerequisitesHint": "Integer bounds: $n \\ge 1$, $0 \\le l \\le n-1$, $-l \\le m_l \\le +l$. Orbitals per subshell $= 2l+1$; orbitals per shell $= n^2$; electrons per shell $= 2n^2$.",
+    "markScheme": [
+      "(4, 4) is forbidden (l max is n - 1 = 3). (4, 3, -3) is allowed (ml = -l sits on the closed boundary)."
+    ],
+    "workedSolution": "$(4, 4)$ is **forbidden** ($l$ cannot exceed $n-1=3$). $(4, 3, -3)$ is **allowed** ($m_l$ runs from $-3$ to $+3$ inclusively).",
+    "trapMisconception": "Allowing $l = n$, rejecting $m_l = -l$, confusing orbital count ($n^2$) with electron count ($2n^2$), or answering $8$ for the capacity of $n=3$.",
+    "trapWhy": "Counting only $3s+3p$ gives $8$, forgetting the five $3d$ orbitals ($2+6+10=18$). Similarly, $n=4$ holds $32$ electrons ($2+6+10+14$), not $16$.",
+    "tldr": "0 <= l <= n-1, |ml| <= l; orbitals = n^2, electrons = 2n^2; 4f holds 14 e-; ions lose 4s before 3d.",
+    "lessonCore": "Quantum numbers $(n, l, m_l, m_s)$ uniquely index every atomic electron state via the Pauli exclusion principle, directly generating shell capacities ($2, 8, 18, 32$) and subshell capacities ($2, 6, 10, 14$).",
+    "keyEquations": [
+      "\\text{Subshell capacity} = 2(2l + 1)",
+      "\\text{Shell capacity} = 2n^2"
+    ],
+    "connections": [
+      {
+        "label": "1.2.4 · d-Orbitals",
+        "targetId": "u01-124-q1"
+      },
+      {
+        "label": "1.2.5 · Schrödinger",
+        "targetId": "u01-125-q1"
+      }
+    ]
+  },
+  {
+    "id": "u01-127-q2",
+    "unit": "Unit 01",
+    "moduleCode": "1.2.7 · Q2",
+    "title": "Quantum Numbers (n, l, ml) & Subshell Capacities (Q2/5)",
+    "isBeyondSyllabus": false,
+    "prompt": "How many orbitals and how many electrons can the $n=3$ (M) shell hold in total?",
+    "question": "How many orbitals and how many electrons can the $n=3$ (M) shell hold in total?",
+    "prerequisitesHint": "Integer bounds: $n \\ge 1$, $0 \\le l \\le n-1$, $-l \\le m_l \\le +l$. Orbitals per subshell $= 2l+1$; orbitals per shell $= n^2$; electrons per shell $= 2n^2$.",
+    "markScheme": [
+      "n^2 = 9 orbitals (one 3s, three 3p, five 3d) holding 2n^2 = 18 electrons."
+    ],
+    "workedSolution": "$n^2 = 3^2 =$ **$9$ orbitals** ($3s$, three $3p$, five $3d$), holding $2n^2 =$ **$18$ electrons**.",
+    "trapMisconception": "Allowing $l = n$, rejecting $m_l = -l$, confusing orbital count ($n^2$) with electron count ($2n^2$), or answering $8$ for the capacity of $n=3$.",
+    "trapWhy": "Counting only $3s+3p$ gives $8$, forgetting the five $3d$ orbitals ($2+6+10=18$). Similarly, $n=4$ holds $32$ electrons ($2+6+10+14$), not $16$.",
+    "tldr": "0 <= l <= n-1, |ml| <= l; orbitals = n^2, electrons = 2n^2; 4f holds 14 e-; ions lose 4s before 3d.",
+    "lessonCore": "Quantum numbers $(n, l, m_l, m_s)$ uniquely index every atomic electron state via the Pauli exclusion principle, directly generating shell capacities ($2, 8, 18, 32$) and subshell capacities ($2, 6, 10, 14$).",
+    "keyEquations": [
+      "\\text{Subshell capacity} = 2(2l + 1)",
+      "\\text{Shell capacity} = 2n^2"
+    ],
+    "connections": [
+      {
+        "label": "1.2.4 · d-Orbitals",
+        "targetId": "u01-124-q1"
+      },
+      {
+        "label": "1.2.5 · Schrödinger",
+        "targetId": "u01-125-q1"
+      }
+    ]
+  },
+  {
+    "id": "u01-127-q3",
+    "unit": "Unit 01",
+    "moduleCode": "1.2.7 · Q3",
+    "title": "Quantum Numbers (n, l, ml) & Subshell Capacities (Q3/5)",
+    "isBeyondSyllabus": false,
+    "prompt": "What subshells exist in the M shell ($n=3$), and how many orbitals and electrons fit in the $4f$ ($l=3$) subshell?",
+    "question": "What subshells exist in the M shell ($n=3$), and how many orbitals and electrons fit in the $4f$ ($l=3$) subshell?",
+    "prerequisitesHint": "Integer bounds: $n \\ge 1$, $0 \\le l \\le n-1$, $-l \\le m_l \\le +l$. Orbitals per subshell $= 2l+1$; orbitals per shell $= n^2$; electrons per shell $= 2n^2$.",
+    "markScheme": [
+      "M shell has 3s, 3p, 3d. For 4f (l = 3): 2l + 1 = 7 orbitals holding 14 electrons."
+    ],
+    "workedSolution": "The M shell ($n=3$) contains **$3s, 3p, 3d$**. For $4f$ ($l=3$): $2(3)+1 =$ **$7$ orbitals** holding **$14$ electrons**.",
+    "trapMisconception": "Allowing $l = n$, rejecting $m_l = -l$, confusing orbital count ($n^2$) with electron count ($2n^2$), or answering $8$ for the capacity of $n=3$.",
+    "trapWhy": "Counting only $3s+3p$ gives $8$, forgetting the five $3d$ orbitals ($2+6+10=18$). Similarly, $n=4$ holds $32$ electrons ($2+6+10+14$), not $16$.",
+    "tldr": "0 <= l <= n-1, |ml| <= l; orbitals = n^2, electrons = 2n^2; 4f holds 14 e-; ions lose 4s before 3d.",
+    "lessonCore": "Quantum numbers $(n, l, m_l, m_s)$ uniquely index every atomic electron state via the Pauli exclusion principle, directly generating shell capacities ($2, 8, 18, 32$) and subshell capacities ($2, 6, 10, 14$).",
+    "keyEquations": [
+      "\\text{Subshell capacity} = 2(2l + 1)",
+      "\\text{Shell capacity} = 2n^2"
+    ],
+    "connections": [
+      {
+        "label": "1.2.4 · d-Orbitals",
+        "targetId": "u01-124-q1"
+      },
+      {
+        "label": "1.2.5 · Schrödinger",
+        "targetId": "u01-125-q1"
+      }
+    ]
+  },
+  {
+    "id": "u01-127-q4",
+    "unit": "Unit 01",
+    "moduleCode": "1.2.7 · Q4",
+    "title": "Quantum Numbers (n, l, ml) & Subshell Capacities (Q4/5)",
+    "isBeyondSyllabus": false,
+    "prompt": "Is $3d^{11}$ a valid configuration for a neutral atom?",
+    "question": "Is $3d^{11}$ a valid configuration for a neutral atom?",
+    "prerequisitesHint": "Integer bounds: $n \\ge 1$, $0 \\le l \\le n-1$, $-l \\le m_l \\le +l$. Orbitals per subshell $= 2l+1$; orbitals per shell $= n^2$; electrons per shell $= 2n^2$.",
+    "markScheme": [
+      "No; 3d (l = 2) holds at most 2(2l+1) = 10 electrons."
+    ],
+    "workedSolution": "**No**: $d$ ($l=2$) has capacity $2(5) = 10$, so $3d^{11}$ is impossible.",
+    "trapMisconception": "Allowing $l = n$, rejecting $m_l = -l$, confusing orbital count ($n^2$) with electron count ($2n^2$), or answering $8$ for the capacity of $n=3$.",
+    "trapWhy": "Counting only $3s+3p$ gives $8$, forgetting the five $3d$ orbitals ($2+6+10=18$). Similarly, $n=4$ holds $32$ electrons ($2+6+10+14$), not $16$.",
+    "tldr": "0 <= l <= n-1, |ml| <= l; orbitals = n^2, electrons = 2n^2; 4f holds 14 e-; ions lose 4s before 3d.",
+    "lessonCore": "Quantum numbers $(n, l, m_l, m_s)$ uniquely index every atomic electron state via the Pauli exclusion principle, directly generating shell capacities ($2, 8, 18, 32$) and subshell capacities ($2, 6, 10, 14$).",
+    "keyEquations": [
+      "\\text{Subshell capacity} = 2(2l + 1)",
+      "\\text{Shell capacity} = 2n^2"
+    ],
+    "connections": [
+      {
+        "label": "1.2.4 · d-Orbitals",
+        "targetId": "u01-124-q1"
+      },
+      {
+        "label": "1.2.5 · Schrödinger",
+        "targetId": "u01-125-q1"
+      }
+    ]
+  },
+  {
+    "id": "u01-127-q5",
+    "unit": "Unit 01",
+    "moduleCode": "1.2.7 · Q5",
+    "title": "Quantum Numbers (n, l, ml) & Subshell Capacities (Q5/5)",
+    "isBeyondSyllabus": false,
+    "prompt": "Why does $4s$ fill before $3d$ in the aufbau sequence, yet transition-metal cations lose $4s$ electrons before $3d$?",
+    "question": "Why does $4s$ fill before $3d$ in the aufbau sequence, yet transition-metal cations lose $4s$ electrons before $3d$?",
+    "prerequisitesHint": "Integer bounds: $n \\ge 1$, $0 \\le l \\le n-1$, $-l \\le m_l \\le +l$. Orbitals per subshell $= 2l+1$; orbitals per shell $= n^2$; electrons per shell $= 2n^2$.",
+    "markScheme": [
+      "Aufbau tracks total atomic energy during neutral filling, whereas for Z >= 21, 3d actually lies lower in energy than 4s, so 4s electrons are ionized first."
+    ],
+    "workedSolution": "Placing $4s$ before $3d$ is a neutral-atom filling heuristic; once $Z \\ge 21$, $3d$ lies **lower in energy** than $4s$, so ionization removes the higher-energy $4s$ electrons first.",
+    "trapMisconception": "Allowing $l = n$, rejecting $m_l = -l$, confusing orbital count ($n^2$) with electron count ($2n^2$), or answering $8$ for the capacity of $n=3$.",
+    "trapWhy": "Counting only $3s+3p$ gives $8$, forgetting the five $3d$ orbitals ($2+6+10=18$). Similarly, $n=4$ holds $32$ electrons ($2+6+10+14$), not $16$.",
+    "tldr": "0 <= l <= n-1, |ml| <= l; orbitals = n^2, electrons = 2n^2; 4f holds 14 e-; ions lose 4s before 3d.",
+    "lessonCore": "Quantum numbers $(n, l, m_l, m_s)$ uniquely index every atomic electron state via the Pauli exclusion principle, directly generating shell capacities ($2, 8, 18, 32$) and subshell capacities ($2, 6, 10, 14$).",
+    "keyEquations": [
+      "\\text{Subshell capacity} = 2(2l + 1)",
+      "\\text{Shell capacity} = 2n^2"
+    ],
+    "connections": [
+      {
+        "label": "1.2.4 · d-Orbitals",
+        "targetId": "u01-124-q1"
+      },
+      {
+        "label": "1.2.5 · Schrödinger",
+        "targetId": "u01-125-q1"
+      }
+    ]
+  },
+  {
+    "id": "u01-131-q1",
+    "unit": "Unit 01",
+    "moduleCode": "1.3.1 · Q1",
+    "title": "Types of Radioactivity & Decay Equations (Q1/5)",
+    "isBeyondSyllabus": false,
+    "prompt": "$^{210}_{84}\\text{Po}$ emits an $\\alpha$ particle. Write the daughter nuclide.",
+    "question": "$^{210}_{84}\\text{Po}$ emits an $\\alpha$ particle. Write the daughter nuclide.",
+    "prerequisitesHint": "Conserve both mass number $A$ and charge $Z$. Remember that $\\beta^+$ requires $2m_ec^2 = 1.022\\text{ MeV}$ of atomic mass difference.",
+    "markScheme": [
+      "206_82Pb (Delta A = -4, Delta Z = -2)."
+    ],
+    "workedSolution": "$A = 210 - 4 = 206$, $Z = 84 - 2 = 82$ ($\\text{Pb}$): **$^{206}_{82}\\text{Pb}$**.",
+    "trapMisconception": "Using $0.511\\text{ MeV}$ as the $\\beta^+$ threshold, omitting the neutrino/antineutrino, or changing $A$ during $\\beta$ decay.",
+    "trapWhy": "$0.511\\text{ MeV}$ applies to bare nuclei, whereas chemistry tables list neutral atomic masses ($2m_ec^2 = 1.022\\text{ MeV}$). Electrons/positrons have $A=0$, so $A$ never changes in $\\beta$ decay.",
+    "tldr": "Alpha: A-4, Z-2; Beta-: Z+1 (+ e- + antineutrino); Beta+/EC: Z-1 (Beta+ needs > 1.022 MeV); Gamma: A, Z unchanged.",
+    "lessonCore": "Radioactive decay modes conserve total nucleon number $A$ and charge $Z$. Neutron-rich nuclides undergo $\\beta^-$, proton-rich nuclides undergo $\\beta^+$ or EC, and heavy nuclei emit $\\alpha$ particles.",
+    "keyEquations": [
+      "\\ce{^{A}_{Z}X -> ^{A-4}_{Z-2}Y + ^{4}_{2}He}",
+      "\\Delta E_{\\text{min}}(\\beta^+) = 2m_ec^2 = 1.022\\text{ MeV}"
+    ],
+    "connections": [
+      {
+        "label": "1.1.1 · Nucleons",
+        "targetId": "u01-111-q1"
+      },
+      {
+        "label": "1.3.2 · Decay Rates",
+        "targetId": "u01-132-q1"
+      }
+    ]
+  },
+  {
+    "id": "u01-131-q2",
+    "unit": "Unit 01",
+    "moduleCode": "1.3.1 · Q2",
+    "title": "Types of Radioactivity & Decay Equations (Q2/5)",
+    "isBeyondSyllabus": false,
+    "prompt": "Write the balanced $\\beta^-$ decay equation for $^{60}_{27}\\text{Co}$, naming both emitted particles.",
+    "question": "Write the balanced $\\beta^-$ decay equation for $^{60}_{27}\\text{Co}$, naming both emitted particles.",
+    "prerequisitesHint": "Conserve both mass number $A$ and charge $Z$. Remember that $\\beta^+$ requires $2m_ec^2 = 1.022\\text{ MeV}$ of atomic mass difference.",
+    "markScheme": [
+      "60_27Co -> 60_28Ni + 0_-1e + antineutrino (emits an electron and an antineutrino)."
+    ],
+    "workedSolution": "$^{60}_{27}\\text{Co} \\to ^{60}_{28}\\text{Ni} + e^- + \\bar{\\nu}_e$ (emits an **electron** and an **antineutrino**).",
+    "trapMisconception": "Using $0.511\\text{ MeV}$ as the $\\beta^+$ threshold, omitting the neutrino/antineutrino, or changing $A$ during $\\beta$ decay.",
+    "trapWhy": "$0.511\\text{ MeV}$ applies to bare nuclei, whereas chemistry tables list neutral atomic masses ($2m_ec^2 = 1.022\\text{ MeV}$). Electrons/positrons have $A=0$, so $A$ never changes in $\\beta$ decay.",
+    "tldr": "Alpha: A-4, Z-2; Beta-: Z+1 (+ e- + antineutrino); Beta+/EC: Z-1 (Beta+ needs > 1.022 MeV); Gamma: A, Z unchanged.",
+    "lessonCore": "Radioactive decay modes conserve total nucleon number $A$ and charge $Z$. Neutron-rich nuclides undergo $\\beta^-$, proton-rich nuclides undergo $\\beta^+$ or EC, and heavy nuclei emit $\\alpha$ particles.",
+    "keyEquations": [
+      "\\ce{^{A}_{Z}X -> ^{A-4}_{Z-2}Y + ^{4}_{2}He}",
+      "\\Delta E_{\\text{min}}(\\beta^+) = 2m_ec^2 = 1.022\\text{ MeV}"
+    ],
+    "connections": [
+      {
+        "label": "1.1.1 · Nucleons",
+        "targetId": "u01-111-q1"
+      },
+      {
+        "label": "1.3.2 · Decay Rates",
+        "targetId": "u01-132-q1"
+      }
+    ]
+  },
+  {
+    "id": "u01-131-q3",
+    "unit": "Unit 01",
+    "moduleCode": "1.3.1 · Q3",
+    "title": "Types of Radioactivity & Decay Equations (Q3/5)",
+    "isBeyondSyllabus": false,
+    "prompt": "Compare $\\beta^+$ decay and electron capture for $^{11}_{6}\\text{C} \\to\\ ^{11}_{5}\\text{B}$: why is $\\beta^+$ blocked if the atomic mass difference is $0.5\\text{ MeV}$?",
+    "question": "Compare $\\beta^+$ decay and electron capture for $^{11}_{6}\\text{C} \\to\\ ^{11}_{5}\\text{B}$: why is $\\beta^+$ blocked if the atomic mass difference is $0.5\\text{ MeV}$?",
+    "prerequisitesHint": "Conserve both mass number $A$ and charge $Z$. Remember that $\\beta^+$ requires $2m_ec^2 = 1.022\\text{ MeV}$ of atomic mass difference.",
+    "markScheme": [
+      "Beta-plus must create a positron and leave one fewer orbital electron, requiring >= 2 m_e c^2 = 1.022 MeV; at 0.5 MeV only electron capture can occur."
+    ],
+    "workedSolution": "Using atomic masses, $\\beta^+$ decay requires creating a positron and shedding an atomic electron, costing **$2m_ec^2 = 1.022\\text{ MeV}$**. Since $0.5 < 1.022\\text{ MeV}$, only **electron capture** is open.",
+    "trapMisconception": "Using $0.511\\text{ MeV}$ as the $\\beta^+$ threshold, omitting the neutrino/antineutrino, or changing $A$ during $\\beta$ decay.",
+    "trapWhy": "$0.511\\text{ MeV}$ applies to bare nuclei, whereas chemistry tables list neutral atomic masses ($2m_ec^2 = 1.022\\text{ MeV}$). Electrons/positrons have $A=0$, so $A$ never changes in $\\beta$ decay.",
+    "tldr": "Alpha: A-4, Z-2; Beta-: Z+1 (+ e- + antineutrino); Beta+/EC: Z-1 (Beta+ needs > 1.022 MeV); Gamma: A, Z unchanged.",
+    "lessonCore": "Radioactive decay modes conserve total nucleon number $A$ and charge $Z$. Neutron-rich nuclides undergo $\\beta^-$, proton-rich nuclides undergo $\\beta^+$ or EC, and heavy nuclei emit $\\alpha$ particles.",
+    "keyEquations": [
+      "\\ce{^{A}_{Z}X -> ^{A-4}_{Z-2}Y + ^{4}_{2}He}",
+      "\\Delta E_{\\text{min}}(\\beta^+) = 2m_ec^2 = 1.022\\text{ MeV}"
+    ],
+    "connections": [
+      {
+        "label": "1.1.1 · Nucleons",
+        "targetId": "u01-111-q1"
+      },
+      {
+        "label": "1.3.2 · Decay Rates",
+        "targetId": "u01-132-q1"
+      }
+    ]
+  },
+  {
+    "id": "u01-131-q4",
+    "unit": "Unit 01",
+    "moduleCode": "1.3.1 · Q4",
+    "title": "Types of Radioactivity & Decay Equations (Q4/5)",
+    "isBeyondSyllabus": false,
+    "prompt": "Why is a $\\gamma$ ray often emitted after $\\beta$ decay, and what does it do to $A$ and $Z$?",
+    "question": "Why is a $\\gamma$ ray often emitted after $\\beta$ decay, and what does it do to $A$ and $Z$?",
+    "prerequisitesHint": "Conserve both mass number $A$ and charge $Z$. Remember that $\\beta^+$ requires $2m_ec^2 = 1.022\\text{ MeV}$ of atomic mass difference.",
+    "markScheme": [
+      "The daughter nucleus is often formed in an excited nuclear state and sheds excess energy as a gamma photon; Delta A = 0, Delta Z = 0."
+    ],
+    "workedSolution": "The daughter nucleus is left in an **excited state** and relaxes by emitting a $\\gamma$ photon; **$A$ and $Z$ are unchanged**.",
+    "trapMisconception": "Using $0.511\\text{ MeV}$ as the $\\beta^+$ threshold, omitting the neutrino/antineutrino, or changing $A$ during $\\beta$ decay.",
+    "trapWhy": "$0.511\\text{ MeV}$ applies to bare nuclei, whereas chemistry tables list neutral atomic masses ($2m_ec^2 = 1.022\\text{ MeV}$). Electrons/positrons have $A=0$, so $A$ never changes in $\\beta$ decay.",
+    "tldr": "Alpha: A-4, Z-2; Beta-: Z+1 (+ e- + antineutrino); Beta+/EC: Z-1 (Beta+ needs > 1.022 MeV); Gamma: A, Z unchanged.",
+    "lessonCore": "Radioactive decay modes conserve total nucleon number $A$ and charge $Z$. Neutron-rich nuclides undergo $\\beta^-$, proton-rich nuclides undergo $\\beta^+$ or EC, and heavy nuclei emit $\\alpha$ particles.",
+    "keyEquations": [
+      "\\ce{^{A}_{Z}X -> ^{A-4}_{Z-2}Y + ^{4}_{2}He}",
+      "\\Delta E_{\\text{min}}(\\beta^+) = 2m_ec^2 = 1.022\\text{ MeV}"
+    ],
+    "connections": [
+      {
+        "label": "1.1.1 · Nucleons",
+        "targetId": "u01-111-q1"
+      },
+      {
+        "label": "1.3.2 · Decay Rates",
+        "targetId": "u01-132-q1"
+      }
+    ]
+  },
+  {
+    "id": "u01-131-q5",
+    "unit": "Unit 01",
+    "moduleCode": "1.3.1 · Q5",
+    "title": "Types of Radioactivity & Decay Equations (Q5/5)",
+    "isBeyondSyllabus": false,
+    "prompt": "Why does $\\alpha$ radiation stop in paper and $\\beta$ in millimetres of aluminium, while $\\gamma$ needs centimetres of lead?",
+    "question": "Why does $\\alpha$ radiation stop in paper and $\\beta$ in millimetres of aluminium, while $\\gamma$ needs centimetres of lead?",
+    "prerequisitesHint": "Conserve both mass number $A$ and charge $Z$. Remember that $\\beta^+$ requires $2m_ec^2 = 1.022\\text{ MeV}$ of atomic mass difference.",
+    "markScheme": [
+      "Alpha is heavy and doubly charged (+2), ionizing densely over short paths; beta is lighter (-1/+1) and penetrates further; gamma is an uncharged photon."
+    ],
+    "workedSolution": "$\\alpha$ ($+2$, heavy) interacts strongly and loses energy in paper; $\\beta$ ($\\pm 1$, light) penetrates $\\text{mm}$ of $\\text{Al}$; $\\gamma$ (neutral photon) needs $\\text{cm}$ of dense $\\text{Pb}$.",
+    "trapMisconception": "Using $0.511\\text{ MeV}$ as the $\\beta^+$ threshold, omitting the neutrino/antineutrino, or changing $A$ during $\\beta$ decay.",
+    "trapWhy": "$0.511\\text{ MeV}$ applies to bare nuclei, whereas chemistry tables list neutral atomic masses ($2m_ec^2 = 1.022\\text{ MeV}$). Electrons/positrons have $A=0$, so $A$ never changes in $\\beta$ decay.",
+    "tldr": "Alpha: A-4, Z-2; Beta-: Z+1 (+ e- + antineutrino); Beta+/EC: Z-1 (Beta+ needs > 1.022 MeV); Gamma: A, Z unchanged.",
+    "lessonCore": "Radioactive decay modes conserve total nucleon number $A$ and charge $Z$. Neutron-rich nuclides undergo $\\beta^-$, proton-rich nuclides undergo $\\beta^+$ or EC, and heavy nuclei emit $\\alpha$ particles.",
+    "keyEquations": [
+      "\\ce{^{A}_{Z}X -> ^{A-4}_{Z-2}Y + ^{4}_{2}He}",
+      "\\Delta E_{\\text{min}}(\\beta^+) = 2m_ec^2 = 1.022\\text{ MeV}"
+    ],
+    "connections": [
+      {
+        "label": "1.1.1 · Nucleons",
+        "targetId": "u01-111-q1"
+      },
+      {
+        "label": "1.3.2 · Decay Rates",
+        "targetId": "u01-132-q1"
+      }
+    ]
+  },
+  {
+    "id": "u01-132-q1",
+    "unit": "Unit 01",
+    "moduleCode": "1.3.2 · Q1",
+    "title": "Radioactive Decay Kinetics & Decay Chains (Q1/5)",
+    "isBeyondSyllabus": false,
+    "prompt": "What fraction of a radioactive sample remains after $4.5$ half-lives?",
+    "question": "What fraction of a radioactive sample remains after $4.5$ half-lives?",
+    "prerequisitesHint": "First-order kinetics: $N(t) = N_0 e^{-\\lambda t} = N_0 (1/2)^{t/t_{1/2}}$, $A = \\lambda N$, and $\\lambda = \\ln 2 / t_{1/2}$.",
+    "markScheme": [
+      "(1/2)^4.5 = 0.0442 (4.42% remaining)."
+    ],
+    "workedSolution": "$N/N_0 = 2^{-4.5} = 2^{-4} \\times 2^{-0.5} = 0.0625 \\times 0.7071 =$ **$0.0442$** ($4.4\\%$ remaining).",
+    "trapMisconception": "Rounding $4.5$ half-lives to $4$ or $5$, reporting the decayed fraction ($95.6\\%$) instead of the remaining fraction ($4.4\\%$), or assuming $n_\\beta = n_\\alpha$.",
+    "trapWhy": "Always compute $2^{-t/t_{1/2}}$ directly for fractional half-lives, and track $\\Delta Z = -2n_\\alpha + n_\\beta$ separately from $\\Delta A = -4n_\\alpha$.",
+    "tldr": "Remaining = 2^(-t/t_half); A = lambda N (same exponential shape); in chains, solve n_alpha from Delta A then n_beta from Delta Z.",
+    "lessonCore": "Radioactive decay obeys strict first-order kinetics: $N(t) = N_0 e^{-\\lambda t}$ with constant $t_{1/2} = \\ln 2 / \\lambda$. In multi-step decay chains, $\\alpha$ emissions set $\\Delta A$ while $\\beta^-$ emissions adjust $Z$ back toward stability.",
+    "keyEquations": [
+      "A = \\lambda N, \\quad t_{1/2} = \\frac{\\ln 2}{\\lambda}",
+      "\\Delta A = -4n_\\alpha, \\quad \\Delta Z = -2n_\\alpha + n_\\beta"
+    ],
+    "connections": [
+      {
+        "label": "1.3.1 · Decay Modes",
+        "targetId": "u01-131-q1"
+      },
+      {
+        "label": "1.3.3 · Nuclear Reactions",
+        "targetId": "u01-133-q1"
+      }
+    ]
+  },
+  {
+    "id": "u01-132-q2",
+    "unit": "Unit 01",
+    "moduleCode": "1.3.2 · Q2",
+    "title": "Radioactive Decay Kinetics & Decay Chains (Q2/5)",
+    "isBeyondSyllabus": false,
+    "prompt": "Why does the activity curve $A(t)$ have the exact same exponential shape as the atom-count curve $N(t)$?",
+    "question": "Why does the activity curve $A(t)$ have the exact same exponential shape as the atom-count curve $N(t)$?",
+    "prerequisitesHint": "First-order kinetics: $N(t) = N_0 e^{-\\lambda t} = N_0 (1/2)^{t/t_{1/2}}$, $A = \\lambda N$, and $\\lambda = \\ln 2 / t_{1/2}$.",
+    "markScheme": [
+      "A(t) = lambda N(t) with constant lambda, so both decay as e^(-lambda t) and differ only by a constant scale factor."
+    ],
+    "workedSolution": "Since $A = \\lambda N$ and $\\lambda$ is constant, $A(t) = A_0 e^{-\\lambda t}$ and $N(t) = N_0 e^{-\\lambda t}$ are **identical curves up to a scale factor**.",
+    "trapMisconception": "Rounding $4.5$ half-lives to $4$ or $5$, reporting the decayed fraction ($95.6\\%$) instead of the remaining fraction ($4.4\\%$), or assuming $n_\\beta = n_\\alpha$.",
+    "trapWhy": "Always compute $2^{-t/t_{1/2}}$ directly for fractional half-lives, and track $\\Delta Z = -2n_\\alpha + n_\\beta$ separately from $\\Delta A = -4n_\\alpha$.",
+    "tldr": "Remaining = 2^(-t/t_half); A = lambda N (same exponential shape); in chains, solve n_alpha from Delta A then n_beta from Delta Z.",
+    "lessonCore": "Radioactive decay obeys strict first-order kinetics: $N(t) = N_0 e^{-\\lambda t}$ with constant $t_{1/2} = \\ln 2 / \\lambda$. In multi-step decay chains, $\\alpha$ emissions set $\\Delta A$ while $\\beta^-$ emissions adjust $Z$ back toward stability.",
+    "keyEquations": [
+      "A = \\lambda N, \\quad t_{1/2} = \\frac{\\ln 2}{\\lambda}",
+      "\\Delta A = -4n_\\alpha, \\quad \\Delta Z = -2n_\\alpha + n_\\beta"
+    ],
+    "connections": [
+      {
+        "label": "1.3.1 · Decay Modes",
+        "targetId": "u01-131-q1"
+      },
+      {
+        "label": "1.3.3 · Nuclear Reactions",
+        "targetId": "u01-133-q1"
+      }
+    ]
+  },
+  {
+    "id": "u01-132-q3",
+    "unit": "Unit 01",
+    "moduleCode": "1.3.2 · Q3",
+    "title": "Radioactive Decay Kinetics & Decay Chains (Q3/5)",
+    "isBeyondSyllabus": false,
+    "prompt": "Starting with $1.000\\text{ g}$ of $^{90}\\text{Sr}$, $0.953\\text{ g}$ remains after $2.00\\text{ yr}$. Calculate the decay constant $\\lambda$ and half-life $t_{1/2}$.",
+    "question": "Starting with $1.000\\text{ g}$ of $^{90}\\text{Sr}$, $0.953\\text{ g}$ remains after $2.00\\text{ yr}$. Calculate the decay constant $\\lambda$ and half-life $t_{1/2}$.",
+    "prerequisitesHint": "First-order kinetics: $N(t) = N_0 e^{-\\lambda t} = N_0 (1/2)^{t/t_{1/2}}$, $A = \\lambda N$, and $\\lambda = \\ln 2 / t_{1/2}$.",
+    "markScheme": [
+      "lambda = -ln(0.953)/2.00 = 0.0241 yr^-1; t_1/2 = 0.693 / 0.0241 = 28.8 yr."
+    ],
+    "workedSolution": "$\\lambda = -\\frac{\\ln(0.953/1.000)}{2.00\\text{ yr}} = 0.02407\\text{ yr}^{-1}$, giving $t_{1/2} = \\frac{\\ln 2}{\\lambda} =$ **$28.8\\text{ yr}$**.",
+    "trapMisconception": "Rounding $4.5$ half-lives to $4$ or $5$, reporting the decayed fraction ($95.6\\%$) instead of the remaining fraction ($4.4\\%$), or assuming $n_\\beta = n_\\alpha$.",
+    "trapWhy": "Always compute $2^{-t/t_{1/2}}$ directly for fractional half-lives, and track $\\Delta Z = -2n_\\alpha + n_\\beta$ separately from $\\Delta A = -4n_\\alpha$.",
+    "tldr": "Remaining = 2^(-t/t_half); A = lambda N (same exponential shape); in chains, solve n_alpha from Delta A then n_beta from Delta Z.",
+    "lessonCore": "Radioactive decay obeys strict first-order kinetics: $N(t) = N_0 e^{-\\lambda t}$ with constant $t_{1/2} = \\ln 2 / \\lambda$. In multi-step decay chains, $\\alpha$ emissions set $\\Delta A$ while $\\beta^-$ emissions adjust $Z$ back toward stability.",
+    "keyEquations": [
+      "A = \\lambda N, \\quad t_{1/2} = \\frac{\\ln 2}{\\lambda}",
+      "\\Delta A = -4n_\\alpha, \\quad \\Delta Z = -2n_\\alpha + n_\\beta"
+    ],
+    "connections": [
+      {
+        "label": "1.3.1 · Decay Modes",
+        "targetId": "u01-131-q1"
+      },
+      {
+        "label": "1.3.3 · Nuclear Reactions",
+        "targetId": "u01-133-q1"
+      }
+    ]
+  },
+  {
+    "id": "u01-132-q4",
+    "unit": "Unit 01",
+    "moduleCode": "1.3.2 · Q4",
+    "title": "Radioactive Decay Kinetics & Decay Chains (Q4/5)",
+    "isBeyondSyllabus": false,
+    "prompt": "Why is half-life independent of starting amount, temperature, and chemical form?",
+    "question": "Why is half-life independent of starting amount, temperature, and chemical form?",
+    "prerequisitesHint": "First-order kinetics: $N(t) = N_0 e^{-\\lambda t} = N_0 (1/2)^{t/t_{1/2}}$, $A = \\lambda N$, and $\\lambda = \\ln 2 / t_{1/2}$.",
+    "markScheme": [
+      "Nuclear decay is a first-order statistical property of the nucleus itself, unaffected by chemical bonding or thermal energies."
+    ],
+    "workedSolution": "Nuclear energy scales ($\\text{MeV}$) dwarf chemical/thermal energies ($\\text{eV}$), so decay is a purely nuclear, first-order statistical process.",
+    "trapMisconception": "Rounding $4.5$ half-lives to $4$ or $5$, reporting the decayed fraction ($95.6\\%$) instead of the remaining fraction ($4.4\\%$), or assuming $n_\\beta = n_\\alpha$.",
+    "trapWhy": "Always compute $2^{-t/t_{1/2}}$ directly for fractional half-lives, and track $\\Delta Z = -2n_\\alpha + n_\\beta$ separately from $\\Delta A = -4n_\\alpha$.",
+    "tldr": "Remaining = 2^(-t/t_half); A = lambda N (same exponential shape); in chains, solve n_alpha from Delta A then n_beta from Delta Z.",
+    "lessonCore": "Radioactive decay obeys strict first-order kinetics: $N(t) = N_0 e^{-\\lambda t}$ with constant $t_{1/2} = \\ln 2 / \\lambda$. In multi-step decay chains, $\\alpha$ emissions set $\\Delta A$ while $\\beta^-$ emissions adjust $Z$ back toward stability.",
+    "keyEquations": [
+      "A = \\lambda N, \\quad t_{1/2} = \\frac{\\ln 2}{\\lambda}",
+      "\\Delta A = -4n_\\alpha, \\quad \\Delta Z = -2n_\\alpha + n_\\beta"
+    ],
+    "connections": [
+      {
+        "label": "1.3.1 · Decay Modes",
+        "targetId": "u01-131-q1"
+      },
+      {
+        "label": "1.3.3 · Nuclear Reactions",
+        "targetId": "u01-133-q1"
+      }
+    ]
+  },
+  {
+    "id": "u01-132-q5",
+    "unit": "Unit 01",
+    "moduleCode": "1.3.2 · Q5",
+    "title": "Radioactive Decay Kinetics & Decay Chains (Q5/5)",
+    "isBeyondSyllabus": false,
+    "prompt": "In the $^{238}_{92}\\text{U} \\to ^{206}_{82}\\text{Pb}$ chain, find $n_\\alpha$ and $n_\\beta$, and explain why $n_\\beta = 6$ rather than $8$.",
+    "question": "In the $^{238}_{92}\\text{U} \\to ^{206}_{82}\\text{Pb}$ chain, find $n_\\alpha$ and $n_\\beta$, and explain why $n_\\beta = 6$ rather than $8$.",
+    "prerequisitesHint": "First-order kinetics: $N(t) = N_0 e^{-\\lambda t} = N_0 (1/2)^{t/t_{1/2}}$, $A = \\lambda N$, and $\\lambda = \\ln 2 / t_{1/2}$.",
+    "markScheme": [
+      "n_alpha = (238 - 206)/4 = 8; 8 alphas drop Z by 16 (92 -> 76), so n_beta = 82 - 76 = 6 beta-minus steps raise Z back to 82."
+    ],
+    "workedSolution": "$\\Delta A = 32 \\implies n_\\alpha = 32/4 =$ **$8$**. Eight $\\alpha$'s drop $Z$ by $16$ ($92 \\to 76$), so **$n_\\beta = 82 - 76 = 6$** $\\beta^-$ decays are needed (not $8$, because $\\text{Pb}$ sits at $Z=82$, not $84$).",
+    "trapMisconception": "Rounding $4.5$ half-lives to $4$ or $5$, reporting the decayed fraction ($95.6\\%$) instead of the remaining fraction ($4.4\\%$), or assuming $n_\\beta = n_\\alpha$.",
+    "trapWhy": "Always compute $2^{-t/t_{1/2}}$ directly for fractional half-lives, and track $\\Delta Z = -2n_\\alpha + n_\\beta$ separately from $\\Delta A = -4n_\\alpha$.",
+    "tldr": "Remaining = 2^(-t/t_half); A = lambda N (same exponential shape); in chains, solve n_alpha from Delta A then n_beta from Delta Z.",
+    "lessonCore": "Radioactive decay obeys strict first-order kinetics: $N(t) = N_0 e^{-\\lambda t}$ with constant $t_{1/2} = \\ln 2 / \\lambda$. In multi-step decay chains, $\\alpha$ emissions set $\\Delta A$ while $\\beta^-$ emissions adjust $Z$ back toward stability.",
+    "keyEquations": [
+      "A = \\lambda N, \\quad t_{1/2} = \\frac{\\ln 2}{\\lambda}",
+      "\\Delta A = -4n_\\alpha, \\quad \\Delta Z = -2n_\\alpha + n_\\beta"
+    ],
+    "connections": [
+      {
+        "label": "1.3.1 · Decay Modes",
+        "targetId": "u01-131-q1"
+      },
+      {
+        "label": "1.3.3 · Nuclear Reactions",
+        "targetId": "u01-133-q1"
+      }
+    ]
+  },
+  {
+    "id": "u01-133-q1",
+    "unit": "Unit 01",
+    "moduleCode": "1.3.3 · Q1",
+    "title": "Nuclear Reactions, Mass Defect & Binding Energy (Q1/5)",
+    "isBeyondSyllabus": false,
+    "prompt": "Why is $^{56}\\text{Fe}$ the endpoint (peak of $E_B/A$) of both fusion and fission energy release?",
+    "question": "Why is $^{56}\\text{Fe}$ the endpoint (peak of $E_B/A$) of both fusion and fission energy release?",
+    "prerequisitesHint": "Use $\\Delta E = \\Delta m\\,c^2$ and $Q = (m_{\\text{reactants}} - m_{\\text{products}})c^2$. Nuclear stability peaks where $E_B/A$ is maximized near $^{56}\\text{Fe}$.",
+    "markScheme": [
+      "Short-range strong force binding saturates while long-range proton-proton Coulomb repulsion keeps growing, peaking EB/A near A = 56."
+    ],
+    "workedSolution": "The **short-range strong force** binds only nearest neighbours, whereas **long-range Coulomb repulsion** acts across all protons. Beyond $A \\approx 56$, Coulomb repulsion grows faster than strong binding, so $E_B/A$ peaks near $^{56}\\text{Fe}$.",
+    "trapMisconception": "Adding an extra electron mass when subtracting atomic masses in $\\beta^-$ decay, or thinking fission/fusion release energy because mass is 'created'.",
+    "trapWhy": "In $\\beta^-$ decay, $Z$ rises by $1$, so the daughter atom's tabulated mass already includes the extra electron. Energy is always released when $E_B/A$ *increases* (products are lighter, $\\Delta m < 0$).",
+    "tldr": "EB/A peaks near 56Fe; energy is released when products are lighter (Delta E = Delta m c^2); in beta- atomic masses, the emitted e- is already counted in the daughter atom.",
+    "lessonCore": "Nuclear reactions rearrange nucleons toward higher binding energy per nucleon ($E_B/A$). Light nuclei release energy via fusion and heavy nuclei via fission, both governed by $\\Delta E = \\Delta m\\,c^2$.",
+    "keyEquations": [
+      "E_B = \\Delta m\\,c^2",
+      "Q = (m_{\\text{reactants}} - m_{\\text{products}})c^2"
+    ],
+    "connections": [
+      {
+        "label": "1.3.1 · Decay Modes",
+        "targetId": "u01-131-q1"
+      },
+      {
+        "label": "1.3.2 · Decay Rates",
+        "targetId": "u01-132-q1"
+      }
+    ]
+  },
+  {
+    "id": "u01-133-q2",
+    "unit": "Unit 01",
+    "moduleCode": "1.3.3 · Q2",
+    "title": "Nuclear Reactions, Mass Defect & Binding Energy (Q2/5)",
+    "isBeyondSyllabus": false,
+    "prompt": "Why does fusion of hydrogen release energy if the product nucleus is lighter than the reactants?",
+    "question": "Why does fusion of hydrogen release energy if the product nucleus is lighter than the reactants?",
+    "prerequisitesHint": "Use $\\Delta E = \\Delta m\\,c^2$ and $Q = (m_{\\text{reactants}} - m_{\\text{products}})c^2$. Nuclear stability peaks where $E_B/A$ is maximized near $^{56}\\text{Fe}$.",
+    "markScheme": [
+      "Mass is converted into energy via E = Delta m c^2; higher binding energy per nucleon means the bound product has lower mass than free reactants."
+    ],
+    "workedSolution": "Because $E_B = \\Delta m\\,c^2$, a more tightly bound nucleus has a **lower rest mass**; the 'missing' mass $\\Delta m$ is released as kinetic/photon energy.",
+    "trapMisconception": "Adding an extra electron mass when subtracting atomic masses in $\\beta^-$ decay, or thinking fission/fusion release energy because mass is 'created'.",
+    "trapWhy": "In $\\beta^-$ decay, $Z$ rises by $1$, so the daughter atom's tabulated mass already includes the extra electron. Energy is always released when $E_B/A$ *increases* (products are lighter, $\\Delta m < 0$).",
+    "tldr": "EB/A peaks near 56Fe; energy is released when products are lighter (Delta E = Delta m c^2); in beta- atomic masses, the emitted e- is already counted in the daughter atom.",
+    "lessonCore": "Nuclear reactions rearrange nucleons toward higher binding energy per nucleon ($E_B/A$). Light nuclei release energy via fusion and heavy nuclei via fission, both governed by $\\Delta E = \\Delta m\\,c^2$.",
+    "keyEquations": [
+      "E_B = \\Delta m\\,c^2",
+      "Q = (m_{\\text{reactants}} - m_{\\text{products}})c^2"
+    ],
+    "connections": [
+      {
+        "label": "1.3.1 · Decay Modes",
+        "targetId": "u01-131-q1"
+      },
+      {
+        "label": "1.3.2 · Decay Rates",
+        "targetId": "u01-132-q1"
+      }
+    ]
+  },
+  {
+    "id": "u01-133-q3",
+    "unit": "Unit 01",
+    "moduleCode": "1.3.3 · Q3",
+    "title": "Nuclear Reactions, Mass Defect & Binding Energy (Q3/5)",
+    "isBeyondSyllabus": false,
+    "prompt": "In $^{60}_{27}\\text{Co} \\to ^{60}_{28}\\text{Ni} + e^-$, why must we account for electron masses carefully when using tabulated atomic masses to compute $\\Delta m$?",
+    "question": "In $^{60}_{27}\\text{Co} \\to ^{60}_{28}\\text{Ni} + e^-$, why must we account for electron masses carefully when using tabulated atomic masses to compute $\\Delta m$?",
+    "prerequisitesHint": "Use $\\Delta E = \\Delta m\\,c^2$ and $Q = (m_{\\text{reactants}} - m_{\\text{products}})c^2$. Nuclear stability peaks where $E_B/A$ is maximized near $^{56}\\text{Fe}$.",
+    "markScheme": [
+      "Tabulated atomic masses include Z electrons. Co-60 has 27 electrons while Ni-60 has 28, so the 1 emitted beta-electron mass is already inside Ni-60's atomic mass."
+    ],
+    "workedSolution": "$^{60}_{27}\\text{Co}$ atom ($27\\,e^-$) $\\to$ $^{60}_{28}\\text{Ni}$ nucleus ($+28$ protons) $+\\ 27$ original $e^- + 1\\ \\beta^-$. Because $27 + 1 = 28\\,e^-$ matches a neutral $^{60}\\text{Ni}$ atom, $\\Delta m = m_{\\text{atom}}(\\text{Ni}) - m_{\\text{atom}}(\\text{Co})$ directly—do **not** add an extra electron mass to the atomic-mass difference.",
+    "trapMisconception": "Adding an extra electron mass when subtracting atomic masses in $\\beta^-$ decay, or thinking fission/fusion release energy because mass is 'created'.",
+    "trapWhy": "In $\\beta^-$ decay, $Z$ rises by $1$, so the daughter atom's tabulated mass already includes the extra electron. Energy is always released when $E_B/A$ *increases* (products are lighter, $\\Delta m < 0$).",
+    "tldr": "EB/A peaks near 56Fe; energy is released when products are lighter (Delta E = Delta m c^2); in beta- atomic masses, the emitted e- is already counted in the daughter atom.",
+    "lessonCore": "Nuclear reactions rearrange nucleons toward higher binding energy per nucleon ($E_B/A$). Light nuclei release energy via fusion and heavy nuclei via fission, both governed by $\\Delta E = \\Delta m\\,c^2$.",
+    "keyEquations": [
+      "E_B = \\Delta m\\,c^2",
+      "Q = (m_{\\text{reactants}} - m_{\\text{products}})c^2"
+    ],
+    "connections": [
+      {
+        "label": "1.3.1 · Decay Modes",
+        "targetId": "u01-131-q1"
+      },
+      {
+        "label": "1.3.2 · Decay Rates",
+        "targetId": "u01-132-q1"
+      }
+    ]
+  },
+  {
+    "id": "u01-133-q4",
+    "unit": "Unit 01",
+    "moduleCode": "1.3.3 · Q4",
+    "title": "Nuclear Reactions, Mass Defect & Binding Energy (Q4/5)",
+    "isBeyondSyllabus": false,
+    "prompt": "What is the role of a moderator in a $^{235}\\text{U}$ reactor, and why can a heavy-water reactor use natural uranium ($0.72\\%\\ ^{235}\\text{U}$) while a light-water reactor needs enrichment?",
+    "question": "What is the role of a moderator in a $^{235}\\text{U}$ reactor, and why can a heavy-water reactor use natural uranium ($0.72\\%\\ ^{235}\\text{U}$) while a light-water reactor needs enrichment?",
+    "prerequisitesHint": "Use $\\Delta E = \\Delta m\\,c^2$ and $Q = (m_{\\text{reactants}} - m_{\\text{products}})c^2$. Nuclear stability peaks where $E_B/A$ is maximized near $^{56}\\text{Fe}$.",
+    "markScheme": [
+      "A moderator slows fast neutrons to thermal energies (more likely to fission U-235). Light water (H2O) absorbs too many neutrons, whereas heavy water (D2O) absorbs far fewer."
+    ],
+    "workedSolution": "A **moderator** slows neutrons without absorbing them, increasing $^{235}\\text{U}$ fission probability. Light water absorbs too many neutrons to sustain $k=1$ at $0.72\\%\\ ^{235}\\text{U}$, whereas heavy water ($\\text{D}_2\\text{O}$) has much lower neutron absorption.",
+    "trapMisconception": "Adding an extra electron mass when subtracting atomic masses in $\\beta^-$ decay, or thinking fission/fusion release energy because mass is 'created'.",
+    "trapWhy": "In $\\beta^-$ decay, $Z$ rises by $1$, so the daughter atom's tabulated mass already includes the extra electron. Energy is always released when $E_B/A$ *increases* (products are lighter, $\\Delta m < 0$).",
+    "tldr": "EB/A peaks near 56Fe; energy is released when products are lighter (Delta E = Delta m c^2); in beta- atomic masses, the emitted e- is already counted in the daughter atom.",
+    "lessonCore": "Nuclear reactions rearrange nucleons toward higher binding energy per nucleon ($E_B/A$). Light nuclei release energy via fusion and heavy nuclei via fission, both governed by $\\Delta E = \\Delta m\\,c^2$.",
+    "keyEquations": [
+      "E_B = \\Delta m\\,c^2",
+      "Q = (m_{\\text{reactants}} - m_{\\text{products}})c^2"
+    ],
+    "connections": [
+      {
+        "label": "1.3.1 · Decay Modes",
+        "targetId": "u01-131-q1"
+      },
+      {
+        "label": "1.3.2 · Decay Rates",
+        "targetId": "u01-132-q1"
+      }
+    ]
+  },
+  {
+    "id": "u01-133-q5",
+    "unit": "Unit 01",
+    "moduleCode": "1.3.3 · Q5",
+    "title": "Nuclear Reactions, Mass Defect & Binding Energy (Q5/5)",
+    "isBeyondSyllabus": false,
+    "prompt": "Write the two-step neutron-capture and $\\beta$-decay sequence that breeds $^{238}\\text{U}$ into fissile $^{239}\\text{Pu}$.",
+    "question": "Write the two-step neutron-capture and $\\beta$-decay sequence that breeds $^{238}\\text{U}$ into fissile $^{239}\\text{Pu}$.",
+    "prerequisitesHint": "Use $\\Delta E = \\Delta m\\,c^2$ and $Q = (m_{\\text{reactants}} - m_{\\text{products}})c^2$. Nuclear stability peaks where $E_B/A$ is maximized near $^{56}\\text{Fe}$.",
+    "markScheme": [
+      "U-238 + n -> U-239 -> Np-239 + beta- -> Pu-239 + beta-."
+    ],
+    "workedSolution": "$^{238}_{92}\\text{U} + {^1_0\\text{n}} \\to ^{239}_{92}\\text{U} \\xrightarrow{\\beta^-} ^{239}_{93}\\text{Np} \\xrightarrow{\\beta^-} ^{239}_{94}\\text{Pu}$.",
+    "trapMisconception": "Adding an extra electron mass when subtracting atomic masses in $\\beta^-$ decay, or thinking fission/fusion release energy because mass is 'created'.",
+    "trapWhy": "In $\\beta^-$ decay, $Z$ rises by $1$, so the daughter atom's tabulated mass already includes the extra electron. Energy is always released when $E_B/A$ *increases* (products are lighter, $\\Delta m < 0$).",
+    "tldr": "EB/A peaks near 56Fe; energy is released when products are lighter (Delta E = Delta m c^2); in beta- atomic masses, the emitted e- is already counted in the daughter atom.",
+    "lessonCore": "Nuclear reactions rearrange nucleons toward higher binding energy per nucleon ($E_B/A$). Light nuclei release energy via fusion and heavy nuclei via fission, both governed by $\\Delta E = \\Delta m\\,c^2$.",
+    "keyEquations": [
+      "E_B = \\Delta m\\,c^2",
+      "Q = (m_{\\text{reactants}} - m_{\\text{products}})c^2"
+    ],
+    "connections": [
+      {
+        "label": "1.3.1 · Decay Modes",
+        "targetId": "u01-131-q1"
+      },
+      {
+        "label": "1.3.2 · Decay Rates",
+        "targetId": "u01-132-q1"
+      }
+    ]
+  }
+]
