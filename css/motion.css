@@ -1,0 +1,274 @@
+/* ==========================================================================
+   IChO Trap-First Trainer — Phase 5 Motion & Delight
+   Rules: 150-300ms, transform + opacity only, calm = short fades, off = none.
+   ========================================================================== */
+
+/* Keyframes */
+@keyframes reveal-rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes text-line-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes drift-slow {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  33%      { transform: translate3d(26px, -22px, 0) scale(1.05); }
+  66%      { transform: translate3d(-18px, 16px, 0) scale(0.97); }
+}
+
+@keyframes orbit-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes shimmer-slide {
+  from { transform: translateX(-100%); }
+  to   { transform: translateX(100%); }
+}
+
+@keyframes shake-x {
+  0%, 100% { transform: translateX(0); }
+  20%      { transform: translateX(-6px); }
+  45%      { transform: translateX(5px); }
+  70%      { transform: translateX(-3px); }
+  88%      { transform: translateX(2px); }
+}
+
+@keyframes pop-scale {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.26); }
+  100% { transform: scale(1); }
+}
+
+@keyframes bookmark-bounce {
+  0%   { transform: scale(1); }
+  35%  { transform: scale(1.3); }
+  70%  { transform: scale(0.92); }
+  100% { transform: scale(1); }
+}
+
+@keyframes check-glow {
+  0%   { box-shadow: 0 0 0 0 rgba(46, 111, 64, 0.45); transform: scale(1); }
+  50%  { box-shadow: 0 0 0 8px rgba(46, 111, 64, 0); transform: scale(1.02); }
+  100% { box-shadow: 0 0 0 0 rgba(46, 111, 64, 0); transform: scale(1); }
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(-10px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes dropdown-morph {
+  from { opacity: 0; transform: translateY(-6px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes draw-check {
+  to { stroke-dashoffset: 0; }
+}
+
+/* --- FULL MOTION (default) --- */
+:root[data-motion="full"] .btn:active:not(:disabled),
+:root[data-motion="full"] .orb-box:active:not(:disabled),
+:root[data-motion="full"] .fab-main:active {
+  transform: scale(0.97);
+}
+
+:root[data-motion="full"] .card-interactive:hover {
+  transform: translateY(-2px);
+}
+
+/* 3D pointer tilt (laptops only, set via --tilt-x / --tilt-y in motion.js) */
+@media (hover: hover) and (pointer: fine) {
+  :root[data-motion="full"] .tilt-card {
+    transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+    transition: transform 180ms var(--ease-out);
+    will-change: transform;
+  }
+  :root[data-motion="full"] .subunit-stack:hover::before {
+    transform: translateY(-3px) rotate(-1deg);
+  }
+  :root[data-motion="full"] .subunit-stack:hover::after {
+    transform: translateY(-6px) rotate(1.4deg);
+  }
+}
+
+/* Landing line reveal */
+:root[data-motion="full"] .reveal-line {
+  opacity: 0;
+  animation: text-line-in 280ms var(--ease-out) forwards;
+}
+:root[data-motion="full"] .reveal-line:nth-child(2) { animation-delay: 80ms; }
+:root[data-motion="full"] .reveal-line:nth-child(3) { animation-delay: 160ms; }
+
+/* Scroll-triggered section entrance */
+:root[data-motion="full"] .scroll-reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 280ms var(--ease-out), transform 280ms var(--ease-out);
+}
+:root[data-motion="full"] .scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Animated background orbitals, electron dots & soft tinted glows */
+:root[data-motion="full"] .bg-orbital-glow.g1  { animation: drift-slow 16s ease-in-out infinite; }
+:root[data-motion="full"] .bg-orbital-glow.g2  { animation: drift-slow 20s ease-in-out infinite reverse; }
+:root[data-motion="full"] .bg-orbital-shape.s1 { animation: orbit-spin 36s linear infinite; }
+:root[data-motion="full"] .bg-orbital-shape.s2 { animation: orbit-spin 46s linear infinite reverse; }
+:root[data-motion="full"] .bg-orbital-shape.s3 { animation: drift-slow 14s ease-in-out infinite; }
+:root[data-motion="full"] .bg-orbital-shape.s4 { animation: orbit-spin 28s linear infinite; }
+
+/* Skeleton shimmer */
+:root[data-motion="full"] .skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+  animation: shimmer-slide 1.15s ease-in-out infinite;
+}
+
+:root[data-theme="dark"][data-motion="full"] .skeleton::after {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+}
+
+/* Answer feedback */
+:root[data-motion="full"] .anim-shake {
+  animation: shake-x 280ms var(--ease-out);
+}
+
+:root[data-motion="full"] .anim-pop {
+  animation: pop-scale 260ms var(--ease-spring);
+}
+
+:root[data-motion="full"] .anim-bookmark {
+  animation: bookmark-bounce 300ms var(--ease-spring);
+}
+
+:root[data-motion="full"] .anim-glow {
+  animation: check-glow 380ms var(--ease-out);
+}
+
+:root[data-motion="full"] .toast {
+  animation: toast-in 220ms var(--ease-out);
+}
+
+:root[data-motion="full"] .drawer-panel,
+:root[data-motion="full"] .modal-panel,
+:root[data-motion="full"] .fab-menu {
+  animation: dropdown-morph 200ms var(--ease-out);
+}
+
+/* Checkmark SVG stroke draw */
+.check-draw path {
+  stroke-dasharray: 28;
+  stroke-dashoffset: 28;
+  animation: draw-check 260ms var(--ease-out) forwards;
+}
+
+/* Sun / moon rotate swap */
+.theme-icon-wrap {
+  display: inline-flex;
+  transition: transform 220ms var(--ease-out);
+}
+
+:root[data-motion="full"] .theme-icon-wrap.is-rotating {
+  transform: rotate(180deg);
+}
+
+/* Search dissolve on clear */
+:root[data-motion="full"] .search-dissolve {
+  opacity: 0.25;
+  transition: opacity 150ms var(--ease-out);
+}
+
+/* Gooey FAB fan-out */
+.fab-menu {
+  transform-origin: bottom right;
+}
+
+.fab-main .fab-plus {
+  display: inline-flex;
+  transition: transform 200ms var(--ease-out);
+}
+
+.fab-wrap.is-open .fab-main .fab-plus {
+  transform: rotate(45deg);
+}
+
+/* Confetti canvas layer */
+.confetti-layer {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-confetti);
+  pointer-events: none;
+}
+
+/* --- CALM MOTION (short fades only) --- */
+:root[data-motion="calm"] .bg-orbitals {
+  display: none;
+}
+
+:root[data-motion="calm"] .reveal-line,
+:root[data-motion="calm"] .scroll-reveal.is-visible,
+:root[data-motion="calm"] .toast,
+:root[data-motion="calm"] .drawer-panel,
+:root[data-motion="calm"] .modal-panel {
+  animation: fade-in 180ms ease forwards;
+  transform: none !important;
+}
+
+:root[data-motion="calm"] .anim-shake,
+:root[data-motion="calm"] .anim-pop,
+:root[data-motion="calm"] .anim-bookmark,
+:root[data-motion="calm"] .anim-glow,
+:root[data-motion="calm"] .skeleton::after {
+  animation: none !important;
+}
+
+:root[data-motion="calm"] .tilt-card,
+:root[data-motion="calm"] .card-interactive:hover,
+:root[data-motion="calm"] .subunit-stack::before,
+:root[data-motion="calm"] .subunit-stack::after {
+  transform: none !important;
+}
+
+:root[data-motion="calm"] .check-draw path {
+  stroke-dashoffset: 0;
+  animation: none;
+}
+
+/* --- OFF MOTION (zero animations, transitions, background, tilt, confetti) --- */
+:root[data-motion="off"] *,
+:root[data-motion="off"] *::before,
+:root[data-motion="off"] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+:root[data-motion="off"] .bg-orbitals,
+:root[data-motion="off"] .confetti-layer {
+  display: none !important;
+}
+
+:root[data-motion="off"] .reveal-line,
+:root[data-motion="off"] .scroll-reveal {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+:root[data-motion="off"] .check-draw path,
+:root[data-motion="off"] .chk-input:checked + .chk-box .chk-tick path {
+  stroke-dashoffset: 0 !important;
+}

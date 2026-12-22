@@ -1,0 +1,511 @@
+/* ==========================================================================
+   IChO Trap-First Trainer — Phase 2 Interactive Answer Builders (All 10 Types)
+   ========================================================================== */
+
+.builder-shell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  margin-top: var(--sp-3);
+}
+
+.part-stepper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  align-items: center;
+}
+
+.part-pill {
+  min-height: 40px;
+  padding: 0 var(--sp-3);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--ink-muted);
+  font-size: var(--fs-xs);
+  font-weight: 650;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.part-pill.is-current {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.part-pill.is-solved {
+  border-color: var(--sage-border);
+  background: var(--sage-bg);
+  color: var(--sage-text);
+}
+
+.builder-ask {
+  font-size: var(--fs-base);
+  font-weight: 650;
+  color: var(--ink);
+  padding: var(--sp-3);
+  background: var(--surface-2);
+  border-radius: var(--radius-sm);
+  border-left: 3px solid var(--accent);
+}
+
+.builder-stage {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  padding: var(--sp-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.builder-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  align-items: center;
+}
+
+/* Validation states on builder pieces */
+.piece-right {
+  border-color: var(--sage) !important;
+  background: var(--sage-bg) !important;
+  color: var(--sage-text) !important;
+}
+
+.piece-wrong {
+  border-color: var(--trap-text) !important;
+  background: var(--trap-bg) !important;
+  color: var(--trap-text) !important;
+}
+
+.piece-selected {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px var(--accent-ring);
+}
+
+.piece-chip {
+  min-height: 44px;
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: var(--fs-sm);
+  font-weight: 550;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  cursor: pointer;
+  text-align: left;
+  touch-action: manipulation;
+}
+
+.piece-chip[draggable="true"] {
+  touch-action: none;
+  cursor: grab;
+}
+
+.piece-chip:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.piece-pool {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  padding: var(--sp-3);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border: 1px dashed var(--border-strong);
+  min-height: 56px;
+}
+
+/* --- 1. Orbital Builder --- */
+.orb-ladder {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--sp-3);
+}
+
+.orb-level {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+.orb-level-label {
+  min-width: 78px;
+  font-weight: 650;
+  font-size: var(--fs-sm);
+}
+
+.orb-boxes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+.orb-box {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--border-strong);
+  background: var(--surface);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--ink);
+  transition: transform 90ms var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+
+.orb-box:hover { border-color: var(--accent); }
+
+.hybrid-mix-zone {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  align-items: center;
+  padding: var(--sp-3);
+  border-radius: var(--radius-sm);
+  border: 2px dashed var(--accent-border);
+  background: var(--accent-soft);
+  min-height: 60px;
+}
+
+/* --- 2. Structure (Lewis) Builder --- */
+.struct-canvas-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  min-height: 240px;
+  max-height: 360px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  overflow: hidden;
+  touch-action: none;
+}
+
+.struct-canvas-wrap svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.struct-atom-node {
+  cursor: pointer;
+}
+
+/* --- 3. Isomer Builder --- */
+.isomer-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-height: 340px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  overflow: hidden;
+  touch-action: none;
+}
+
+.isomer-stage canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* --- 4. Balance Builder --- */
+.balance-eq {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-3);
+  padding: var(--sp-3);
+  background: var(--surface-2);
+  border-radius: var(--radius-sm);
+}
+
+.balance-species {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-3);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  min-width: 104px;
+}
+
+.stepper-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+}
+
+.stepper-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.stepper-val {
+  min-width: 28px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: var(--fs-md);
+}
+
+.tally-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-xs);
+}
+
+.tally-table th, .tally-table td {
+  border: 1px solid var(--border);
+  padding: var(--sp-2);
+  text-align: center;
+}
+
+.tally-table th {
+  background: var(--surface-2);
+  font-weight: 650;
+}
+
+/* --- 5. Calculation Builder --- */
+.calc-workspace {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  padding: var(--sp-3);
+  border-radius: var(--radius-sm);
+  border: 2px dashed var(--border-strong);
+  background: var(--surface);
+  min-height: 68px;
+}
+
+.calc-step-slot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+.calc-result-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-2);
+  align-items: end;
+}
+
+@media (min-width: 560px) {
+  .calc-result-row {
+    grid-template-columns: 1.2fr 1fr 0.9fr;
+  }
+}
+
+/* --- 6. Ranking Builder --- */
+.rank-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.rank-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  min-height: 52px;
+}
+
+.rank-item.is-tied {
+  margin-left: var(--sp-5);
+  border-left: 3px solid var(--accent);
+}
+
+.rank-end-label {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-soft);
+}
+
+/* --- 7. Reason Chain Builder --- */
+.chain-slots {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.chain-slot {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-height: 54px;
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--radius-sm);
+  border: 2px dashed var(--border-strong);
+  background: var(--surface-2);
+}
+
+.chain-slot.is-filled {
+  border-style: solid;
+  background: var(--surface);
+}
+
+.chain-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* --- 8. Compare Table Builder --- */
+.compare-table-wrap {
+  overflow-x: auto;
+}
+
+.compare-matrix {
+  display: none;
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.compare-matrix th, .compare-matrix td {
+  border: 1px solid var(--border);
+  padding: var(--sp-2);
+  vertical-align: middle;
+}
+
+.compare-matrix th {
+  background: var(--surface-2);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
+
+.compare-cell-btn {
+  width: 100%;
+  min-height: 44px;
+  border-radius: var(--radius-sm);
+  border: 1.5px dashed var(--border-strong);
+  background: var(--surface);
+  padding: var(--sp-2);
+  font-size: var(--fs-xs);
+  text-align: center;
+}
+
+.compare-mobile-rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+@media (min-width: 680px) {
+  .compare-matrix { display: table; }
+  .compare-mobile-rows { display: none; }
+}
+
+/* --- 9. Placement Builder --- */
+.placement-slots {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.placement-slots.is-ladder {
+  flex-direction: column-reverse;
+}
+
+.placement-slot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  min-height: 52px;
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--radius-sm);
+  border: 2px dashed var(--border-strong);
+  background: var(--surface-2);
+}
+
+.placement-slot.is-filled {
+  border-style: solid;
+  background: var(--surface);
+}
+
+/* --- 10. Process Flow Builder --- */
+.flow-nodes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+.flow-links-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.flow-link-card {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  padding: var(--sp-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+/* Legacy orbital box rack styles (for Labs extraction) */
+.orb-rack-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--sp-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+/* --- Builder semantic helpers (aligned with tokens.css) --- */
+.caption { font-size: var(--fs-xs); color: var(--ink-muted); line-height: 1.45; margin: 0; }
+.callout-accent { background: var(--accent-soft); border: 1px solid var(--accent-border); color: var(--accent-text); border-radius: var(--radius-sm); padding: var(--sp-3); }

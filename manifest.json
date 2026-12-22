@@ -1,0 +1,24 @@
+{
+  "name": "IChO Trap-First Trainer",
+  "short_name": "IChO Trainer",
+  "description": "Catch chemistry olympiad misconceptions before the exam. Units 01–05 with interactive builders, virtual labs, and offline study.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FAF9F5",
+  "theme_color": "#C96442",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%23C96442'/%3E%3Ctext x='96' y='112' text-anchor='middle' font-family='system-ui,sans-serif' font-size='56' font-weight='800' fill='%23FAF9F5'%3EIChO%3C/text%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%23C96442'/%3E%3Ctext x='256' y='296' text-anchor='middle' font-family='system-ui,sans-serif' font-size='148' font-weight='800' fill='%23FAF9F5'%3EIChO%3C/text%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

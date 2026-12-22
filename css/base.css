@@ -1,0 +1,258 @@
+/* ==========================================================================
+   IChO Trap-First Trainer — Base & Accessibility Rules
+   ========================================================================== */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  background: var(--bg);
+}
+
+:root[data-motion="off"] html,
+html[data-motion="off"] {
+  scroll-behavior: auto;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  line-height: 1.55;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img, svg, canvas, video {
+  max-width: 100%;
+}
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.52;
+}
+
+a {
+  color: var(--accent-text);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+h1, h2, h3, h4, p {
+  margin: 0;
+}
+
+h1 {
+  font-size: var(--fs-2xl);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  font-weight: 750;
+}
+
+h2 {
+  font-size: var(--fs-xl);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+h3 {
+  font-size: var(--fs-lg);
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+  font-weight: 650;
+}
+
+h4 {
+  font-size: var(--fs-md);
+  line-height: 1.32;
+  font-weight: 650;
+}
+
+code, pre, .mono {
+  font-family: var(--font-mono);
+}
+
+/* Visible keyboard focus everywhere */
+:focus-visible {
+  outline: 2.5px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.skip-link {
+  position: fixed;
+  top: -120px;
+  left: var(--sp-4);
+  z-index: 200;
+  background: var(--accent);
+  color: var(--accent-on);
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--radius-sm);
+  font-weight: 650;
+  text-decoration: none;
+  box-shadow: var(--shadow-md);
+}
+
+.skip-link:focus {
+  top: var(--sp-3);
+}
+
+/* KaTeX safety & integration */
+.katex {
+  font-size: 1.04em;
+  color: inherit;
+}
+
+.katex-display {
+  margin: var(--sp-3) 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: var(--sp-1) 0;
+  max-width: 100%;
+}
+
+.math-fallback {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  background: var(--surface-2);
+  padding: 1px 5px;
+  border-radius: 5px;
+  border: 1px dashed var(--border-strong);
+  word-break: break-word;
+}
+
+.eq-plain {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+.eq-var {
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+/* Layout containers */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--sp-4);
+}
+
+.reading-col {
+  width: 100%;
+  max-width: var(--reading-max);
+  margin: 0 auto;
+}
+
+.app-main {
+  position: relative;
+  z-index: var(--z-base);
+  min-height: calc(100dvh - var(--header-h));
+  padding-top: var(--sp-4);
+  padding-bottom: calc(var(--bottom-nav-h) + var(--sp-8) + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding: 0 var(--sp-6);
+  }
+  .app-main {
+    padding-top: var(--sp-6);
+    padding-bottom: var(--sp-16);
+  }
+}
+
+.hidden {
+  display: none !important;
+}
+
+.muted {
+  color: var(--ink-muted);
+}
+
+.soft {
+  color: var(--ink-soft);
+}
+
+/* Print summary styles (Phase 4) */
+@media print {
+  :root {
+    --bg: #FFFFFF !important;
+    --surface: #FFFFFF !important;
+    --surface-2: #F6F6F6 !important;
+    --ink: #000000 !important;
+    --ink-muted: #333333 !important;
+    --border: #CCCCCC !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+  .site-header,
+  .bottom-nav,
+  .fab-wrap,
+  .toast-stack,
+  .drawer-backdrop,
+  .modal-backdrop,
+  .no-print,
+  .bg-orbitals,
+  .skip-link {
+    display: none !important;
+  }
+  .app-main {
+    padding: 0 !important;
+    min-height: auto !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .card, .lesson-print-item {
+    box-shadow: none !important;
+    border: 1px solid #BBBBBB !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    margin-bottom: 12pt;
+  }
+}
+
+.print-only {
+  display: none;
+}

@@ -1,0 +1,726 @@
+{
+  "_warning": "SAMPLE TEST DATA ONLY — NOT AUTHORITATIVE ANSWER KEYS. Created strictly to test all 10 Phase 2 builder types end-to-end. Review, edit, or delete in admin.html.",
+  "interactions": [
+    {
+      "cardId": "u04-412-q1",
+      "interaction": {
+        "id": "u04-412-q1",
+        "status": "ok",
+        "note": "SAMPLE TEST DATA (orbital / aufbau)",
+        "parts": [
+          {
+            "type": "orbital",
+            "mode": "aufbau",
+            "ask": "Fill the 2p subshell for ground-state nitrogen (3 electrons in 2p) following Hund's rule.",
+            "levels": [
+              {
+                "id": "2p",
+                "label": "$2p$",
+                "boxes": 3
+              }
+            ],
+            "electrons": 3,
+            "hints": [
+              "Degenerate orbitals occupy singly with parallel spins before any pairing occurs.",
+              "Place exactly one spin-up arrow in each of the three 2p boxes."
+            ],
+            "traps": [
+              {
+                "when": {
+                  "occupancy": {
+                    "2p": [
+                      2,
+                      1,
+                      0
+                    ]
+                  }
+                },
+                "say": "Premature pairing trap! Electrons stay unpaired in separate 2p orbitals to minimize electron–electron repulsion (Hund's rule)."
+              }
+            ],
+            "answer": {
+              "occupancy": {
+                "2p": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "cardId": "u02-211-q1",
+      "interaction": {
+        "id": "u02-211-q1",
+        "status": "ok",
+        "note": "SAMPLE TEST DATA (structure)",
+        "parts": [
+          {
+            "type": "structure",
+            "ask": "Build the Lewis structure of HCN (bonds, lone pairs, zero formal charges) and choose its molecular shape.",
+            "atoms": [
+              {
+                "id": "c",
+                "el": "C"
+              },
+              {
+                "id": "h",
+                "el": "H"
+              },
+              {
+                "id": "n",
+                "el": "N"
+              }
+            ],
+            "shapeOptions": [
+              "linear",
+              "bent",
+              "trigonal planar"
+            ],
+            "hints": [
+              "Count total valence electrons: H (1) + C (4) + N (5) = 10 e⁻.",
+              "Give C four bonds total (one single to H, one triple to N) and place the remaining lone pair on N."
+            ],
+            "traps": [
+              {
+                "when": {
+                  "bonds": [
+                    {
+                      "a": "c",
+                      "b": "n",
+                      "order": 1
+                    }
+                  ]
+                },
+                "say": "Single C–N bond leaves both C and N short of an octet. Increase the bond order between C and N."
+              },
+              {
+                "when": {
+                  "shape": "bent"
+                },
+                "say": "A triple bond still counts as ONE electron domain. Two domains around C give a linear 180° shape."
+              }
+            ],
+            "answer": {
+              "bonds": [
+                {
+                  "a": "c",
+                  "b": "h",
+                  "order": 1
+                },
+                {
+                  "a": "c",
+                  "b": "n",
+                  "order": 3
+                }
+              ],
+              "lonePairs": {
+                "n": 1,
+                "c": 0,
+                "h": 0
+              },
+              "charges": {
+                "c": 0,
+                "h": 0,
+                "n": 0
+              },
+              "shape": "linear"
+            },
+            "alsoAccept": []
+          }
+        ]
+      }
+    },
+    {
+      "cardId": "u05-565-q1",
+      "interaction": {
+        "id": "u05-565-q1",
+        "status": "ok",
+        "note": "SAMPLE TEST DATA (isomer)",
+        "parts": [
+          {
+            "type": "isomer",
+            "geometry": "octahedral",
+            "ask": "Place the ligands to build the chiral cis-[Co(en)₂Cl₂]⁺ isomer (represent the 4 en donor atoms as 'N') and select whether it is chiral.",
+            "ligands": [
+              {
+                "label": "Cl",
+                "count": 2
+              },
+              {
+                "label": "N",
+                "count": 4
+              }
+            ],
+            "hints": [
+              "cis means the two Cl ligands sit 90° apart, never opposite (180°).",
+              "Because trans has internal mirror planes and cis lacks them, only the cis isomer is optically active."
+            ],
+            "traps": [
+              {
+                "when": {
+                  "relations": [
+                    {
+                      "a": "Cl",
+                      "b": "Cl",
+                      "relation": "trans"
+                    }
+                  ]
+                },
+                "say": "You built trans-[Co(en)₂Cl₂]⁺ (Cl–Co–Cl = 180°). That isomer has internal mirror planes and is achiral!"
+              },
+              {
+                "when": {
+                  "chiral": false
+                },
+                "say": "cis-[Co(en)₂Cl₂]⁺ has no plane or center of symmetry — its mirror image is non-superimposable (chiral)."
+              }
+            ],
+            "answer": {
+              "relations": [
+                {
+                  "a": "Cl",
+                  "b": "Cl",
+                  "relation": "cis"
+                }
+              ],
+              "chiral": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "cardId": "u03-311-q1",
+      "interaction": {
+        "id": "u03-311-q1",
+        "status": "ok",
+        "note": "SAMPLE TEST DATA (balance)",
+        "parts": [
+          {
+            "type": "balance",
+            "ask": "Balance complete combustion of propane with the lowest whole-number coefficients (leave decoy species at 0).",
+            "left": [
+              "C3H8",
+              "O2"
+            ],
+            "right": [
+              "CO2",
+              "H2O"
+            ],
+            "extra": [
+              "H2O2"
+            ],
+            "hints": [
+              "Balance C first (3 CO₂), then H (4 H₂O), then count total oxygen atoms on the right.",
+              "3 CO₂ + 4 H₂O require 10 O atoms, which equals 5 O₂ molecules."
+            ],
+            "traps": [
+              {
+                "when": {
+                  "left": {
+                    "C3H8": 2,
+                    "O2": 10
+                  },
+                  "right": {
+                    "CO2": 6,
+                    "H2O": 8
+                  }
+                },
+                "say": "Atoms balance, but the coefficients share a common factor of 2. Divide through for lowest whole numbers!"
+              },
+              {
+                "when": {
+                  "left": {
+                    "H2O2": 1
+                  }
+                },
+                "say": "Never substitute H₂O₂ for H₂O — combustion produces water, not hydrogen peroxide."
+              }
+            ],
+            "answer": {
+              "left": {
+                "C3H8": 1,
+                "O2": 5
+              },
+              "right": {
+                "CO2": 3,
+                "H2O": 4
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "cardId": "u03-312-q1",
+      "interaction": {
+        "id": "u03-312-q1",
+        "status": "ok",
+        "note": "SAMPLE TEST DATA (calculation)",
+        "parts": [
+          {
+            "type": "calculation",
+            "ask": "Order the calculation steps and compute the mass of CO₂ formed from 11.0 g C₃H₈ (M = 44.10 g mol⁻¹; CO₂ = 44.01 g mol⁻¹).",
+            "tiles": [
+              {
+                "id": "t1",
+                "tex": "$n(\\text{C}_3\\text{H}_8) = 11.0 / 44.10$"
+              },
+              {
+                "id": "t2",
+                "tex": "$n(\\text{CO}_2) = 3 \\times n(\\text{C}_3\\text{H}_8)$"
+              },
+              {
+                "id": "t3",
+                "tex": "$m(\\text{CO}_2) = n(\\text{CO}_2) \\times 44.01$"
+              },
+              {
+                "id": "d1",
+                "tex": "$m(\\text{CO}_2) = 3 \\times 11.0$"
+              },
+              {
+                "id": "d2",
+                "tex": "$n(\\text{CO}_2) = n(\\text{C}_3\\text{H}_8) / 3$"
+              }
+            ],
+            "results": [
+              {
+                "id": "mCO2",
+                "label": "Mass of CO₂",
+                "unitOptions": [
+                  "g",
+                  "mol",
+                  "kg"
+                ]
+              }
+            ],
+            "tolerancePercent": 1,
+            "freeOrder": [],
+            "hints": [
+              "Convert mass of propane to moles first — never multiply masses directly by equation coefficients.",
+              "Ratio is 3 mol CO₂ per 1 mol C₃H₈, then multiply by M(CO₂) = 44.01 g mol⁻¹."
+            ],
+            "traps": [
+              {
+                "when": {
+                  "values": {
+                    "mCO2": 33.0
+                  }
+                },
+                "say": "Almost — 33.0 g comes from multiplying mass by 3 directly instead of converting via molar masses (44.10 vs 44.01)."
+              },
+              {
+                "when": {
+                  "steps": [
+                    "t1",
+                    "d2",
+                    "t3"
+                  ]
+                },
+                "say": "Inverted mole ratio! 1 mol C₃H₈ yields 3 mol CO₂, so multiply by 3 rather than dividing."
+              }
+            ],
+            "answer": {
+              "steps": [
+                "t1",
+                "t2",
+                "t3"
+              ],
+              "values": {
+                "mCO2": 32.93
+              },
+              "units": {
+                "mCO2": "g"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "cardId": "u04-44-q1",
+      "interaction": {
+        "id": "u04-44-q1",
+        "status": "ok",
+        "note": "SAMPLE TEST DATA (ranking)",
+        "parts": [
+          {
+            "type": "ranking",
+            "ask": "Rank the Period 3 elements Na, Mg, Al, and Si from lowest to highest first ionization energy (watch the Mg → Al dip!).",
+            "items": [
+              {
+                "id": "na",
+                "label": "Na"
+              },
+              {
+                "id": "mg",
+                "label": "Mg"
+              },
+              {
+                "id": "al",
+                "label": "Al"
+              },
+              {
+                "id": "si",
+                "label": "Si"
+              }
+            ],
+            "from": "lowest IE₁",
+            "to": "highest IE₁",
+            "hints": [
+              "IE₁ generally increases across a period as Zeff rises, with a classic dip between Group 2 and Group 13.",
+              "Al loses a 3p¹ electron (higher energy & shielded by filled 3s²), placing Al BELOW Mg."
+            ],
+            "traps": [
+              {
+                "when": {
+                  "tiers": [
+                    [
+                      "na"
+                    ],
+                    [
+                      "mg"
+                    ],
+                    [
+                      "al"
+                    ],
+                    [
+                      "si"
+                    ]
+                  ]
+                },
+                "say": "Watch the Group 2 → Group 13 dip! Removing Al's higher-energy 3p¹ electron costs less energy than removing Mg's 3s² electron."
+              }
+            ],
+            "answer": {
+              "tiers": [
+                [
+                  "na"
+                ],
+                [
+                  "al"
+                ],
+                [
+                  "mg"
+                ],
+                [
+                  "si"
+                ]
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "cardId": "u05-533-q1",
+      "interaction": {
+        "id": "u05-533-q1",
+        "status": "ok",
+        "note": "SAMPLE TEST DATA (reason_chain)",
+        "parts": [
+          {
+            "type": "reason_chain",
+            "ask": "Build the 3-step causal chain explaining why PbO₂ is a much stronger oxidizing agent than SnO₂.",
+            "tiles": [
+              {
+                "id": "r1",
+                "label": "Poor shielding by 4f¹⁴ electrons and relativistic effects stabilize Pb's 6s² pair."
+              },
+              {
+                "id": "r2",
+                "label": "Pb(+2) is thermodynamically much more stable than Pb(+4) (inert-pair effect)."
+              },
+              {
+                "id": "r3",
+                "label": "PbO₂ readily accepts 2 e⁻ to reduce Pb(+4) → Pb(+2), making it a strong oxidant."
+              },
+              {
+                "id": "d1",
+                "label": "Pb is more electronegative than O, forcing oxygen to lose electrons."
+              },
+              {
+                "id": "d2",
+                "label": "SnO₂ is ionic while PbO₂ is a gas at room temperature."
+              }
+            ],
+            "hints": [
+              "Start with what stabilizes the 6s² valence electrons in Period 6 lead.",
+              "Follow: electronic cause → stability of Pb(+2) vs Pb(+4) → oxidizing tendency."
+            ],
+            "traps": [
+              {
+                "when": {
+                  "chain": [
+                    "d1",
+                    "r2",
+                    "r3"
+                  ]
+                },
+                "say": "Oxygen is far more electronegative than lead — Pb(+4) reduction is driven by inert-pair stability of 6s², not Pb electronegativity."
+              }
+            ],
+            "answer": {
+              "chain": [
+                "r1",
+                "r2",
+                "r3"
+              ]
+            },
+            "alsoAccept": []
+          }
+        ]
+      }
+    },
+    {
+      "cardId": "u02-242-q1",
+      "interaction": {
+        "id": "u02-242-q1",
+        "status": "ok",
+        "note": "SAMPLE TEST DATA (compare_table)",
+        "parts": [
+          {
+            "type": "compare_table",
+            "ask": "Compare the Period-2 diatomics B₂ and C₂ using the s–p mixed MO diagram.",
+            "rows": [
+              {
+                "id": "b2",
+                "label": "B₂ (6 valence e⁻ in 2s/2p)"
+              },
+              {
+                "id": "c2",
+                "label": "C₂ (8 valence e⁻ in 2s/2p)"
+              }
+            ],
+            "columns": [
+              {
+                "id": "homo",
+                "label": "Highest occupied MO"
+              },
+              {
+                "id": "mag",
+                "label": "Magnetism"
+              }
+            ],
+            "chips": [
+              {
+                "id": "pi",
+                "label": "$\\pi_{2p}$"
+              },
+              {
+                "id": "sig",
+                "label": "$\\sigma_{2p}$"
+              },
+              {
+                "id": "para",
+                "label": "Paramagnetic (2 unpaired)"
+              },
+              {
+                "id": "dia",
+                "label": "Diamagnetic (0 unpaired)"
+              }
+            ],
+            "hints": [
+              "For B₂, C₂, and N₂, s–p mixing places degenerate π₂p BELOW σ₂p.",
+              "B₂ puts 2 electrons singly into π₂p; C₂ fills both π₂p orbitals with 4 electrons."
+            ],
+            "traps": [
+              {
+                "when": {
+                  "cells": {
+                    "b2|homo": "sig",
+                    "b2|mag": "dia"
+                  }
+                },
+                "say": "That's the O₂ ordering (without s–p mixing)! Below O₂, π₂p sits beneath σ₂p, making B₂ paramagnetic."
+              }
+            ],
+            "answer": {
+              "cells": {
+                "b2|homo": "pi",
+                "b2|mag": "para",
+                "c2|homo": "pi",
+                "c2|mag": "dia"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "cardId": "u02-243-q1",
+      "interaction": {
+        "id": "u02-243-q1",
+        "status": "ok",
+        "note": "SAMPLE TEST DATA (placement)",
+        "parts": [
+          {
+            "type": "placement",
+            "layout": "ladder",
+            "axis": {
+              "x": "",
+              "y": "Increasing O–O bond length (pm)"
+            },
+            "ask": "Snap each oxygen species onto its O–O bond-length slot (shortest at bottom, longest at top).",
+            "slots": [
+              {
+                "id": "s1",
+                "label": "112 pm (BO = 2.5)",
+                "order": 1
+              },
+              {
+                "id": "s2",
+                "label": "121 pm (BO = 2.0)",
+                "order": 2
+              },
+              {
+                "id": "s3",
+                "label": "133 pm (BO = 1.5)",
+                "order": 3
+              },
+              {
+                "id": "s4",
+                "label": "149 pm (BO = 1.0)",
+                "order": 4
+              }
+            ],
+            "items": [
+              {
+                "id": "op",
+                "label": "O₂⁺"
+              },
+              {
+                "id": "o2",
+                "label": "O₂"
+              },
+              {
+                "id": "om",
+                "label": "O₂⁻"
+              },
+              {
+                "id": "o2m",
+                "label": "O₂²⁻"
+              }
+            ],
+            "hints": [
+              "Extra electrons in O₂ enter antibonding π*₂p orbitals, lowering bond order and lengthening the bond.",
+              "Removing an antibonding electron from O₂ to form O₂⁺ strengthens and shortens the bond."
+            ],
+            "traps": [
+              {
+                "when": {
+                  "placed": {
+                    "op": "s4"
+                  }
+                },
+                "say": "Removing an electron from O₂ removes an ANTIBONDING π*₂p electron, so O₂⁺ has the STRONGEST (shortest) bond!"
+              }
+            ],
+            "answer": {
+              "placed": {
+                "op": "s1",
+                "o2": "s2",
+                "om": "s3",
+                "o2m": "s4"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "cardId": "u05-57-q1",
+      "interaction": {
+        "id": "u05-57-q1",
+        "status": "ok",
+        "note": "SAMPLE TEST DATA (process_flow)",
+        "parts": [
+          {
+            "type": "process_flow",
+            "ask": "Connect the Contact process sequence from SO₂ to sulfuric acid (avoiding direct SO₃ + water!), and attach the right catalyst/reagent chips.",
+            "nodes": [
+              {
+                "id": "so2",
+                "label": "SO₂"
+              },
+              {
+                "id": "so3",
+                "label": "SO₃"
+              },
+              {
+                "id": "oleum",
+                "label": "H₂S₂O₇ (oleum)"
+              },
+              {
+                "id": "h2so4",
+                "label": "H₂SO₄"
+              }
+            ],
+            "conditions": [
+              {
+                "id": "v2o5",
+                "label": "V₂O₅, 450 °C"
+              },
+              {
+                "id": "conc",
+                "label": "conc. H₂SO₄"
+              },
+              {
+                "id": "h2o",
+                "label": "H₂O dilution"
+              }
+            ],
+            "hints": [
+              "Never route SO₃ directly into H₂O — it forms a corrosive sulfuric acid mist.",
+              "Absorb SO₃ into concentrated H₂SO₄ to make oleum, then carefully dilute oleum with water."
+            ],
+            "traps": [
+              {
+                "when": {
+                  "links": [
+                    [
+                      "so3",
+                      "h2so4"
+                    ]
+                  ]
+                },
+                "say": "Contact-process trap! Absorbing SO₃ directly into water releases huge heat and creates a stable, corrosive acid mist. Route SO₃ → oleum first!"
+              }
+            ],
+            "answer": {
+              "links": [
+                [
+                  "so2",
+                  "so3"
+                ],
+                [
+                  "so3",
+                  "oleum"
+                ],
+                [
+                  "oleum",
+                  "h2so4"
+                ]
+              ],
+              "on": {
+                "so2>so3": [
+                  "v2o5"
+                ],
+                "so3>oleum": [
+                  "conc"
+                ],
+                "oleum>h2so4": [
+                  "h2o"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
