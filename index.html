@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IChO Trap-First Trainer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/mhchem.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+    }
+    code, pre, .font-mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0.25rem 0;
+    }
+    .stage-enter {
+      animation: fadeSlide 0.22s ease-out;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .trap-card {
+      border-left: 4px solid #DC2626;
+      background: linear-gradient(135deg, #FEF2F2 0%, #FFFBEB 100%);
+    }
+    .scrollbar-thin::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .scrollbar-thin::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-lg bg-slate-900 text-white flex items-center justify-center font-bold text-sm tracking-tight shrink-0">
+          IChO
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 truncate">Trap-First Trainer</h1>
+          <p class="text-[11px] text-slate-500 hidden sm:block">15-Day Sprint • Dec 21 – Jan 4 • Units 01–12</p>
+        </div>
+      </div>
+
+      <!-- View Tabs -->
+      <nav class="hidden md:flex items-center gap-1 bg-slate-100 p-1 rounded-lg">
+        <button data-view="dashboard" class="nav-tab px-3 py-1.5 text-sm font-medium rounded-md transition">Sprint Dashboard</button>
+        <button data-view="trainer" class="nav-tab px-3 py-1.5 text-sm font-medium rounded-md transition">Trainer</button>
+        <button data-view="mistakes" class="nav-tab px-3 py-1.5 text-sm font-medium rounded-md transition flex items-center gap-1.5">
+          Mistake Log
+          <span id="mistakeBadge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-[11px] font-semibold rounded-full bg-red-100 text-red-700">0</span>
+        </button>
+      </nav>
+
+      <!-- Controls -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <label class="flex items-center gap-2 cursor-pointer select-none bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 transition" title="Hide topics outside core IChO syllabus (e.g., Downs cell, DIBAL-H, EDTA, RP-HPLC)">
+          <input id="syllabusToggle" type="checkbox" class="accent-slate-900 w-3.5 h-3.5 rounded" />
+          <span class="hidden sm:inline">Hide Beyond-Syllabus</span>
+          <span class="sm:hidden">Core Only</span>
+        </label>
+
+        <button id="openDataModalBtn" class="px-2.5 py-1.5 text-xs font-medium border border-slate-200 rounded-lg bg-white hover:bg-slate-50 text-slate-700 transition">
+          JSON
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation -->
+    <div class="md:hidden border-t border-slate-100 px-4 py-2 flex items-center justify-center gap-1 bg-white">
+      <button data-view="dashboard" class="nav-tab flex-1 px-2 py-1.5 text-xs font-medium rounded-md transition">Dashboard</button>
+      <button data-view="trainer" class="nav-tab flex-1 px-2 py-1.5 text-xs font-medium rounded-md transition">Trainer</button>
+      <button data-view="mistakes" class="nav-tab flex-1 px-2 py-1.5 text-xs font-medium rounded-md transition">
+        Mistakes (<span id="mistakeBadgeMobile">0</span>)
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- DASHBOARD VIEW -->
+    <section id="view-dashboard" class="space-y-6">
+      <!-- Stats Row -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="bg-white border border-slate-200 rounded-xl p-4">
+          <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">Active Cards</p>
+          <p id="statTotal" class="text-2xl font-bold text-slate-900 mt-1">0</p>
+          <p id="statHiddenNote" class="text-[11px] text-slate-400 mt-1">Core + Extras</p>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-xl p-4">
+          <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">Mastered</p>
+          <p id="statMastered" class="text-2xl font-bold text-emerald-700 mt-1">0</p>
+          <div class="w-full h-1.5 bg-slate-100 rounded-full mt-2 overflow-hidden">
+            <div id="statMasteredBar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-xl p-4">
+          <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">Mistake Queue</p>
+          <p id="statMistakes" class="text-2xl font-bold text-red-600 mt-1">0</p>
+          <p class="text-[11px] text-slate-400 mt-1">Fell for Trap + Review</p>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-xl p-4">
+          <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">Overconfident Traps</p>
+          <p id="statOverconf" class="text-2xl font-bold text-amber-600 mt-1">0</p>
+          <p class="text-[11px] text-slate-400 mt-1">Confident &amp; Missed</p>
+        </div>
+      </div>
+
+      <!-- Sprint Planner -->
+      <div class="bg-white border border-slate-200 rounded-xl p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">15-Day Sprint Planner (Dec 21 – Jan 4)</h2>
+            <p class="text-sm text-slate-500">Click any sprint block or day to launch matching cards in the Trap-First Trainer.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="practiceAllBtn" class="px-3.5 py-2 text-xs font-semibold rounded-lg bg-slate-900 text-white hover:bg-slate-800 transition">
+              Practice All Cards
+            </button>
+            <button id="practiceMistakesTopBtn" class="px-3.5 py-2 text-xs font-semibold rounded-lg border border-red-200 bg-red-50 text-red-700 hover:bg-red-100 transition">
+              Practice Mistakes
+            </button>
+          </div>
+        </div>
+
+        <div id="sprintBlocksGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+
+      <!-- All Seeded / Loaded Cards Quick Table -->
+      <div class="bg-white border border-slate-200 rounded-xl overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between gap-3">
+          <h3 class="text-sm font-bold text-slate-900">Card Deck Overview</h3>
+          <span id="deckFilterLabel" class="text-xs text-slate-500">Showing all units</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-slate-50 text-[11px] uppercase tracking-wider text-slate-500 border-b border-slate-200">
+              <tr>
+                <th class="px-5 py-3">Unit</th>
+                <th class="px-5 py-3">Card Title</th>
+                <th class="px-5 py-3">Syllabus</th>
+                <th class="px-5 py-3">Status</th>
+                <th class="px-5 py-3 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="deckTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRAINER VIEW -->
+    <section id="view-trainer" class="hidden space-y-5">
+      <!-- Trainer Toolbar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-white border border-slate-200 rounded-xl px-4 py-3">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span id="trainerContextBadge" class="px-2.5 py-1 rounded-md bg-slate-900 text-white text-xs font-semibold">All Units</span>
+          <select id="unitFilterSelect" class="text-xs border border-slate-200 rounded-md px-2.5 py-1.5 bg-slate-50 text-slate-700 font-medium focus:outline-none focus:ring-2 focus:ring-slate-300">
+            <option value="ALL">All Units</option>
+          </select>
+          <span id="trainerCounter" class="text-xs text-slate-500 font-medium">Card 1 of 1</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="prevCardBtn" class="px-3 py-1.5 text-xs font-medium rounded-md border border-slate-200 hover:bg-slate-50 disabled:opacity-40 transition">← Prev</button>
+          <button id="nextCardBtn" class="px-3 py-1.5 text-xs font-medium rounded-md border border-slate-200 hover:bg-slate-50 disabled:opacity-40 transition">Next →</button>
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <div id="trainerEmpty" class="hidden bg-white border border-slate-200 rounded-xl p-10 text-center">
+        <p class="text-base font-semibold text-slate-800">No cards match this filter.</p>
+        <p class="text-sm text-slate-500 mt-1">Try switching the unit filter, turning off "Hide Beyond-Syllabus", or importing new unit cards via JSON.</p>
+        <button id="resetTrainerFilterBtn" class="mt-4 px-4 py-2 text-xs font-semibold rounded-lg bg-slate-900 text-white hover:bg-slate-800">Show All Cards</button>
+      </div>
+
+      <!-- Active Card Container -->
+      <article id="cardContainer" class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+        <!-- Card Header -->
+        <div class="px-5 sm:px-7 py-4 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="cardUnitTag" class="px-2.5 py-0.5 rounded-full bg-slate-900 text-white text-xs font-semibold"></span>
+            <span id="cardModuleTag" class="px-2.5 py-0.5 rounded-full bg-white border border-slate-200 text-slate-700 text-xs font-medium"></span>
+            <span id="cardTypeTag" class="px-2 py-0.5 rounded text-[11px] font-medium bg-indigo-50 text-indigo-700"></span>
+            <span id="cardSyllabusTag" class="hidden px-2 py-0.5 rounded text-[11px] font-semibold bg-amber-100 text-amber-800 border border-amber-200">Beyond-Syllabus Extra</span>
+          </div>
+          <div id="cardStatusPill" class="text-xs font-semibold"></div>
+        </div>
+
+        <div class="p-5 sm:p-7 space-y-6">
+          <!-- Title & Stepper -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <h2 id="cardTitle" class="text-xl font-bold text-slate-900"></h2>
+            <div class="flex items-center gap-1.5 text-[11px] font-semibold">
+              <span id="step1Pill" class="px-2.5 py-1 rounded-full bg-slate-900 text-white">1. Trap First</span>
+              <span class="text-slate-300">→</span>
+              <span id="step2Pill" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-400">2. Reveal</span>
+              <span class="text-slate-300">→</span>
+              <span id="step3Pill" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-400">3. Breakdown</span>
+            </div>
+          </div>
+
+          <!-- STAGE 1: PROBLEM / TRAP FIRST -->
+          <div id="stage1" class="space-y-5">
+            <div id="cardPrompt" class="text-[15px] leading-relaxed text-slate-800 bg-slate-50 border border-slate-200/80 rounded-xl p-5"></div>
+
+            <!-- Optional Hint Toggle -->
+            <div>
+              <button id="toggleHintBtn" type="button" class="text-xs font-semibold text-indigo-700 hover:text-indigo-900 flex items-center gap-1.5 transition">
+                <span id="hintChevron">▸</span> Hint (Prerequisites)
+              </button>
+              <div id="cardHintBox" class="hidden mt-2 text-sm text-indigo-900 bg-indigo-50 border border-indigo-200 rounded-lg p-3.5"></div>
+            </div>
+
+            <!-- Scratchpad -->
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label for="scratchpadInput" class="text-xs font-semibold uppercase tracking-wider text-slate-500">Scratchpad / Answer Box</label>
+                <span id="saveIndicator" class="text-[11px] text-slate-400">Auto-saved locally</span>
+              </div>
+              <textarea id="scratchpadInput" rows="4" placeholder="Write your numeric answer, balanced equation, units, or quick reasoning before revealing..." class="w-full rounded-xl border border-slate-300 p-3.5 text-sm font-mono text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/15 focus:border-slate-500 transition"></textarea>
+            </div>
+
+            <!-- Confidence Selector & Submit -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2 border-t border-slate-100">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-semibold text-slate-500 mr-1">Confidence:</span>
+                <button type="button" data-conf="Confident" class="conf-btn px-3.5 py-2 rounded-lg text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition">
+                  Confident
+                </button>
+                <button type="button" data-conf="Guessing" class="conf-btn px-3.5 py-2 rounded-lg text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition">
+                  Guessing
+                </button>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" id="resetCardAttemptBtn" class="hidden px-3 py-2 text-xs font-medium text-slate-500 hover:text-slate-800 transition">
+                  Re-attempt
+                </button>
+                <button type="button" id="submitRevealBtn" class="px-5 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 shadow-sm transition">
+                  Submit &amp; Reveal
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- STAGE 2: SOLUTION & TRAP REVEAL -->
+          <div id="stage2" class="hidden stage-enter space-y-5 pt-5 border-t border-slate-200">
+            <!-- Side-by-side comparison -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <div class="border border-slate-200 rounded-xl p-4 bg-slate-50">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Your Attempt</span>
+                  <span id="revealedConfidenceTag" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700"></span>
+                </div>
+                <pre id="revealedAttemptText" class="text-sm font-mono whitespace-pre-wrap text-slate-800 leading-relaxed"></pre>
+              </div>
+
+              <div class="border border-emerald-200 rounded-xl p-4 bg-emerald-50/50">
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 block mb-2">Mark Scheme</span>
+                <div id="cardMarkScheme" class="text-sm text-slate-900 leading-relaxed space-y-1.5"></div>
+              </div>
+            </div>
+
+            <!-- Worked Solution -->
+            <div class="border border-slate-200 rounded-xl p-5 bg-white">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Worked Solution</h3>
+              <div id="cardWorkedSolution" class="text-sm leading-relaxed text-slate-800 space-y-2"></div>
+            </div>
+
+            <!-- THE TRAP Callout -->
+            <div class="trap-card rounded-xl p-5 space-y-2">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center px-2 py-0.5 rounded bg-red-600 text-white text-[11px] font-bold uppercase tracking-wider">The Trap</span>
+                <h3 id="cardTrapTitle" class="text-sm font-bold text-red-900"></h3>
+              </div>
+              <p class="text-sm text-red-950/90 leading-relaxed">
+                <span class="font-semibold">Why it's wrong:</span> <span id="cardTrapWhy"></span>
+              </p>
+              <div class="pt-1.5 border-t border-red-200/70">
+                <p class="text-xs font-semibold text-red-900">
+                  TL;DR: <span id="cardTrapTldr" class="font-normal"></span>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- STAGE 3: LESSON BREAKDOWN & CONNECTIONS -->
+          <div id="stage3" class="hidden stage-enter space-y-5">
+            <div class="border border-slate-200 rounded-xl overflow-hidden">
+              <button id="toggleLessonBtn" type="button" class="w-full px-5 py-3.5 bg-slate-50 hover:bg-slate-100 flex items-center justify-between text-left transition">
+                <div>
+                  <span class="text-sm font-bold text-slate-900">Lesson Breakdown</span>
+                  <span class="text-xs text-slate-500 ml-2">Core Concept • Schematic • Key Formulas • Connections</span>
+                </div>
+                <span id="lessonChevron" class="text-slate-500 text-sm font-bold">▾</span>
+              </button>
+
+              <div id="lessonBody" class="p-5 space-y-5 bg-white border-t border-slate-200">
+                <div>
+                  <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Core Concept</h4>
+                  <div id="cardCoreConcept" class="text-sm text-slate-800 leading-relaxed"></div>
+                </div>
+
+                <div id="cardVisualWrapper" class="border border-slate-200 rounded-xl p-4 bg-slate-50 flex flex-col items-center">
+                  <div id="cardVisualSvg" class="w-full max-w-lg flex justify-center"></div>
+                </div>
+
+                <div>
+                  <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Key Formulas</h4>
+                  <div id="cardFormulas" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+                </div>
+
+                <div>
+                  <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Cross-Unit Connections</h4>
+                  <div id="cardConnections" class="flex flex-wrap gap-2"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Self-Rating Buttons -->
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Rate this card to update your Mistake Log:</span>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" data-rate="mastered" class="rate-btn px-4 py-2 rounded-lg text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-700 transition">
+                  Mastered
+                </button>
+                <button type="button" data-rate="trap" class="rate-btn px-4 py-2 rounded-lg text-xs font-semibold bg-red-600 text-white hover:bg-red-700 transition">
+                  Fell for Trap
+                </button>
+                <button type="button" data-rate="review" class="rate-btn px-4 py-2 rounded-lg text-xs font-semibold bg-amber-500 text-white hover:bg-amber-600 transition">
+                  Review Later
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- MISTAKE LOG VIEW -->
+    <section id="view-mistakes" class="hidden space-y-5">
+      <div class="bg-white border border-slate-200 rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">Mistake Log Queue</h2>
+          <p class="text-sm text-slate-500">Every card marked "Fell for Trap" or "Review Later" lands here automatically.</p>
+        </div>
+        <button id="launchMistakeQueueBtn" class="px-4 py-2 rounded-lg bg-red-600 text-white text-xs font-semibold hover:bg-red-700 transition">
+          Practice Mistake Queue
+        </button>
+      </div>
+
+      <div id="mistakeList" class="space-y-3"></div>
+    </section>
+  </main>
+
+  <!-- JSON Import / Export Modal -->
+  <div id="dataModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white border border-slate-200 rounded-2xl shadow-xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-bold text-slate-900">Import / Export JSON Data</h3>
+          <p class="text-xs text-slate-500">Backup progress or bulk-paste new cards for Units 01–12.</p>
+        </div>
+        <button id="closeDataModalBtn" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-500 font-bold">✕</button>
+      </div>
+
+      <div class="p-5 overflow-y-auto scrollbar-thin space-y-4">
+        <div class="flex flex-wrap gap-2">
+          <button id="exportBackupBtn" class="px-3.5 py-2 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800">Download Full Backup (.json)</button>
+          <button id="copySchemaBtn" class="px-3.5 py-2 rounded-lg border border-slate-200 bg-white text-slate-700 text-xs font-semibold hover:bg-slate-50">Copy Card Schema Template</button>
+          <button id="resetAllDataBtn" class="px-3.5 py-2 rounded-lg border border-red-200 bg-red-50 text-red-700 text-xs font-semibold hover:bg-red-100 ml-auto">Reset to Seed Data</button>
+        </div>
+
+        <div>
+          <label for="jsonImportArea" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+            Paste Card Array JSON (or Full Backup JSON)
+          </label>
+          <textarea id="jsonImportArea" rows="9" class="w-full rounded-xl border border-slate-300 p-3 text-xs font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-900/15" placeholder='[ { "id": "u03-01", "unit": "03", ... } ]'></textarea>
+        </div>
+
+        <div class="flex items-center justify-between gap-3">
+          <span id="importFeedback" class="text-xs font-medium text-slate-500"></span>
+          <div class="flex items-center gap-2">
+            <button id="mergeImportBtn" class="px-4 py-2 rounded-lg bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700">Merge Cards</button>
+            <button id="restoreBackupBtn" class="px-4 py-2 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs font-semibold hover:bg-slate-50">Replace All</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="border-t border-slate-200 bg-white py-4 px-6 text-center text-xs text-slate-400">
+    IChO Trap-First Trainer • Stored locally in your browser (localStorage) • Math &amp; Chemistry rendered with KaTeX + mhchem
+  </footer>
+
+  <script>
+    const STORAGE_KEY = 'icho_trap_first_v1';
+
+    const SPRINT_BLOCKS = [
+      {
+        days: 'Days 1–2',
+        dates: 'Dec 21 – Dec 22',
+        title: 'Foundations',
+        subtitle: 'Atom, Bonding, Calculations, Periodic Trends',
+        units: ['01', '02', '03', '04'],
+        mode: 'units'
+      },
+      {
+        days: 'Days 3–5',
+        dates: 'Dec 23 – Dec 25',
+        title: 'Physical Chemistry',
+        subtitle: 'Unit 06 (Thermo/Eq/Electrochem – 2d) & Unit 07 (Kinetics – 1d)',
+        units: ['06', '07'],
+        mode: 'units'
+      },
+      {
+        days: 'Days 6–7',
+        dates: 'Dec 26 – Dec 27',
+        title: 'Inorganic & Coordination',
+        subtitle: 'Unit 05 (Crystal Field, Redox, Transition Metals)',
+        units: ['05'],
+        mode: 'units'
+      },
+      {
+        days: 'Days 8–10',
+        dates: 'Dec 28 – Dec 30',
+        title: 'Spec & Organic',
+        subtitle: 'Unit 08 (Spectroscopy – 1d) & Unit 09 (Organic – 2d)',
+        units: ['08', '09'],
+        mode: 'units'
+      },
+      {
+        days: 'Days 11–12',
+        dates: 'Dec 31 – Jan 1',
+        title: 'Applied & Analytical',
+        subtitle: 'Units 10–12 (Polymers, Biochem, Analytical)',
+        units: ['10', '11', '12'],
+        mode: 'units'
+      },
+      {
+        days: 'Days 13–15',
+        dates: 'Jan 2 – Jan 4',
+        title: 'Synthesis & Mistake Log',
+        subtitle: 'Targeted Trap Review & Cross-Unit Mixed Sets',
+        units: [],
+        mode: 'mistakes'
+      }
+    ];
+
+    const SEED_CARDS = [
+      {
+        id: 'u01-01',
+        unit: '01',
+        module: 'Real Gases & van der Waals',
+        type: 'Check Question',
+        beyondSyllabus: false,
+        title: 'Volume Units & van der Waals Corrections',
+        prompt: 'A gas sample ($n = 0.100\\ \\text{mol}$) occupies $V = 250\\ \\text{cm}^3$ at $T = 300\\ \\text{K}$. Using $R = 0.08206\\ \\text{L}\\cdot\\text{atm}\\cdot\\text{mol}^{-1}\\cdot\\text{K}^{-1}$, $a = 3.59\\ \\text{L}^2\\cdot\\text{atm}\\cdot\\text{mol}^{-2}$, and $b = 0.0427\\ \\text{L}\\cdot\\text{mol}^{-1}$, calculate the pressure $P$ predicted by the van der Waals equation.',
+        hint: 'Convert all volume terms to match the units of $R$, $a$, and $b$ first. Remember which correction term adjusts the free volume and which adjusts intermolecular attraction.',
+        markScheme: '• $V = 0.250\\ \\text{L}$ (1 pt)<br>• Correct substitution into $P = \\frac{nRT}{V - nb} - \\frac{an^2}{V^2}$ (1 pt)<br>• $P = 10.02 - 0.57 = \\mathbf{9.45\\ \\text{atm}}$ (1 pt)',
+        workedSolution: 'First convert volume to litres: $V = 250\\ \\text{cm}^3 = 0.250\\ \\text{L}$.<br>Then compute the effective volume: $V - nb = 0.250 - (0.100)(0.0427) = 0.24573\\ \\text{L}$.<br>Repulsive (kinetic) term: $\\frac{nRT}{V - nb} = \\frac{0.100 \\times 0.08206 \\times 300}{0.24573} = 10.018\\ \\text{atm}$.<br>Attractive correction: $\\frac{an^2}{V^2} = \\frac{3.59 \\times (0.100)^2}{(0.250)^2} = 0.574\\ \\text{atm}$.<br>Final pressure: $P = 10.018 - 0.574 \\approx \\mathbf{9.44\\text{–}9.45\\ \\text{atm}}$.',
+        trapTitle: 'Measuring in cm³ & Swapping a and b',
+        trapWhy: 'Typing $V = 250$ into an equation using $R$ in $\\text{L}\\cdot\\text{atm}$ makes the container look 1000× larger, collapsing $P$ by ~1000×. Swapping $a$ and $b$ confuses excluded molecular volume with intermolecular attraction.',
+        trapTldr: 'Match volume units to R first (250 cm³ = 0.250 L), and keep b with volume and a with pressure.',
+        coreConcept: 'Real gases deviate from ideality due to finite molecular volume ($nb$, subtracted from $V$) and attractive intermolecular forces ($an^2/V^2$, added to $P_{\\text{obs}}$). Always check dimensional consistency against $R$.',
+        formulas: [
+          '\\left(P + \\frac{an^2}{V^2}\\right)(V - nb) = nRT',
+          '1\\ \\text{L} = 1\\ \\text{dm}^3 = 1000\\ \\text{cm}^3'
+        ],
+        svg: `<svg viewBox="0 0 380 120" class="w-full h-28" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="20" width="130" height="80" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/>
+          <circle cx="52" cy="52" r="10" fill="#60A5FA"/>
+          <circle cx="106" cy="48" r="10" fill="#60A5FA"/>
+          <circle cx="78" cy="76" r="10" fill="#60A5FA"/>
+          <text x="85" y="114" text-anchor="middle" font-size="11" fill="#1E3A8A" font-weight="600">b → excluded volume (V − nb)</text>
+          <rect x="230" y="20" width="130" height="80" rx="10" fill="#FEF2F2" stroke="#EF4444" stroke-width="2"/>
+          <circle cx="275" cy="60" r="8" fill="#F87171"/>
+          <circle cx="315" cy="60" r="8" fill="#F87171"/>
+          <line x1="283" y1="60" x2="307" y2="60" stroke="#DC2626" stroke-width="2" stroke-dasharray="3,2"/>
+          <text x="295" y="114" text-anchor="middle" font-size="11" fill="#991B1B" font-weight="600">a → attraction (P + an²/V²)</text>
+        </svg>`,
+        connections: [
+          { label: 'Unit 06 Thermodynamics', unit: '06' },
+          { label: 'Unit 02 Intermolecular Forces', unit: '02' }
+        ]
+      },
+      {
+        id: 'u02-01',
+        unit: '02',
+        module: 'Bonding & VSEPR',
+        type: 'Check Question',
+        beyondSyllabus: false,
+        title: 'Lone Pair Geometry in XeF₄',
+        prompt: 'Predict the hybridization around $\\text{Xe}$, the electron-domain geometry, and the molecular geometry of $\\ce{XeF4}$. State the approximate $\\text{F–Xe–F}$ bond angle.',
+        hint: 'Count both bonding domains and lone pairs on $\\text{Xe}$ (8 valence electrons). Place lone pairs to maximize separation and minimize $90^\\circ$ lone-pair/lone-pair repulsion.',
+        markScheme: '• Steric number = 6 ($4$ bonding + $2$ lone pairs) $\\rightarrow \\text{sp}^3\\text{d}^2$ (1 pt)<br>• Electron-domain geometry: Octahedral (1 pt)<br>• Molecular geometry: **Square planar**, $\\angle(\\text{F–Xe–F}) = 90^\\circ$ (1 pt)',
+        workedSolution: '$\\text{Xe}$ has 8 valence electrons; 4 are used in single bonds to $\\text{F}$, leaving 4 non-bonding electrons (2 lone pairs). Total steric number $= 4 + 2 = 6$, giving an octahedral electron geometry ($\\text{sp}^3\\text{d}^2$). Placing the 2 lone pairs *trans* ($180^\\circ$ apart) eliminates the severe $90^\\circ$ lone-pair/lone-pair repulsion, leaving the 4 $\\text{F}$ atoms in a **square planar** arrangement with $90^\\circ$ angles.',
+        trapTitle: 'Confusing Electron Geometry with Molecular Shape',
+        trapWhy: 'Students often stop at steric number 6 and write "octahedral" as the molecular shape, or place the two lone pairs adjacent ($90^\\circ$ apart) to give a see-saw/cis arrangement.',
+        trapTldr: 'Electron geometry includes lone pairs (octahedral); molecular shape describes atoms only (square planar).',
+        coreConcept: 'In VSEPR, lone pairs occupy more angular space than bonding pairs. In octahedral complexes with 2 lone pairs ($\\text{AX}_4\\text{E}_2$), lone pairs always occupy opposite (*trans*) axial positions.',
+        formulas: [
+          '\\text{Steric Number} = \\text{Bonded Atoms} + \\text{Lone Pairs}',
+          '\\ce{AX4E2} \\rightarrow \\text{Square planar } (D_{4h})'
+        ],
+        svg: `<svg viewBox="0 0 280 130" class="w-full h-32" xmlns="http://www.w3.org/2000/svg">
+          <line x1="140" y1="22" x2="140" y2="108" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <polygon points="85,65 140,42 195,65 140,88" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+          <circle cx="140" cy="65" r="13" fill="#0F172A"/>
+          <text x="140" y="69" text-anchor="middle" font-size="11" fill="#FFF" font-weight="700">Xe</text>
+          <circle cx="85" cy="65" r="9" fill="#10B981"/><text x="85" y="69" text-anchor="middle" font-size="10" fill="#FFF" font-weight="700">F</text>
+          <circle cx="195" cy="65" r="9" fill="#10B981"/><text x="195" y="69" text-anchor="middle" font-size="10" fill="#FFF" font-weight="700">F</text>
+          <circle cx="140" cy="42" r="9" fill="#10B981"/><text x="140" y="46" text-anchor="middle" font-size="10" fill="#FFF" font-weight="700">F</text>
+          <circle cx="140" cy="88" r="9" fill="#10B981"/><text x="140" y="92" text-anchor="middle" font-size="10" fill="#FFF" font-weight="700">F</text>
+          <ellipse cx="140" cy="18" rx="14" ry="7" fill="#FDE68A" stroke="#D97706" stroke-width="1.5"/>
+          <ellipse cx="140" cy="112" rx="14" ry="7" fill="#FDE68A" stroke="#D97706" stroke-width="1.5"/>
+          <text x="200" y="21" font-size="10" fill="#92400E" font-weight="600">Lone pair (trans)</text>
+          <text x="200" y="115" font-size="10" fill="#92400E" font-weight="600">Lone pair (180°)</text>
+        </svg>`,
+        connections: [
+          { label: 'Unit 05 Coordination Geometry', unit: '05' },
+          { label: 'Unit 01 Atomic Orbitals', unit: '01' }
+        ]
+      },
+      {
+        id: 'u06-01',
+        unit: '06',
+        module: 'Electrochemistry',
+        type: 'Problem Set',
+        beyondSyllabus: false,
+        title: 'Combining Half-Cell Potentials (Latimer Trap)',
+        prompt: 'Given the standard reduction potentials:<br>$$\\ce{Fe^3+ + e- -> Fe^2+} \\quad E_1^\\circ = +0.77\\ \\text{V}$$<br>$$\\ce{Fe^2+ + 2e- -> Fe} \\quad E_2^\\circ = -0.44\\ \\text{V}$$<br>Calculate $E_3^\\circ$ for $\\ce{Fe^3+ + 3e- -> Fe}$.',
+        hint: 'Standard electrode potential $E^\\circ$ is an *intensive* property—you cannot add potentials directly when adding half-reactions. Convert to $\\Delta G^\\circ$ first.',
+        markScheme: '• Use $\\Delta G^\\circ = -nFE^\\circ$ to combine reactions (1 pt)<br>• $3E_3^\\circ = 1(+0.77) + 2(-0.44) = -0.11\\ \\text{V}$ (1 pt)<br>• $E_3^\\circ = \\mathbf{-0.037\\ \\text{V}}$ (1 pt)',
+        workedSolution: 'Because Gibbs energy is extensive:<br>$$\\Delta G_3^\\circ = \\Delta G_1^\\circ + \\Delta G_2^\\circ$$<br>$$-3FE_3^\\circ = -1F(0.77) + (-2F)(-0.44)$$<br>Divide through by $-F$:<br>$$3E_3^\\circ = 0.77 - 0.88 = -0.11\\ \\text{V} \\implies E_3^\\circ = \\mathbf{-0.037\\ \\text{V}}$$',
+        trapTitle: 'Directly Adding Standard Potentials',
+        trapWhy: 'Adding $+0.77 + (-0.44) = +0.33\\ \\text{V}$ treats $E^\\circ$ as extensive. That fails because the two half-reactions transfer different numbers of electrons ($n=1$ vs $n=2$).',
+        trapTldr: 'Never add E° values for half-reactions—always weight by n via ΔG° = −nFE°.',
+        coreConcept: 'When combining two half-reactions into a third half-reaction, conserve free energy ($\\Delta G^\\circ$) rather than voltage. $E^\\circ$ is intensive (Joules per Coulomb), while $\\Delta G^\\circ$ is extensive.',
+        formulas: [
+          '\\Delta G^\\circ = -nFE^\\circ',
+          'E_3^\\circ = \\frac{n_1 E_1^\\circ + n_2 E_2^\\circ}{n_1 + n_2}'
+        ],
+        svg: `<svg viewBox="0 0 360 100" class="w-full h-24" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="55" cy="50" r="24" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+          <text x="55" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="#92400E">Fe³⁺</text>
+          <circle cx="180" cy="50" r="24" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+          <text x="180" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">Fe²⁺</text>
+          <circle cx="305" cy="50" r="24" fill="#E2E8F0" stroke="#475569" stroke-width="2"/>
+          <text x="305" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="#1E293B">Fe</text>
+          <line x1="79" y1="50" x2="152" y2="50" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+          <text x="117" y="42" text-anchor="middle" font-size="10" font-weight="600" fill="#334155">1e⁻ (+0.77 V)</text>
+          <line x1="204" y1="50" x2="277" y2="50" stroke="#334155" stroke-width="2"/>
+          <text x="242" y="42" text-anchor="middle" font-size="10" font-weight="600" fill="#334155">2e⁻ (−0.44 V)</text>
+          <path d="M 55 74 Q 180 108 305 74" fill="none" stroke="#DC2626" stroke-width="2" stroke-dasharray="4,3"/>
+          <text x="180" y="96" text-anchor="middle" font-size="10" font-weight="700" fill="#DC2626">3e⁻ → E° = −0.037 V (via ΔG°)</text>
+        </svg>`,
+        connections: [
+          { label: 'Unit 06 Thermodynamics', unit: '06' },
+          { label: 'Unit 05 Transition Metal Redox', unit: '05' }
+        ]
+      },
+      {
+        id: 'u06-02',
+        unit: '06',
+        module: 'Thermodynamics & Equilibria',
+        type: 'Check Question',
+        beyondSyllabus: false,
+        title: 'Standard vs Non-Standard Gibbs Energy',
+        prompt: 'A reaction has $\\Delta G^\\circ = -10.0\\ \\text{kJ}\\cdot\\text{mol}^{-1}$ at $298\\ \\text{K}$. At a given instant, the reaction quotient is $Q = 100$. Does the reaction proceed spontaneously forward, reverse, or is it at equilibrium? ($R = 8.314\\ \\text{J}\\cdot\\text{mol}^{-1}\\cdot\\text{K}^{-1}$)',
+        hint: 'Spontaneity is determined by the sign of $\\Delta G$, not $\\Delta G^\\circ$. Calculate $\\Delta G = \\Delta G^\\circ + RT\\ln Q$.',
+        markScheme: '• $RT\\ln Q = (8.314)(298)\\ln(100) = +11.41\\ \\text{kJ}\\cdot\\text{mol}^{-1}$ (1 pt)<br>• $\\Delta G = -10.0 + 11.41 = \\mathbf{+1.41\\ \\text{kJ}\\cdot\\text{mol}^{-1} > 0}$ (1 pt)<br>• Proceeds spontaneously in the **reverse** direction (1 pt)',
+        workedSolution: 'First compute $RT\\ln Q$ in kJ/mol:<br>$$RT\\ln Q = \\frac{8.314 \\times 298 \\times 4.6052}{1000} = +11.41\\ \\text{kJ}\\cdot\\text{mol}^{-1}$$<br>Then add to $\\Delta G^\\circ$:<br>$$\\Delta G = -10.0 + 11.41 = +1.41\\ \\text{kJ}\\cdot\\text{mol}^{-1}$$<br>Since $\\Delta G > 0$, the **reverse** reaction is spontaneous under these non-standard concentrations.',
+        trapTitle: 'Using ΔG° to Judge Direction at Any Q',
+        trapWhy: 'Seeing $\\Delta G^\\circ < 0$ leads students to assume the reaction always goes forward. That only tells you $K > 1$ (standard state $Q = 1$ favors products). When $Q > K$, the reaction reverses.',
+        trapTldr: 'ΔG° predicts K; only ΔG = ΔG° + RT ln Q predicts direction at current concentrations.',
+        coreConcept: 'Equilibrium occurs when $\\Delta G = 0$, giving $\\Delta G^\\circ = -RT\\ln K$. Comparing $\\Delta G$ with zero is mathematically identical to comparing $Q$ with $K$.',
+        formulas: [
+          '\\Delta G = \\Delta G^\\circ + RT\\ln Q',
+          '\\Delta G^\\circ = -RT\\ln K'
+        ],
+        svg: `<svg viewBox="0 0 340 100" class="w-full h-24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M 30 20 Q 150 110 310 30" fill="none" stroke="#0F172A" stroke-width="2.5"/>
+          <circle cx="155" cy="70" r="5" fill="#10B981"/>
+          <text x="155" y="88" text-anchor="middle" font-size="10" font-weight="700" fill="#047857">Equilibrium (ΔG = 0, Q = K)</text>
+          <circle cx="255" cy="48" r="5" fill="#DC2626"/>
+          <text x="255" y="34" text-anchor="middle" font-size="10" font-weight="700" fill="#B91C1C">Q = 100 → reverse</text>
+          <line x1="248" y1="51" x2="185" y2="67" stroke="#DC2626" stroke-width="1.8" stroke-dasharray="3,2"/>
+        </svg>`,
+        connections: [
+          { label: 'Unit 06 Electrochemistry', unit: '06' },
+          { label: 'Unit 07 Kinetics & Steady State', unit: '07' }
+        ]
+      },
+      {
+        id: 'u12-01',
+        unit: '12',
+        module: 'Analytical (Beyond-Syllabus Extra)',
+        type: 'Check Question',
+        beyondSyllabus: true,
+        title: 'EDTA Conditional Formation Constant',
+        prompt: 'Explain qualitatively why an $\\ce{EDTA}$ complexometric titration of $\\ce{Ca^2+}$ is buffered at $\\text{pH } 10$ rather than performed in strongly acidic solution ($\\text{pH } 2$).',
+        hint: 'Consider the acid-base speciation of $\\ce{H4Y}$ and how much exists as the fully deprotonated $\\ce{Y^4-}$ ligand at low vs high pH.',
+        markScheme: '• At $\\text{pH } 2$, $\\ce{EDTA}$ is heavily protonated, so $\\alpha_{\\ce{Y^4-}} \\ll 1$ (1 pt)<br>• Conditional formation constant $K_f\' = \\alpha_{\\ce{Y^4-}} K_f$ drops drastically, preventing a sharp endpoint (1 pt)<br>• At $\\text{pH } 10$, $\\alpha_{\\ce{Y^4-}}$ is large enough for quantitative binding without precipitating $\\ce{Ca(OH)2}$ (1 pt)',
+        workedSolution: 'Only the fully deprotonated $\\ce{Y^4-}$ form effectively chelates $\\ce{Ca^2+}$ in a 1:1 hexadentate complex. At $\\text{pH } 2$, protonation suppresses $[\\ce{Y^4-}]$, lowering $K_f\' = \\alpha_{\\ce{Y^4-}} K_f$. Buffering at $\\text{pH } 10$ raises $K_f\'$ so the equivalence point break is sharp.',
+        trapTitle: 'Using Unconditional Kf Regardless of pH',
+        trapWhy: 'Students plug the textbook $K_f$ directly into titration curves ignoring competing protonation equilibria of $\\ce{EDTA}$.',
+        trapTldr: 'Always multiply Kf by α(Y⁴⁻) at the buffer pH to get the conditional constant K′f.',
+        coreConcept: 'Beyond-syllabus extra example (toggle "Hide Beyond-Syllabus" in the header to test filtering). Complexometric titrations with polyprotic ligands require conditional constants that account for pH-dependent speciation.',
+        formulas: [
+          'K_f\' = \\alpha_{\\ce{Y^4-}} \\cdot K_f',
+          '\\ce{Ca^2+ + Y^4- <=> [CaY]^2-}'
+        ],
+        svg: `<svg viewBox="0 0 340 85" class="w-full h-20" xmlns="http://www.w3.org/2000/svg">
+          <rect x="25" y="25" width="90" height="36" rx="8" fill="#FEE2E2" stroke="#EF4444" stroke-width="1.5"/>
+          <text x="70" y="47" text-anchor="middle" font-size="11" font-weight="600" fill="#991B1B">pH 2: H₄Y / H₃Y⁻</text>
+          <text x="170" y="47" text-anchor="middle" font-size="14" font-weight="700" fill="#64748B">→</text>
+          <rect x="215" y="25" width="100" height="36" rx="8" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.5"/>
+          <text x="265" y="47" text-anchor="middle" font-size="11" font-weight="600" fill="#166534">pH 10: Y⁴⁻ binds</text>
+        </svg>`,
+        connections: [
+          { label: 'Unit 06 Acid-Base Equilibria', unit: '06' },
+          { label: 'Unit 05 Chelate Effect', unit: '05' }
+        ]
+      }
+    ];
+
+    function defaultState() {
+      return {
+        cards: JSON.parse(JSON.stringify(SEED_CARDS)),
+        progress: {}, // cardId -> { scratchpad, confidence, revealed, rating, updatedAt }
+        hideBeyondSyllabus: false,
+        view: 'dashboard',
+        trainerMode: 'all', // 'all' | 'mistakes'
+        unitFilter: 'ALL',
+        currentCardId: SEED_CARDS[0].id
+      };
+    }
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        return {
+          ...defaultState(),
+          ...parsed,
+          cards: Array.isArray(parsed.cards) && parsed.cards.length ? parsed.cards : JSON.parse(JSON.stringify(SEED_CARDS)),
+          progress: parsed.progress || {}
+        };
+      } catch (e) {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function getProgress(id) {
+      if (!state.progress[id]) {
+        state.progress[id] = { scratchpad: '', confidence: 'Confident', revealed: false, rating: null, updatedAt: null };
+      }
+      return state.progress[id];
+    }
+
+    function renderMath(el) {
+      if (window.renderMathInElement && el) {
+        renderMathInElement(el, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    function getFilteredDeck() {
+      let list = state.cards;
+      if (state.hideBeyondSyllabus) {
+        list = list.filter(c => !c.beyondSyllabus);
+      }
+      if (state.trainerMode === 'mistakes') {
+        list = list.filter(c => {
+          const r = getProgress(c.id).rating;
+          return r === 'trap' || r === 'review';
+        });
+      } else if (state.unitFilter !== 'ALL') {
+        const allowed = state.unitFilter.split(',');
+        list = list.filter(c => allowed.includes(c.unit));
+      }
+      return list;
+    }
+
+    function switchView(view) {
+      state.view = view;
+      saveState();
+      document.getElementById('view-dashboard').classList.toggle('hidden', view !== 'dashboard');
+      document.getElementById('view-trainer').classList.toggle('hidden', view !== 'trainer');
+      document.getElementById('view-mistakes').classList.toggle('hidden', view !== 'mistakes');
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const active = btn.dataset.view === view;
+        btn.className = active
+          ? 'nav-tab px-3 py-1.5 text-sm font-semibold rounded-md bg-white text-slate-900 shadow-sm transition'
+          : 'nav-tab px-3 py-1.5 text-sm font-medium rounded-md text-slate-600 hover:text-slate-900 transition';
+      });
+      renderAll();
+    }
+
+    function renderStatsAndBadges() {
+      const visibleCards = state.hideBeyondSyllabus ? state.cards.filter(c => !c.beyondSyllabus) : state.cards;
+      const total = visibleCards.length;
+      let mastered = 0, mistakes = 0, overconf = 0;
+
+      visibleCards.forEach(c => {
+        const p = getProgress(c.id);
+        if (p.rating === 'mastered') mastered++;
+        if (p.rating === 'trap' || p.rating === 'review') mistakes++;
+        if (p.rating === 'trap' && p.confidence === 'Confident') overconf++;
+      });
+
+      document.getElementById('statTotal').textContent = total;
+      document.getElementById('statHiddenNote').textContent = state.hideBeyondSyllabus ? 'Core IChO only' : 'Core + Extras';
+      document.getElementById('statMastered').textContent = mastered;
+      document.getElementById('statMasteredBar').style.width = total ? `${Math.round((mastered / total) * 100)}%` : '0%';
+      document.getElementById('statMistakes').textContent = mistakes;
+      document.getElementById('statOverconf').textContent = overconf;
+      document.getElementById('mistakeBadge').textContent = mistakes;
+      document.getElementById('mistakeBadgeMobile').textContent = mistakes;
+    }
+
+    function renderDashboard() {
+      const grid = document.getElementById('sprintBlocksGrid');
+      const visible = state.hideBeyondSyllabus ? state.cards.filter(c => !c.beyondSyllabus) : state.cards;
+
+      grid.innerHTML = SPRINT_BLOCKS.map(block => {
+        const matching = block.mode === 'mistakes'
+          ? visible.filter(c => ['trap', 'review'].includes(getProgress(c.id).rating))
+          : visible.filter(c => block.units.includes(c.unit));
+        const done = matching.filter(c => getProgress(c.id).rating === 'mastered').length;
+        const unitParam = block.mode === 'mistakes' ? 'MISTAKES' : block.units.join(',');
+
+        return `
+          <button onclick="openSprintBlock('${unitParam}')" class="text-left group bg-slate-50 hover:bg-white border border-slate-200 hover:border-slate-400 rounded-xl p-4 transition shadow-xs hover:shadow-sm">
+            <div class="flex items-center justify-between text-xs font-semibold">
+              <span class="text-slate-900">${block.days}</span>
+              <span class="text-slate-400">${block.dates}</span>
+            </div>
+            <h3 class="text-sm font-bold text-slate-900 mt-1.5 group-hover:text-indigo-700 transition">${block.title}</h3>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed">${block.subtitle}</p>
+            <div class="mt-3 pt-2.5 border-t border-slate-200/70 flex items-center justify-between text-[11px] font-medium text-slate-600">
+              <span>${matching.length} card${matching.length === 1 ? '' : 's'} loaded</span>
+              <span>${block.mode === 'mistakes' ? 'Review queue →' : `${done}/${matching.length} mastered`}</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      const tbody = document.getElementById('deckTableBody');
+      tbody.innerHTML = visible.map(c => {
+        const p = getProgress(c.id);
+        let badge = '<span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 text-slate-600">New</span>';
+        if (p.rating === 'mastered') badge = '<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-700">Mastered</span>';
+        if (p.rating === 'trap') badge = '<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-red-100 text-red-700">Fell for Trap</span>';
+        if (p.rating === 'review') badge = '<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800">Review Later</span>';
+
+        return `
+          <tr class="hover:bg-slate-50 transition">
+            <td class="px-5 py-3 font-mono text-xs font-semibold text-slate-700">U${c.unit}</td>
+            <td class="px-5 py-3 font-medium text-slate-900">${c.title}</td>
+            <td class="px-5 py-3 text-xs">${c.beyondSyllabus ? '<span class="text-amber-700 font-semibold">Extra</span>' : '<span class="text-slate-500">Core</span>'}</td>
+            <td class="px-5 py-3">${badge}</td>
+            <td class="px-5 py-3 text-right">
+              <button onclick="openCard('${c.id}')" class="text-xs font-semibold text-indigo-700 hover:text-indigo-900">Practice →</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function populateUnitFilterDropdown() {
+      const sel = document.getElementById('unitFilterSelect');
+      const units = [...new Set(state.cards.map(c => c.unit))].sort();
+      const current = sel.value || state.unitFilter;
+      sel.innerHTML = `<option value="ALL">All Units</option>` + units.map(u => `<option value="${u}">Unit ${u}</option>`).join('');
+      if ([...sel.options].some(o => o.value === current)) {
+        sel.value = current;
+      }
+    }
+
+    function renderTrainer() {
+      populateUnitFilterDropdown();
+      const deck = getFilteredDeck();
+      const empty = document.getElementById('trainerEmpty');
+      const container = document.getElementById('cardContainer');
+
+      document.getElementById('trainerContextBadge').textContent = state.trainerMode === 'mistakes' ? 'Mistake Queue' : 'Study Mode';
+
+      if (!deck.length) {
+        empty.classList.remove('hidden');
+        container.classList.add('hidden');
+        document.getElementById('trainerCounter').textContent = '0 cards';
+        return;
+      }
+
+      empty.classList.add('hidden');
+      container.classList.remove('hidden');
+
+      let idx = deck.findIndex(c => c.id === state.currentCardId);
+      if (idx === -1) {
+        idx = 0;
+        state.currentCardId = deck[0].id;
+        saveState();
+      }
+      const card = deck[idx];
+      const p = getProgress(card.id);
+
+      document.getElementById('trainerCounter').textContent = `Card ${idx + 1} of ${deck.length}`;
+      document.getElementById('prevCardBtn').disabled = idx === 0;
+      document.getElementById('nextCardBtn').disabled = idx === deck.length - 1;
+
+      document.getElementById('cardUnitTag').textContent = `Unit ${card.unit}`;
+      document.getElementById('cardModuleTag').textContent = card.module || '';
+      document.getElementById('cardTypeTag').textContent = card.type || 'Check Question';
+      document.getElementById('cardSyllabusTag').classList.toggle('hidden', !card.beyondSyllabus);
+      document.getElementById('cardTitle').textContent = card.title;
+
+      const statusPill = document.getElementById('cardStatusPill');
+      if (p.rating === 'mastered') statusPill.innerHTML = '<span class="text-emerald-700">● Mastered</span>';
+      else if (p.rating === 'trap') statusPill.innerHTML = '<span class="text-red-600">● Fell for Trap</span>';
+      else if (p.rating === 'review') statusPill.innerHTML = '<span class="text-amber-600">● Review Later</span>';
+      else statusPill.innerHTML = '<span class="text-slate-400">Unrated</span>';
+
+      document.getElementById('cardPrompt').innerHTML = card.prompt;
+      document.getElementById('cardHintBox').innerHTML = card.hint || 'No hint provided.';
+      document.getElementById('cardHintBox').classList.add('hidden');
+      document.getElementById('hintChevron').textContent = '▸';
+
+      document.getElementById('scratchpadInput').value = p.scratchpad || '';
+      document.querySelectorAll('.conf-btn').forEach(btn => {
+        const selected = btn.dataset.conf === p.confidence;
+        btn.className = selected
+          ? 'conf-btn px-3.5 py-2 rounded-lg text-xs font-semibold border border-slate-900 bg-slate-900 text-white transition'
+          : 'conf-btn px-3.5 py-2 rounded-lg text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition';
+      });
+
+      const revealed = !!p.revealed;
+      document.getElementById('stage2').classList.toggle('hidden', !revealed);
+      document.getElementById('stage3').classList.toggle('hidden', !revealed);
+      document.getElementById('resetCardAttemptBtn').classList.toggle('hidden', !revealed);
+      document.getElementById('submitRevealBtn').classList.toggle('hidden', revealed);
+
+      document.getElementById('step2Pill').className = revealed
+        ? 'px-2.5 py-1 rounded-full bg-slate-900 text-white'
+        : 'px-2.5 py-1 rounded-full bg-slate-100 text-slate-400';
+      document.getElementById('step3Pill').className = revealed
+        ? 'px-2.5 py-1 rounded-full bg-slate-900 text-white'
+        : 'px-2.5 py-1 rounded-full bg-slate-100 text-slate-400';
+
+      if (revealed) {
+        document.getElementById('revealedConfidenceTag').textContent = p.confidence || 'Confident';
+        document.getElementById('revealedAttemptText').textContent = p.scratchpad?.trim() || '(No scratchpad answer entered)';
+        document.getElementById('cardMarkScheme').innerHTML = card.markScheme;
+        document.getElementById('cardWorkedSolution').innerHTML = card.workedSolution;
+        document.getElementById('cardTrapTitle').textContent = card.trapTitle;
+        document.getElementById('cardTrapWhy').innerHTML = card.trapWhy;
+        document.getElementById('cardTrapTldr').innerHTML = card.trapTldr;
+        document.getElementById('cardCoreConcept').innerHTML = card.coreConcept;
+
+        const svgWrap = document.getElementById('cardVisualWrapper');
+        if (card.svg) {
+          svgWrap.classList.remove('hidden');
+          document.getElementById('cardVisualSvg').innerHTML = card.svg;
+        } else {
+          svgWrap.classList.add('hidden');
+        }
+
+        document.getElementById('cardFormulas').innerHTML = (card.formulas || []).map(f =>
+          `<div class="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-center text-sm">$$${f}$$</div>`
+        ).join('');
+
+        document.getElementById('cardConnections').innerHTML = (card.connections || []).map(conn =>
+          `<button type="button" onclick="jumpToUnit('${conn.unit}')" class="px-2.5 py-1 rounded-full text-xs font-medium bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 transition">↔ ${conn.label}</button>`
+        ).join('');
+      }
+
+      renderMath(container);
+    }
+
+    function renderMistakes() {
+      const list = document.getElementById('mistakeList');
+      const items = state.cards.filter(c => {
+        if (state.hideBeyondSyllabus && c.beyondSyllabus) return false;
+        const r = getProgress(c.id).rating;
+        return r === 'trap' || r === 'review';
+      });
+
+      if (!items.length) {
+        list.innerHTML = `<div class="bg-white border border-slate-200 rounded-xl p-10 text-center text-sm text-slate-500">Your Mistake Log is clear! Any card rated <strong>Fell for Trap</strong> or <strong>Review Later</strong> will appear here.</div>`;
+        return;
+      }
+
+      list.innerHTML = items.map(c => {
+        const p = getProgress(c.id);
+        const overconf = p.rating === 'trap' && p.confidence === 'Confident';
+        return `
+          <div class="bg-white border border-slate-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-slate-900 text-white">U${c.unit}</span>
+                <span class="text-sm font-bold text-slate-900">${c.title}</span>
+                ${overconf ? '<span class="px-2 py-0.5 rounded text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-200">Overconfident Trap</span>' : ''}
+                <span class="px-2 py-0.5 rounded text-[11px] font-semibold ${p.rating === 'trap' ? 'bg-red-100 text-red-700' : 'bg-amber-50 text-amber-700'}">
+                  ${p.rating === 'trap' ? 'Fell for Trap' : 'Review Later'}
+                </span>
+              </div>
+              <p class="text-xs text-slate-600"><span class="font-semibold">Trap TL;DR:</span> ${c.trapTldr}</p>
+            </div>
+            <button onclick="openCard('${c.id}')" class="shrink-0 px-3.5 py-2 rounded-lg text-xs font-semibold border border-slate-200 hover:bg-slate-50 transition">
+              Retry Card →
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderAll() {
+      document.getElementById('syllabusToggle').checked = state.hideBeyondSyllabus;
+      renderStatsAndBadges();
+      renderDashboard();
+      renderTrainer();
+      renderMistakes();
+    }
+
+    // Global action handlers
+    window.openCard = (id) => {
+      state.trainerMode = 'all';
+      state.unitFilter = 'ALL';
+      state.currentCardId = id;
+      switchView('trainer');
+    };
+
+    window.openSprintBlock = (unitParam) => {
+      if (unitParam === 'MISTAKES') {
+        state.trainerMode = 'mistakes';
+        state.unitFilter = 'ALL';
+      } else {
+        state.trainerMode = 'all';
+        state.unitFilter = unitParam;
+      }
+      const deck = getFilteredDeck();
+      if (deck.length) state.currentCardId = deck[0].id;
+      switchView('trainer');
+    };
+
+    window.jumpToUnit = (unit) => {
+      state.trainerMode = 'all';
+      state.unitFilter = unit;
+      const deck = getFilteredDeck();
+      if (deck.length) state.currentCardId = deck[0].id;
+      renderTrainer();
+    };
+
+    // Event bindings
+    document.querySelectorAll('.nav-tab').forEach(btn => {
+      btn.addEventListener('click', () => switchView(btn.dataset.view));
+    });
+
+    document.getElementById('syllabusToggle').addEventListener('change', (e) => {
+      state.hideBeyondSyllabus = e.target.checked;
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById('unitFilterSelect').addEventListener('change', (e) => {
+      state.trainerMode = 'all';
+      state.unitFilter = e.target.value;
+      const deck = getFilteredDeck();
+      if (deck.length) state.currentCardId = deck[0].id;
+      saveState();
+      renderTrainer();
+    });
+
+    document.getElementById('practiceAllBtn').addEventListener('click', () => {
+      state.trainerMode = 'all';
+      state.unitFilter = 'ALL';
+      switchView('trainer');
+    });
+
+    document.getElementById('practiceMistakesTopBtn').addEventListener('click', () => {
+      state.trainerMode = 'mistakes';
+      switchView('trainer');
+    });
+
+    document.getElementById('launchMistakeQueueBtn').addEventListener('click', () => {
+      state.trainerMode = 'mistakes';
+      switchView('trainer');
+    });
+
+    document.getElementById('resetTrainerFilterBtn').addEventListener('click', () => {
+      state.trainerMode = 'all';
+      state.unitFilter = 'ALL';
+      state.hideBeyondSyllabus = false;
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById('prevCardBtn').addEventListener('click', () => {
+      const deck = getFilteredDeck();
+      const idx = deck.findIndex(c => c.id === state.currentCardId);
+      if (idx > 0) {
+        state.currentCardId = deck[idx - 1].id;
+        saveState();
+        renderTrainer();
+      }
+    });
+
+    document.getElementById('nextCardBtn').addEventListener('click', () => {
+      const deck = getFilteredDeck();
+      const idx = deck.findIndex(c => c.id === state.currentCardId);
+      if (idx < deck.length - 1) {
+        state.currentCardId = deck[idx + 1].id;
+        saveState();
+        renderTrainer();
+      }
+    });
+
+    document.getElementById('toggleHintBtn').addEventListener('click', () => {
+      const box = document.getElementById('cardHintBox');
+      const hidden = box.classList.toggle('hidden');
+      document.getElementById('hintChevron').textContent = hidden ? '▸' : '▾';
+    });
+
+    document.getElementById('toggleLessonBtn').addEventListener('click', () => {
+      const body = document.getElementById('lessonBody');
+      const hidden = body.classList.toggle('hidden');
+      document.getElementById('lessonChevron').textContent = hidden ? '▸' : '▾';
+    });
+
+    document.getElementById('scratchpadInput').addEventListener('input', (e) => {
+      const p = getProgress(state.currentCardId);
+      p.scratchpad = e.target.value;
+      p.updatedAt = new Date().toISOString();
+      saveState();
+      document.getElementById('saveIndicator').textContent = 'Saved';
+    });
+
+    document.querySelectorAll('.conf-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const p = getProgress(state.currentCardId);
+        p.confidence = btn.dataset.conf;
+        saveState();
+        renderTrainer();
+      });
+    });
+
+    document.getElementById('submitRevealBtn').addEventListener('click', () => {
+      const p = getProgress(state.currentCardId);
+      p.revealed = true;
+      p.updatedAt = new Date().toISOString();
+      saveState();
+      renderTrainer();
+    });
+
+    document.getElementById('resetCardAttemptBtn').addEventListener('click', () => {
+      const p = getProgress(state.currentCardId);
+      p.revealed = false;
+      saveState();
+      renderTrainer();
+    });
+
+    document.querySelectorAll('.rate-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const p = getProgress(state.currentCardId);
+        p.rating = btn.dataset.rate;
+        p.updatedAt = new Date().toISOString();
+        saveState();
+        renderStatsAndBadges();
+        renderDashboard();
+        renderMistakes();
+
+        const deck = getFilteredDeck();
+        const idx = deck.findIndex(c => c.id === state.currentCardId);
+        if (idx < deck.length - 1) {
+          state.currentCardId = deck[idx + 1].id;
+          saveState();
+        }
+        renderTrainer();
+      });
+    });
+
+    // Modal handlers
+    const modal = document.getElementById('dataModal');
+    const feedback = document.getElementById('importFeedback');
+
+    document.getElementById('openDataModalBtn').addEventListener('click', () => {
+      feedback.textContent = '';
+      modal.classList.remove('hidden');
+    });
+    document.getElementById('closeDataModalBtn').addEventListener('click', () => modal.classList.add('hidden'));
+
+    document.getElementById('exportBackupBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `icho-trap-first-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      feedback.textContent = 'Backup downloaded.';
+    });
+
+    document.getElementById('copySchemaBtn').addEventListener('click', () => {
+      const sample = [SEED_CARDS[0]];
+      navigator.clipboard?.writeText(JSON.stringify(sample, null, 2));
+      document.getElementById('jsonImportArea').value = JSON.stringify(sample, null, 2);
+      feedback.textContent = 'Sample schema pasted into box & copied to clipboard.';
+    });
+
+    document.getElementById('mergeImportBtn').addEventListener('click', () => {
+      try {
+        const parsed = JSON.parse(document.getElementById('jsonImportArea').value);
+        const incoming = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.cards) ? parsed.cards : null);
+        if (!incoming) throw new Error('Expected an array of cards or a backup object with "cards".');
+        const map = new Map(state.cards.map(c => [c.id, c]));
+        incoming.forEach(c => { if (c && c.id) map.set(c.id, c); });
+        state.cards = [...map.values()];
+        saveState();
+        renderAll();
+        feedback.textContent = `Merged ${incoming.length} card(s) successfully.`;
+      } catch (err) {
+        feedback.textContent = `Error: ${err.message}`;
+      }
+    });
+
+    document.getElementById('restoreBackupBtn').addEventListener('click', () => {
+      try {
+        const parsed = JSON.parse(document.getElementById('jsonImportArea').value);
+        if (!parsed.cards || !Array.isArray(parsed.cards)) throw new Error('Provide a full backup JSON with a "cards" array.');
+        state = { ...defaultState(), ...parsed };
+        saveState();
+        renderAll();
+        feedback.textContent = 'Full backup restored.';
+      } catch (err) {
+        feedback.textContent = `Error: ${err.message}`;
+      }
+    });
+
+    document.getElementById('resetAllDataBtn').addEventListener('click', () => {
+      if (confirm('Reset all progress and restore the 5 seed cards?')) {
+        state = defaultState();
+        saveState();
+        renderAll();
+        feedback.textContent = 'Reset to default seed data.';
+      }
+    });
+
+    // Boot
+    window.addEventListener('load', () => {
+      switchView(state.view || 'dashboard');
+    });
+  </script>
+</body>
+</html>
