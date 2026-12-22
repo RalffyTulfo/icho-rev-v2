@@ -237,7 +237,7 @@ export function mountInteraction(container, card, opts = {}) {
     }
   }
 
-  function renderActions() {
+function renderActions() {
     clear(actionsEl);
     const part = parts[currentIdx];
     const meta = partMeta[currentIdx];
@@ -249,13 +249,15 @@ export function mountInteraction(container, card, opts = {}) {
       type: 'button',
       class: 'btn btn-primary',
       disabled: !canCheck,
+      'data-builder-action': 'check',
       onClick: () => runCheck(checkBtn),
-    , 'data-builder-action': 'check' }, icon('check', 16), ' Check');
+    }, icon('check', 16), ' Check');
 
     const undoBtn = el('button', {
       type: 'button',
       class: 'btn btn-ghost',
       disabled: !histories[currentIdx].canUndo() || meta.solved || meta.revealed,
+      'data-builder-action': 'undo',
       onClick: () => {
         const prev = histories[currentIdx].pop();
         if (prev) {
@@ -263,16 +265,17 @@ export function mountInteraction(container, card, opts = {}) {
           meta.checkResult = null;
           renderAll();
           persistDraft();
-        , 'data-builder-action': 'undo' }
+        }
       },
     }, 'Undo');
 
     const resetBtn = el('button', {
       type: 'button',
       class: 'btn btn-ghost',
+      'data-builder-action': 'reset',
       onClick: () => {
         histories[currentIdx].clear();
-        partStates[currentIdx] = mod.createInitialState(part, `${attemptSeed, 'data-builder-action': 'reset' }:p${currentIdx}:r${Date.now()}`);
+        partStates[currentIdx] = mod.createInitialState(part, `${attemptSeed}:p${currentIdx}:r${Date.now()}`);
         meta.solved = false;
         meta.revealed = false;
         meta.checkResult = null;
@@ -287,24 +290,26 @@ export function mountInteraction(container, card, opts = {}) {
       type: 'button',
       class: 'btn btn-ghost',
       disabled: meta.hintsShown >= totalHints || meta.solved || meta.revealed,
+      'data-builder-action': 'hint',
       onClick: () => {
         meta.hintsShown = Math.min(totalHints, meta.hintsShown + 1);
         playTick();
         renderFeedbackAndHints();
         renderActions();
         persistDraft();
-      , 'data-builder-action': 'hint' },
+      },
     }, meta.hintsShown >= totalHints ? 'All hints shown' : `Hint (${meta.hintsShown}/${totalHints})`);
 
     const revealBtn = el('button', {
       type: 'button',
       class: 'btn btn-ghost',
       disabled: meta.solved || meta.revealed,
+      'data-builder-action': 'reveal',
       onClick: () => {
         partStates[currentIdx] = answerToStudentState(part);
         meta.revealed = true;
         meta.checkedOnce = true;
-        meta.checkResult = { ok: true, rightKeys: [], wrongKeys: [], feedback: 'Showing the target answer.', trapMessage: null, details: [] , 'data-builder-action': 'reveal' };
+        meta.checkResult = { ok: true, rightKeys: [], wrongKeys: [], feedback: 'Showing the target answer.', trapMessage: null, details: [] };
         announce('Answer revealed.');
         renderAll();
         maybeEmitComplete();
