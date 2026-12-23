@@ -6,7 +6,6 @@
 
 import { patchSession } from './storage.js';
 import { prefersReducedMotion } from './utils.js';
-import { prefersReducedMotion } from './utils.js';
 
 export const VALID_ROUTES = new Set(['landing', 'lessons', 'trainer', 'deck', 'labs']);
 
