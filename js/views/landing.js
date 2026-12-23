@@ -300,7 +300,11 @@ export function renderLanding(root) {
     el('h2', { id: 'units-heading', style: { fontSize: 'var(--fs-lg)', fontWeight: '700', margin: '0' } },
       isReturning ? 'Your progress by unit' : 'Syllabus coverage (Units 01–05)'
     ),
-    el('span', { class: 'muted', style: { fontSize: 'var(--fs-sm)' } }, `${stats.overall.interactive} sample interactive builders ready to test`)
+    el('span', { class: 'muted', style: { fontSize: 'var(--fs-sm)' } },
+      stats.overall.interactive > 0
+        ? `${stats.overall.interactive} interactive builder${stats.overall.interactive === 1 ? '' : 's'} ready`
+        : `${units.reduce((s, u) => s + (u.cardCount || 0), 0)} trap-first cards · 10 interactive builder types`
+    )
   ));
 
   const uGrid = el('div', { class: 'unit-progress-grid' });

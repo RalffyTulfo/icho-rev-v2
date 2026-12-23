@@ -11,6 +11,8 @@
 import { el, svgEl, clear, announce } from './utils.js';
 import { renderMathText } from './math.js';
 import { mountOrbital3D } from './orbital3d.js';
+import { getLabTypeForSubunit } from './data.js';
+import { getLabTypeForSubunit } from './data.js';
 
 function mathEl(text, tag = 'span', cls = '') {
   const n = el(tag, cls ? { class: cls } : null);
@@ -169,26 +171,14 @@ export function mountOrbitalBoxRack(container, { mode = 'aufbau', config = {}, o
 }
 
 /* ---- Map subunit or explicit lab key to lab type ---- */
-function resolveLabType(code) {
-  const s = String(code || '').trim().toLowerCase();
+export function resolveLabType(code) {
+  const s = String(code || '').trim();
+  if (!s) return null;
+  const lower = s.toLowerCase();
   const direct = ['cft', 'mot', 'aufbau', 'nodes', 'vsepr', 'u5_1', 'u5_2', 'u5_3a', 'u5_3b', 'u5_3c', 'u5_4', 'u5_6_complex', 'u5_6_3d', 'u5_7'];
-  if (direct.includes(s)) return s;
+  if (direct.includes(lower)) return lower;
   const pref = s.split(/\s+/)[0];
-  if (pref.startsWith('5.6.4')) return 'cft';
-  if (pref.startsWith('5.6.5')) return 'u5_6_3d';
-  if (pref.startsWith('5.6')) return 'u5_6_complex';
-  if (pref.startsWith('5.7')) return 'u5_7';
-  if (pref.startsWith('5.4')) return 'u5_4';
-  if (pref.startsWith('5.3.2') || pref.startsWith('5.3.3')) return 'u5_3a';
-  if (pref.startsWith('5.3.4') || pref.startsWith('5.3.5')) return 'u5_3b';
-  if (pref.startsWith('5.3.6') || pref.startsWith('5.3.7')) return 'u5_3c';
-  if (pref.startsWith('5.2')) return 'u5_2';
-  if (pref.startsWith('5.1')) return 'u5_1';
-  if (pref.startsWith('4.1') || pref.startsWith('4.4')) return 'aufbau';
-  if (pref.startsWith('2.4')) return 'mot';
-  if (pref.startsWith('2.1') || pref.startsWith('2.3')) return 'vsepr';
-  if (pref.startsWith('1.2')) return 'nodes';
-  return 'cft';
+  return getLabTypeForSubunit(pref);
 }
 
 /* ---- Individual Lab Mount Functions ---- */
@@ -448,6 +438,7 @@ export function mountInteractiveFigure(container, moduleCodeOrLabType) {
   if (!container) return null;
   clear(container);
   const labType = resolveLabType(moduleCodeOrLabType);
+  if (!labType) return null;
   const stage = el('div', { class: 'card stack-sm' });
   container.appendChild(stage);
 
@@ -512,7 +503,8 @@ export function mountInteractiveFigure(container, moduleCodeOrLabType) {
       ], 'Balance kinetics (temperature/catalyst) against thermodynamics (ΔH, Δn_gas).');
       break;
     default:
-      mountCftLab(stage);
+      stage.remove();
+      return null;
   }
   return null;
 }

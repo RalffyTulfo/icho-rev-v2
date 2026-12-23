@@ -4516,7 +4516,7 @@
     "question": "One molecule of penicillin G has a mass of $5.342 \\times 10^{-21}\\text{ g}$. Calculate its molar mass.",
     "prerequisitesHint": "$N = n N_A$ where $N_A = 6.022 \\times 10^{23}\\text{ mol}^{-1}$. Distinguish molecules, formula units, and constituent atoms.",
     "markScheme": [
-      "3217 g/mol? Wait: 5.342e-21 * 6.022e23 = 3217 g/mol (note: textbook value 5.342e-22 -> 321.7; compute directly: 3217 g/mol)."
+      "$M = m_{\\text{molecule}} \\times N_A = 5.342 \\times 10^{-21}\\text{ g} \\times 6.022 \\times 10^{23}\\text{ mol}^{-1} = 3217\\text{ g mol}^{-1}$."
     ],
     "workedSolution": "$M = m_{\\text{molecule}} \\times N_A = 5.342 \\times 10^{-21} \\times 6.022 \\times 10^{23} = 3217\\text{ g mol}^{-1}$.",
     "trapMisconception": "Forgetting to multiply by the atom subscript (e.g., 6 O atoms per glucose), or calling ionic formula units 'molecules'.",

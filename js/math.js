@@ -136,26 +136,128 @@ export function tokenizeMath(text) {
 }
 
 /**
- * Render mixed prose + math into a DocumentFragment (or into targetEl if passed).
- * Preserves newlines as <br> inside text runs.
+ * Append plain text containing optional inline math placeholders (\uE000idx\uE001)
+ * while converting inline `code`, **bold**, and *italic* into DOM nodes.
+ * Zero innerHTML; preserves chemical/math asterisks like pi*, sigma*2s, 4*pi*r^2.
+ */
+const MATH_PH_RE = /\uE000(\d+)\uE001/g;
+
+function appendTextWithMathPlaceholders(parent, str, mathNodes) {
+  if (!str) return;
+  let last = 0;
+  MATH_PH_RE.lastIndex = 0;
+  let m;
+  while ((m = MATH_PH_RE.exec(str)) !== null) {
+    if (m.index > last) {
+      parent.appendChild(document.createTextNode(str.slice(last, m.index)));
+    }
+    const idx = Number(m[1]);
+    const node = mathNodes[idx];
+    if (node) parent.appendChild(node);
+    last = m.index + m[0].length;
+  }
+  if (last < str.length) {
+    parent.appendChild(document.createTextNode(str.slice(last)));
+  }
+}
+
+function appendEmphasis(parent, str, mathNodes) {
+  if (!str) return;
+  const italicRe = /(?<![\w*])\*(?!\s)([^\n*]+?)(?<!\s)\*(?![\w*])/g;
+  let last = 0;
+  let m;
+  while ((m = italicRe.exec(str)) !== null) {
+    if (m.index > last) {
+      appendTextWithMathPlaceholders(parent, str.slice(last, m.index), mathNodes);
+    }
+    const em = document.createElement('em');
+    appendTextWithMathPlaceholders(em, m[1], mathNodes);
+    parent.appendChild(em);
+    last = m.index + m[0].length;
+  }
+  if (last < str.length) {
+    appendTextWithMathPlaceholders(parent, str.slice(last), mathNodes);
+  }
+}
+
+function appendBoldAndEmphasis(parent, str, mathNodes) {
+  if (!str) return;
+  const boldRe = /\*\*([^\n]+?)\*\*/g;
+  let last = 0;
+  let m;
+  while ((m = boldRe.exec(str)) !== null) {
+    if (m.index > last) {
+      appendEmphasis(parent, str.slice(last, m.index), mathNodes);
+    }
+    const strong = document.createElement('strong');
+    appendEmphasis(strong, m[1], mathNodes);
+    parent.appendChild(strong);
+    last = m.index + m[0].length;
+  }
+  if (last < str.length) {
+    appendEmphasis(parent, str.slice(last), mathNodes);
+  }
+}
+
+function appendInlineFormattedLine(parent, line, mathNodes) {
+  if (!line) return;
+  // Parse inline `code` first so bold/italic markers inside code stay literal
+  const codeRe = /`([^`\n]+)`/g;
+  let last = 0;
+  let m;
+  while ((m = codeRe.exec(line)) !== null) {
+    if (m.index > last) {
+      appendBoldAndEmphasis(parent, line.slice(last, m.index), mathNodes);
+    }
+    const code = document.createElement('code');
+    code.className = 'inline-code';
+    code.textContent = m[1];
+    parent.appendChild(code);
+    last = m.index + m[0].length;
+  }
+  if (last < line.length) {
+    appendBoldAndEmphasis(parent, line.slice(last), mathNodes);
+  }
+}
+
+/**
+ * Render mixed prose + math + light inline markdown (`code`, **bold**, *italic*)
+ * into a DocumentFragment (or into targetEl if passed).
+ * Preserves newlines as <br> and allows formatting to span across inline math.
  */
 export function renderMathText(text, targetEl = null) {
   const frag = document.createDocumentFragment();
   const tokens = tokenizeMath(text);
 
+  // Flush contiguous text + inline math tokens together so **bold** / *italic*
+  // can wrap inline $...$ expressions cleanly.
+  let runStr = '';
+  let runMath = [];
+
+  const flushRun = () => {
+    if (!runStr) return;
+    const lines = runStr.split('\n');
+    lines.forEach((line, idx) => {
+      if (idx > 0) frag.appendChild(document.createElement('br'));
+      if (line) appendInlineFormattedLine(frag, line, runMath);
+    });
+    runStr = '';
+    runMath = [];
+  };
+
   for (const tok of tokens) {
     if (tok.type === 'text') {
-      const lines = tok.value.split('\n');
-      lines.forEach((line, idx) => {
-        if (idx > 0) frag.appendChild(document.createElement('br'));
-        if (line) frag.appendChild(document.createTextNode(line));
-      });
+      runStr += tok.value;
     } else if (tok.type === 'inline') {
-      frag.appendChild(renderTex(tok.value, { display: false }));
+      const idx = runMath.length;
+      runMath.push(renderTex(tok.value, { display: false }));
+      runStr += `\uE000${idx}\uE001`;
     } else if (tok.type === 'display') {
+      flushRun();
       frag.appendChild(renderTex(tok.value, { display: true }));
     }
   }
+  flushRun();
 
   if (targetEl) {
     targetEl.textContent = '';

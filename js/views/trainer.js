@@ -11,7 +11,7 @@
 
 import { el, clear, icon, copyText, showToast, announce, subunitPrefix, shuffle } from '../utils.js';
 import { renderMathText, renderMathParagraphs, renderEquation } from '../math.js';
-import { getCards, getCardById, getConnections, getSubunitByCode, getLabTypeForSubunit, getNextRecommendedCard } from '../data.js';
+import { getCards, getCardById, getConnections, getSubunitByCode, getNextRecommendedCard, getLabMeta } from '../data.js';
 import {
   getPrefs, getProgressMap, getCardProgress, recordCardResult,
   getBookmarkSet, isBookmarked, toggleBookmark, getNote, setNote,
@@ -19,7 +19,7 @@ import {
 } from '../storage.js';
 import { navigate } from '../router.js';
 import { hasValidInteraction, mountInteraction } from '../builders/index.js';
-import { mountInteractiveFigure } from '../labs.js';
+import { mountInteractiveFigure, resolveLabType } from '../labs.js';
 import { burstConfetti, triggerAnim, createCheckDrawSvg } from '../motion.js';
 import { playCorrect, playWrong, playBookmark, playMilestone } from '../sound.js';
 
@@ -88,7 +88,7 @@ export function renderTrainer(root, cardId = null, query = {}, hooks = {}) {
   if (!card) {
     root.appendChild(el('div', { class: 'container' }, el('div', { class: 'card', style: { padding: '24px' } },
       el('h2', {}, 'No cards available'),
-      el('p', { class: 'muted' }, 'Check that data/icho-cards.json loaded cleanly.')
+      el('p', { class: 'muted' }, 'Please reload the page to try loading the card deck again.')
     )));
     return () => {};
   }
@@ -211,9 +211,6 @@ export function renderTrainer(root, cardId = null, query = {}, hooks = {}) {
   const boxNum = Math.min(5, Math.max(1, Number(rev.box || 1)));
   metaRow.appendChild(el('span', { class: 'badge', title: 'Leitner spaced-review box (0, 1, 3, 7, 21 days)' }, `Box ${boxNum}/5`));
   if (card.isBeyondSyllabus) metaRow.appendChild(el('span', { class: 'badge badge-warn' }, 'Beyond Syllabus'));
-  if (card.interactionSource === 'sample') {
-    metaRow.appendChild(el('span', { class: 'badge badge-accent', title: 'Sample test interaction data; review before student use' }, 'Sample test interaction'));
-  }
   const prog = getCardProgress(card.id);
   if (prog.status === 'mastered') metaRow.appendChild(el('span', { class: 'badge badge-sage' }, icon('check', { size: 12 }), 'Mastered'));
   else if (prog.status === 'trapped') metaRow.appendChild(el('span', { class: 'badge badge-trap' }, icon('alert', { size: 12 }), 'Trapped before'));
@@ -264,9 +261,9 @@ export function renderTrainer(root, cardId = null, query = {}, hooks = {}) {
     clear(fallbackHost);
 
     if (reason && reason !== 'missing') {
-      fallbackHost.appendChild(el('div', { class: 'callout callout-warn', style: { fontSize: 'var(--fs-xs)' } },
-        `Interactive builder skipped (${reason}); using self-mark mode.`
-      ));
+      if (typeof console !== 'undefined' && console.warn) {
+        console.warn(`[trainer] Interactive builder skipped for ${card.id} (${reason}); using self-mark mode.`);
+      }
     }
 
     const thinkBox = el('textarea', {
@@ -467,33 +464,35 @@ export function renderTrainer(root, cardId = null, query = {}, hooks = {}) {
     mainCard.appendChild(tallyWrap);
   }
 
-  // Collapsible inline Virtual Lab
-  const labType = getLabTypeForSubunit(card.subunitCode);
-  const labHost = el('div', { class: 'hidden', style: { marginTop: '10px' } });
-  const labToggle = el('button', {
-    type: 'button',
-    class: 'btn btn-ghost btn-sm',
-    'aria-expanded': 'false',
-    onClick: () => {
-      labOpen = !labOpen;
-      labToggle.setAttribute('aria-expanded', String(labOpen));
-      labHost.classList.toggle('hidden', !labOpen);
-      if (labOpen && !labCtrl) {
-        labCtrl = mountInteractiveFigure(labHost, card.subunitCode);
-      }
-    },
-  }, icon('flask', { size: 16 }), el('span', {}, labType ? `Toggle ${card.subunitCode} interactive model` : 'Toggle reference model'));
-
-  const extraRow = el('div', { class: 'row', style: { gap: '8px', flexWrap: 'wrap' } },
-    labToggle,
-    el('button', {
+  // Collapsible inline Virtual Lab (only when subunit maps to a matching model)
+  const labType = resolveLabType(card.subunitCode);
+  const extraRow = el('div', { class: 'row', style: { gap: '8px', flexWrap: 'wrap' } });
+  let labHost = null;
+  if (labType) {
+    const labLabel = getLabMeta(labType)?.label || `${card.subunitCode} interactive model`;
+    labHost = el('div', { class: 'hidden', style: { marginTop: '10px' } });
+    const labToggle = el('button', {
       type: 'button',
       class: 'btn btn-ghost btn-sm',
-      onClick: () => navigate('lessons', subunitPrefix(card.moduleCode)),
-    }, icon('book', { size: 16 }), el('span', {}, `Lesson ${card.subunitCode}`))
-  );
+      'aria-expanded': 'false',
+      onClick: () => {
+        labOpen = !labOpen;
+        labToggle.setAttribute('aria-expanded', String(labOpen));
+        labHost.classList.toggle('hidden', !labOpen);
+        if (labOpen && !labCtrl) {
+          labCtrl = mountInteractiveFigure(labHost, labType);
+        }
+      },
+    }, icon('flask', { size: 16 }), el('span', {}, `Toggle ${labLabel}`));
+    extraRow.appendChild(labToggle);
+  }
+  extraRow.appendChild(el('button', {
+    type: 'button',
+    class: 'btn btn-ghost btn-sm',
+    onClick: () => navigate('lessons', subunitPrefix(card.moduleCode)),
+  }, icon('book', { size: 16 }), el('span', {}, `Lesson ${card.subunitCode}`)));
   mainCard.appendChild(extraRow);
-  mainCard.appendChild(labHost);
+  if (labHost) mainCard.appendChild(labHost);
 
   // Personal note (when interactive builder is active, still offer notes below)
   if (hasValidInteraction(card)) {

@@ -6,11 +6,11 @@
      - off:  instant state changes, zero JS animation loops
    ========================================================================== */
 
-import { el, svgEl, isFinePointer } from './utils.js';
+import { el, svgEl, isFinePointer, prefersReducedMotion } from './utils.js';
 import { getPrefs } from './storage.js';
 
 export function getMotionMode() {
-  return document.documentElement?.dataset?.motion || 'full';
+  return document.documentElement?.dataset?.motion || (prefersReducedMotion() ? 'off' : 'full');
 }
 
 export function isFullMotion() { return getMotionMode() === 'full'; }

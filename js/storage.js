@@ -5,7 +5,7 @@
    - SM-2 spaced repetition, streaks, bookmarks, notes, drafts, export/import
    ========================================================================== */
 
-import { todayIso, addDaysIso, daysBetween, deepClone } from './utils.js';
+import { todayIso, addDaysIso, daysBetween, deepClone, prefersReducedMotion } from './utils.js';
 
 export const SCHEMA_VERSION = 2;
 
@@ -164,14 +164,14 @@ export function initStorage() {
     }
   } catch (_) { /* ignore */ }
 
-  // 3. Seed metadata & default to full motion on very first launch
+  // 3. Seed metadata & respect OS reduced-motion preference on first launch
   const meta = readJSON(KEYS.meta, null);
   if (!meta) {
     const prefs = readJSON(KEYS.prefs, null);
     if (!prefs) {
       const initial = {
         ...DEFAULT_PREFS,
-        motion: 'full',
+        motion: getSystemDefaultMotion(),
       };
       writeJSON(KEYS.prefs, initial);
     }
@@ -204,13 +204,18 @@ export function clearLegacyCards() {
 }
 
 /* --- Preferences --- */
+function getSystemDefaultMotion() {
+  return prefersReducedMotion() ? 'off' : 'full';
+}
+
 export function sanitizePrefs(raw) {
-  const p = { ...DEFAULT_PREFS, ...(raw && typeof raw === 'object' ? raw : {}) };
+  const rawObj = raw && typeof raw === 'object' ? raw : {};
+  const p = { ...DEFAULT_PREFS, ...rawObj };
   if (!VALID_THEMES.includes(p.theme)) p.theme = DEFAULT_PREFS.theme;
   if (!VALID_ACCENTS.includes(p.accent)) p.accent = DEFAULT_PREFS.accent;
   if (!VALID_TEXT_SIZES.includes(p.textSize)) p.textSize = DEFAULT_PREFS.textSize;
   if (!VALID_DENSITIES.includes(p.density)) p.density = DEFAULT_PREFS.density;
-  if (!VALID_MOTIONS.includes(p.motion)) p.motion = DEFAULT_PREFS.motion;
+  if (!VALID_MOTIONS.includes(rawObj.motion)) p.motion = getSystemDefaultMotion();
   p.sound = Boolean(p.sound);
   const vol = Number(p.soundVolume);
   p.soundVolume = Number.isFinite(vol) ? Math.min(1, Math.max(0, vol)) : DEFAULT_PREFS.soundVolume;
@@ -228,7 +233,7 @@ export function sanitizePrefs(raw) {
 }
 
 export function getPrefs() {
-  return sanitizePrefs(readJSON(KEYS.prefs, DEFAULT_PREFS));
+  return sanitizePrefs(readJSON(KEYS.prefs, null));
 }
 
 export function updatePrefs(partial) {

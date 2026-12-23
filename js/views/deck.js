@@ -279,11 +279,11 @@ export function renderDeck(root, initialQuery = {}, hooks = {}) {
             state.query.trim() ? highlightMatches(c.cleanTitle, state.query) : renderMathText(c.cleanTitle)
           ),
           el('div', { class: 'muted', style: { fontSize: 'var(--fs-xs)', marginTop: '6px', display: '-webkit-box', WebkitLineClamp: '2', WebkitBoxOrient: 'vertical', overflow: 'hidden' } },
-            state.query.trim() ? highlightMatches(c.prompt.slice(0, 120), state.query) : renderMathText(c.prompt.slice(0, 110))
+            state.query.trim() ? highlightMatches(c.prompt, state.query) : renderMathText(c.prompt)
           ),
           el('div', { class: 'deck-card-footer' },
             el('span', { class: 'muted', style: { fontSize: '11px' } }, `Box ${rev.box || 1}${rev.dueDate ? ` · due ${rev.dueDate}` : ''}`),
-            bookmarkSet.has(c.id) ? icon('bookmarkFill', { size: 14 }) : (c.interactionSource === 'sample' ? el('span', { class: 'badge badge-accent', style: { fontSize: '10px' } }, 'Sample') : null)
+            bookmarkSet.has(c.id) ? icon('bookmarkFill', { size: 14 }) : null
           )
         );
         grid.appendChild(cardBtn);

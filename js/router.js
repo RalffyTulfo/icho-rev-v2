@@ -5,6 +5,8 @@
    ========================================================================== */
 
 import { patchSession } from './storage.js';
+import { prefersReducedMotion } from './utils.js';
+import { prefersReducedMotion } from './utils.js';
 
 export const VALID_ROUTES = new Set(['landing', 'lessons', 'trainer', 'deck', 'labs']);
 
@@ -81,7 +83,7 @@ function handleChange(scrollTop = true) {
   patchSession({ lastRoute: current.route, lastParam: current.param });
 
   if (scrollTop && (prev.route !== current.route || prev.param !== current.param)) {
-    const motion = document.documentElement.dataset.motion || 'full';
+    const motion = document.documentElement.dataset.motion || (prefersReducedMotion() ? 'off' : 'full');
     window.scrollTo({ top: 0, behavior: motion === 'off' ? 'auto' : 'smooth' });
   }
 

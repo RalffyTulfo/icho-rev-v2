@@ -1,59 +1,53 @@
 /* ==========================================================================
    IChO Trap-First Trainer — Data Layer, Subunit Indexing & Search Engine
    - Loads ./data/icho-cards.json (290 cards across Units 01-05)
-   - Optionally merges ./data/sample-interactions.json (Phase 2 interactive items)
-   - Applies local Admin custom card overrides from storage.js
+   - Applies local Admin custom card overrides and approved interactions from storage.js
    - Includes compact Periodic Table (118 elements) & IChO Physical Constants
    ========================================================================== */
 
 import { stripQTag, subunitPrefix, questionIndex, unitNumber, compareCode, unique } from './utils.js';
 import { getCustomCards, getApprovedInteractions } from './storage.js';
 
-/** Exact 17 subunit -> labType mappings extracted from the legacy trainer. */
+/** Verified subunit -> labType mappings (matched to real card codes and implemented labs). */
 export const LAB_SUBUNITS = [
-  { code: '1.1.1', labType: 'nodes', label: 'Orbital Nodes & Radial Density' },
-  { code: '1.2.4', labType: 'cft', label: 'Crystal Field Splitting (Octahedral/Tetrahedral)' },
-  { code: '2.1.2', labType: 'vsepr', label: 'VSEPR 3D Molecular Geometry' },
-  { code: '2.4.2', labType: 'mot', label: 'MO Theory Energy Diagram (s-p mixing)' },
-  { code: '2.4.4', labType: 'mot', label: 'MO Theory: Heteronuclear & Ion Orders' },
-  { code: '3.1.2', labType: 'thermo', label: 'Thermodynamics & State-Function Lab' },
-  { code: '4.1.2', labType: 'aufbau', label: 'Aufbau, Hund & Chromium/Copper Exceptions' },
-  { code: '5.1.2', labType: 'u5_1', label: 'Unit 5.1 · s-Block & Main-Group Trends' },
-  { code: '5.2.2', labType: 'u5_2', label: 'Unit 5.2 · Group 13–14 Chemistry' },
-  { code: '5.3.2', labType: 'u5_3a', label: 'Unit 5.3a · Nitrogen & Phosphorus Oxides' },
-  { code: '5.3.4', labType: 'u5_3b', label: 'Unit 5.3b · Oxygen & Sulfur Chemistry' },
-  { code: '5.3.6', labType: 'u5_3c', label: 'Unit 5.3c · Halogens & Interhalogens' },
-  { code: '5.4.7', labType: 'u5_4', label: 'Unit 5.4 · Qualitative Analysis & Precipitates' },
-  { code: '5.6.2', labType: 'u5_6_complex', label: 'Unit 5.6 · Coordination Complexes & Isomers' },
-  { code: '5.6.4', labType: 'cft', label: 'Unit 5.6 · Crystal Field Theory & Spin States' },
-  { code: '5.6.5', labType: 'u5_6_3d', label: 'Unit 5.6 · 3d Transition Metal Redox & Color' },
-  { code: '5.7.1', labType: 'u5_7', label: 'Unit 5.7 · Industrial Processes (Haber, Contact, Solvay)' },
+  { code: '1.2.2', labType: 'nodes', label: '3D Wavefunction & Nodes Explorer' },
+  { code: '1.2.3', labType: 'nodes', label: '3D Wavefunction & Nodes Explorer' },
+  { code: '1.2.4', labType: 'nodes', label: '3D Wavefunction & Nodes Explorer' },
+  { code: '1.2.6', labType: 'nodes', label: '3D Wavefunction & Nodes Explorer' },
+  { code: '2.1.1', labType: 'vsepr', label: 'VSEPR Lone-Pair & Bond-Angle Lab' },
+  { code: '2.1.2', labType: 'vsepr', label: 'VSEPR Lone-Pair & Bond-Angle Lab' },
+  { code: '2.4.1', labType: 'mot', label: 'Period-2 MO Diagram Lab' },
+  { code: '2.4.2', labType: 'mot', label: 'Period-2 MO Diagram Lab' },
+  { code: '2.4.3', labType: 'mot', label: 'Period-2 MO Diagram Lab' },
+  { code: '2.4.4', labType: 'mot', label: 'Period-2 MO Diagram Lab' },
+  { code: '2.4.5', labType: 'mot', label: 'Period-2 MO Diagram Lab' },
+  { code: '4.1.1', labType: 'aufbau', label: 'Aufbau, Hund & Cation Ionization Lab' },
+  { code: '4.1.2', labType: 'aufbau', label: 'Aufbau, Hund & Cation Ionization Lab' },
+  { code: '4.1.3', labType: 'aufbau', label: 'Aufbau, Hund & Cation Ionization Lab' },
+  { code: '4.1.4', labType: 'aufbau', label: 'Aufbau, Hund & Cation Ionization Lab' },
+  { code: '4.1.6', labType: 'aufbau', label: 'Aufbau, Hund & Cation Ionization Lab' },
+  { code: '5.1', labType: 'u5_1', label: 'Oxidation Numbers & Mixed-Valence Oxides' },
+  { code: '5.2', labType: 'u5_2', label: 'Groups 1 & 2 Oxides & Hydrides' },
+  { code: '5.3.2', labType: 'u5_3a', label: 'Groups 13 & 14: Amphoterism & Inert Pair' },
+  { code: '5.3.3', labType: 'u5_3a', label: 'Groups 13 & 14: Amphoterism & Inert Pair' },
+  { code: '5.3.4', labType: 'u5_3b', label: 'Groups 15 & 16: Oxides & Thiosulfate' },
+  { code: '5.3.5', labType: 'u5_3b', label: 'Groups 15 & 16: Oxides & Thiosulfate' },
+  { code: '5.3.6', labType: 'u5_3c', label: 'Halogens, Oxoacids & Xenon Fluorides' },
+  { code: '5.3.7', labType: 'u5_3c', label: 'Halogens, Oxoacids & Xenon Fluorides' },
+  { code: '5.4', labType: 'u5_4', label: 'Transition Metal Redox & Colors' },
+  { code: '5.6.1', labType: 'u5_6_complex', label: 'Coordination Number, Denticity & Chelate Effect' },
+  { code: '5.6.2', labType: 'u5_6_complex', label: 'Coordination Number, Denticity & Chelate Effect' },
+  { code: '5.6.4', labType: 'cft', label: 'Crystal Field Splitting & Spin-State Lab' },
+  { code: '5.6.5', labType: 'u5_6_3d', label: '3D Coordination Isomer Viewer' },
+  { code: '5.7', labType: 'u5_7', label: 'Industrial Processes: Conditions & Traps' },
 ];
 
 const EXACT_LAB_MAP = new Map(LAB_SUBUNITS.map(l => [l.code, l.labType]));
 
-/** Map any of the 58 card subunit codes to its closest relevant labType (or null). */
+/** Map a card subunit code to its matching implemented labType (or null). */
 export function getLabTypeForSubunit(code) {
   const c = String(code || '').trim();
-  if (!c) return null;
-  if (EXACT_LAB_MAP.has(c)) return EXACT_LAB_MAP.get(c);
-  if (c === '5.1') return 'u5_1';
-  if (c === '5.2') return 'u5_2';
-  if (c === '5.3.1' || c === '5.3.2') return 'u5_3a';
-  if (c === '5.3.3' || c === '5.3.4' || c === '5.3.5') return 'u5_3b';
-  if (c === '5.3.6' || c === '5.3.7') return 'u5_3c';
-  if (c === '5.4') return 'u5_4';
-  if (c === '5.6.1' || c === '5.6.2') return 'u5_6_complex';
-  if (c === '5.6.4') return 'cft';
-  if (c === '5.6.5') return 'u5_6_3d';
-  if (c === '5.7') return 'u5_7';
-  if (c.startsWith('1.1')) return 'nodes';
-  if (c.startsWith('1.2')) return 'aufbau';
-  if (c.startsWith('2.1')) return 'vsepr';
-  if (c.startsWith('2.4')) return 'mot';
-  if (c.startsWith('3.1')) return 'thermo';
-  if (c.startsWith('4.1')) return 'aufbau';
-  return null;
+  return c ? (EXACT_LAB_MAP.get(c) || null) : null;
 }
 
 export function getLabMeta(labType) {
@@ -61,8 +55,6 @@ export function getLabMeta(labType) {
 }
 
 let rawBaseCards = [];
-let sampleInteractions = {};
-let sampleLoaded = false;
 let cache = null;
 let loadPromise = null;
 
@@ -72,9 +64,8 @@ function normalizeCard(raw) {
   const title = String(raw.title || raw.id || 'Untitled Card').trim();
   const approvedMap = getApprovedInteractions();
   const approvedInter = approvedMap[raw.id] || null;
-  const sampleInter = sampleInteractions[raw.id] || null;
-  const interaction = approvedInter || raw.interaction || sampleInter || null;
-  const interactionSource = approvedInter ? 'approved' : (raw.interaction ? 'bundled' : (sampleInter ? 'sample' : null));
+  const interaction = approvedInter || raw.interaction || null;
+  const interactionSource = approvedInter ? 'approved' : (raw.interaction ? 'bundled' : null);
 
   return {
     id: String(raw.id),
@@ -102,7 +93,6 @@ function normalizeCard(raw) {
     labType: getLabTypeForSubunit(subCode),
     interaction,
     interactionSource,
-    _isSampleInteraction: Boolean(!raw.interaction && sampleInter),
     _isCustom: Boolean(raw._isCustom),
   };
 }
@@ -204,7 +194,7 @@ function rebuildIndexes() {
     });
   }
 
-  cache = { cards, byId, subunits, subunitMap, units, unitMap, labs, sampleLoaded };
+  cache = { cards, byId, subunits, subunitMap, units, unitMap, labs };
   return cache;
 }
 
@@ -222,25 +212,6 @@ export async function loadData({ force = false } = {}) {
       throw new Error('Card bank JSON is not an array.');
     }
     rawBaseCards = json;
-
-    // Optional Phase 2 sample interactions (non-fatal if absent)
-    sampleInteractions = {};
-    sampleLoaded = false;
-    try {
-      const sRes = await fetch('./data/sample-interactions.json', { cache: 'no-cache' });
-      if (sRes.ok) {
-        const sJson = await sRes.json();
-        const items = Array.isArray(sJson?.interactions) ? sJson.interactions
-          : (sJson && typeof sJson === 'object' ? Object.entries(sJson).filter(([k]) => !k.startsWith('_')).map(([cardId, interaction]) => ({ cardId, interaction })) : []);
-        for (const entry of items) {
-          if (entry && entry.cardId && entry.interaction) {
-            sampleInteractions[entry.cardId] = entry.interaction;
-          }
-        }
-        sampleLoaded = true;
-      }
-    } catch (_) { /* optional file */ }
-
     const built = rebuildIndexes();
     loadPromise = null;
     return built;
@@ -275,9 +246,6 @@ export function getCardsByUnit(unit) {
   return cache.cards.filter(c => c.unit === unit);
 }
 export function getLabs() { return cache ? cache.labs : []; }
-export function getSampleInteractionCount() {
-  return Object.keys(sampleInteractions).length;
-}
 export function getConnections(cardId) {
   const card = getCardById(cardId);
   if (!card) return [];

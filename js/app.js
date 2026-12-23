@@ -1504,7 +1504,7 @@ function buildShell() {
     { route: 'deck',    label: 'Deck',    ic: 'grid' },
   ];
 
-  const desktopNav = el('nav', { class: 'desktop-nav row', 'aria-label': 'Primary' });
+  const desktopNav = el('nav', { class: 'desktop-nav', 'aria-label': 'Primary' });
   const bottomNav = el('nav', { class: 'bottom-nav no-print', 'aria-label': 'Mobile navigation' });
 
   for (const item of navItems) {
@@ -1579,25 +1579,25 @@ function buildShell() {
 function showLegacyNotices() {
   const legacy = getLegacyStatus();
   if (legacy.deletedGhKey) {
-    showToast('Legacy GitHub token removed from this device for security.', 'info', 4800);
+    showToast('An old saved access token was removed from this device for security.', 'info', 4800);
   }
   if (legacy.legacyCardsCount > 0 && bannerHostEl) {
     const dlBtn = el('button', { type: 'button', class: 'btn btn-ghost btn-sm' }, icon('download', 14), 'Export backup');
     dlBtn.addEventListener('click', () => {
       const backup = getLegacyCardsBackup();
-      downloadFile('legacy-icho-cards-v5-backup.json', JSON.stringify(backup || [], null, 2));
+      downloadFile('icho-previous-cards-backup.json', JSON.stringify(backup || [], null, 2));
     });
-    const clrBtn = el('button', { type: 'button', class: 'btn btn-ghost btn-sm' }, 'Clear old key');
+    const clrBtn = el('button', { type: 'button', class: 'btn btn-ghost btn-sm' }, 'Clear old data');
     const bar = el('div', { class: 'status-banner is-info row-between', style: { flexWrap: 'wrap', gap: '8px', marginBottom: 'var(--sp-2)' } },
       el('span', { style: { fontSize: 'var(--fs-sm)' } },
-        `Found ${legacy.legacyCardsCount} legacy card(s) under icho_trainer_cards_v5. Progress is preserved safely under v2 keys.`
+        `Found ${legacy.legacyCardsCount} card(s) from an earlier version of this app. Your current progress is safe.`
       ),
       el('div', { class: 'row', style: { gap: '6px' } }, dlBtn, clrBtn)
     );
     clrBtn.addEventListener('click', () => {
       clearLegacyCards();
       bar.remove();
-      showToast('Legacy card key cleared.', 'info');
+      showToast('Old card data cleared.', 'info');
     });
     bannerHostEl.appendChild(bar);
   }

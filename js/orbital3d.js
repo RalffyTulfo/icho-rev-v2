@@ -122,17 +122,25 @@ function readThemeColors() {
 
 /**
  * Mount an interactive 3D orbital canvas inside `containerEl`.
- * Returns control handle { setOrbital, resetView, setCrossSection, destroy, getMetadata }.
+ * Returns control handle { setOrbital, resetView, setCrossSection, toggleCutaway, destroy, getMetadata }.
  */
-export function mountOrbital3D(containerEl, { initialOrbital = '3dz2', pointCount = 1450, onChange = null } = {}) {
+export function mountOrbital3D(containerEl, {
+  initialOrbital = null,
+  orbital = null,
+  initialCrossSection = false,
+  cutaway = false,
+  pointCount = 1450,
+  onChange = null,
+} = {}) {
   const canvas = document.createElement('canvas');
   canvas.setAttribute('role', 'img');
   containerEl.textContent = '';
   containerEl.appendChild(canvas);
 
   const ctx = canvas.getContext('2d');
-  let orbitalKey = presetMap.has(initialOrbital) ? initialOrbital : '3dz2';
-  let crossSection = false;
+  const startOrbital = initialOrbital ?? orbital ?? '3dz2';
+  let orbitalKey = presetMap.has(startOrbital) ? startOrbital : '3dz2';
+  let crossSection = Boolean(initialCrossSection || cutaway);
   let points = sampleOrbitalCloud(orbitalKey, pointCount);
   let colors = readThemeColors();
 
@@ -358,6 +366,12 @@ export function mountOrbital3D(containerEl, { initialOrbital = '3dz2', pointCoun
     setCrossSection(enabled) {
       crossSection = Boolean(enabled);
       render();
+      return crossSection;
+    },
+    toggleCutaway() {
+      crossSection = !crossSection;
+      render();
+      return crossSection;
     },
     resetView() {
       yaw = 0.55;

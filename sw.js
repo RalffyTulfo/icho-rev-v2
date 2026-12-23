@@ -1,11 +1,11 @@
 /* ==========================================================================
-   IChO Trap-First Trainer — Offline Service Worker (v2.0.1)
+   IChO Trap-First Trainer — Offline Service Worker (v2.0.3)
    - Static shell (HTML/CSS/JS/vendor KaTeX): cache-first with background refresh
    - Card bank JSON (./data/*.json): network-first with cache fallback
    - Never caches external cross-origin requests (e.g. api.github.com)
    ========================================================================== */
 
-const CACHE_NAME = 'icho-trainer-v2.0.1';
+const CACHE_NAME = 'icho-trainer-v2.0.3';
 
 const PRECACHE_URLS = [
   './',
@@ -20,7 +20,6 @@ const PRECACHE_URLS = [
   './vendor/katex/katex.min.js',
   './vendor/katex/contrib/mhchem.min.js',
   './data/icho-cards.json',
-  './data/sample-interactions.json',
   './js/app.js',
   './js/utils.js',
   './js/math.js',

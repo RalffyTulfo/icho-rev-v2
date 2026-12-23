@@ -94,6 +94,14 @@ code, pre, .mono {
   font-family: var(--font-mono);
 }
 
+:not(pre) > code.inline-code {
+  font-size: 0.9em;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
 /* Visible keyboard focus everywhere */
 :focus-visible {
   outline: 2.5px solid var(--accent);
@@ -254,5 +262,11 @@ code, pre, .mono {
 }
 
 .print-only {
-  display: none;
+  display: none !important;
+}
+
+@media screen {
+  .print-only {
+    display: none !important;
+  }
 }

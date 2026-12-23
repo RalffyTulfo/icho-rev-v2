@@ -548,21 +548,37 @@ const ICON_PATHS = {
   atom: [['circle', { cx: 12, cy: 12, r: 1.6, fill: 'currentColor' }], ['ellipse', { cx: 12, cy: 12, rx: 9.5, ry: 3.8 }], ['ellipse', { cx: 12, cy: 12, rx: 9.5, ry: 3.8, transform: 'rotate(60 12 12)' }], ['ellipse', { cx: 12, cy: 12, rx: 9.5, ry: 3.8, transform: 'rotate(-60 12 12)' }]],
   lock: [['rect', { x: 4, y: 11, width: 16, height: 10, rx: 2 }], ['path', { d: 'M8 11V7a4 4 0 1 1 8 0v4' }]],
   unlock: [['rect', { x: 4, y: 11, width: 16, height: 10, rx: 2 }], ['path', { d: 'M8 11V7a4 4 0 0 1 7.6-1.7' }]],
+  bookmarkFill: [['path', { d: 'M6 4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v17l-6-4-6 4z', fill: 'currentColor' }]],
+  flag: [['path', { d: 'M4 21V4' }], ['path', { d: 'M4 5h12l-2.5 4L16 13H4' }]],
+  list: [['path', { d: 'M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01' }]],
+  print: [['path', { d: 'M6 9V3h12v6' }], ['rect', { x: 3, y: 9, width: 18, height: 8, rx: 2 }], ['path', { d: 'M6 15h12v6H6z' }]],
+  share: [['circle', { cx: 18, cy: 5, r: 3 }], ['circle', { cx: 6, cy: 12, r: 3 }], ['circle', { cx: 18, cy: 19, r: 3 }], ['path', { d: 'M8.6 13.5l6.8 4M15.4 6.5l-6.8 4' }]],
+  shield: [['path', { d: 'M12 3l7.5 3.2v5.6c0 4.6-3.2 8.4-7.5 9.7-4.3-1.3-7.5-5.1-7.5-9.7V6.2L12 3z' }], ['path', { d: 'M9 12.2l2 2 4-4.2' }]],
+  sparkle: [['path', { d: 'M12 3l1.9 5.3L19.2 10l-5.3 1.9L12 17.2l-1.9-5.3L4.8 10l5.3-1.7z' }]],
+  timer: [['path', { d: 'M9 2h6M12 14l3-3' }], ['circle', { cx: 12, cy: 14, r: 8 }]],
 };
 
 export function icon(name, size = 18, attrs = null) {
+  let resolvedSize = size;
+  let resolvedAttrs = attrs;
+  if (size && typeof size === 'object') {
+    const { size: objSize = 18, ...rest } = size;
+    resolvedSize = objSize;
+    resolvedAttrs = { ...rest, ...(attrs || {}) };
+  }
+  const numSize = Number(resolvedSize) || 18;
   const spec = ICON_PATHS[name] || ICON_PATHS.info;
   const svg = svgEl('svg', {
     viewBox: '0 0 24 24',
-    width: size,
-    height: size,
+    width: numSize,
+    height: numSize,
     fill: 'none',
     stroke: 'currentColor',
     'stroke-width': '1.9',
     'stroke-linecap': 'round',
     'stroke-linejoin': 'round',
     'aria-hidden': 'true',
-    ...(attrs || {}),
+    ...(resolvedAttrs || {}),
   });
   for (const [tag, pAttrs] of spec) {
     svg.appendChild(svgEl(tag, pAttrs));

@@ -6,10 +6,10 @@
 
 import { el, clear, icon } from '../utils.js';
 import { renderMathText, renderMathParagraphs, renderEquation } from '../math.js';
-import { getUnits, getSubunits, getSubunitByCode, getLabTypeForSubunit } from '../data.js';
+import { getUnits, getSubunits, getSubunitByCode, getLabMeta } from '../data.js';
 import { getProgressMap } from '../storage.js';
 import { navigate } from '../router.js';
-import { mountInteractiveFigure } from '../labs.js';
+import { mountInteractiveFigure, resolveLabType } from '../labs.js';
 
 export function renderLessons(root, paramCode = null) {
   clear(root);
@@ -153,7 +153,7 @@ export function renderLessons(root, paramCode = null) {
     const sub = selectedSub;
     const done = subunitMastered(sub);
     const pct = sub.cards.length ? Math.round((done / sub.cards.length) * 100) : 0;
-    const labType = getLabTypeForSubunit(sub.code);
+    const labType = resolveLabType(sub.code);
 
     const card = el('article', { class: 'card stack', style: { padding: '24px', gap: '18px' } });
 
@@ -213,20 +213,23 @@ export function renderLessons(root, paramCode = null) {
 
     mainEl.appendChild(card);
 
-    // Embedded virtual lab
-    const labHost = el('div', { class: 'no-print' });
-    mainEl.appendChild(el('div', { class: 'stack-sm no-print' },
-      el('div', { class: 'row-between', style: { flexWrap: 'wrap', gap: '8px' } },
-        el('h3', { style: { fontSize: 'var(--fs-md)', fontWeight: '700', margin: '0' } }, 'Interactive model'),
-        labType ? el('button', {
-          type: 'button',
-          class: 'btn btn-ghost btn-sm',
-          onClick: () => navigate('labs', labType),
-        }, icon('flask', { size: 15 }), el('span', {}, 'Open full Lab Sandbox')) : null
-      ),
-      labHost
-    ));
-    activeLabCtrl = mountInteractiveFigure(labHost, sub.code);
+    // Embedded virtual lab (only when this subunit maps to a matching model)
+    if (labType) {
+      const labLabel = getLabMeta(labType)?.label || 'Interactive model';
+      const labHost = el('div', { class: 'no-print' });
+      mainEl.appendChild(el('div', { class: 'stack-sm no-print' },
+        el('div', { class: 'row-between', style: { flexWrap: 'wrap', gap: '8px' } },
+          el('h3', { style: { fontSize: 'var(--fs-md)', fontWeight: '700', margin: '0' } }, labLabel),
+          el('button', {
+            type: 'button',
+            class: 'btn btn-ghost btn-sm',
+            onClick: () => navigate('labs', labType),
+          }, icon('flask', { size: 15 }), el('span', {}, `Open ${labLabel} in Lab Sandbox`))
+        ),
+        labHost
+      ));
+      activeLabCtrl = mountInteractiveFigure(labHost, labType);
+    }
 
     // Traps & cards list
     const trapsCard = el('section', { class: 'card stack-sm', style: { padding: '22px' } });

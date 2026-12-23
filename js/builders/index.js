@@ -237,7 +237,7 @@ export function mountInteraction(container, card, opts = {}) {
     }
   }
 
-function renderActions() {
+  function renderActions() {
     clear(actionsEl);
     const part = parts[currentIdx];
     const meta = partMeta[currentIdx];

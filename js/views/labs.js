@@ -32,7 +32,7 @@ export function renderLabs(root, initialLabType = null) {
 
   const catalog = [
     { labType: 'orbital3d', label: '3D Orbitals (Interactive)', subunitCodes: ['1.1.1'] },
-    { labType: 'boxrack', label: 'Orbital Box Rack', subunitCodes: ['4.1.2', '1.2.4'] },
+    { labType: 'boxrack', label: 'Orbital Box Rack', subunitCodes: ['4.1.2'] },
     ...labs,
   ];
 
@@ -50,7 +50,14 @@ export function renderLabs(root, initialLabType = null) {
       b.setAttribute('aria-selected', String(on));
     }
 
-    const meta = catalog.find(x => x.labType === activeKey) || catalog[0];
+    const meta = catalog.find(x => x.labType === activeKey);
+    if (!meta) {
+      stageHost.appendChild(el('div', { class: 'card stack-sm', style: { padding: '24px' } },
+        el('h2', { style: { fontSize: 'var(--fs-lg)', fontWeight: '700', margin: '0' } }, 'Lab not found'),
+        el('p', { class: 'muted', style: { margin: '0', fontSize: 'var(--fs-sm)' } }, `No interactive lab matches "${activeKey}". Choose one of the tabs above to explore.`)
+      ));
+      return;
+    }
 
     if (activeKey === 'orbital3d') {
       const wrap = el('div', { class: 'card stack-sm', style: { padding: '20px' } });
@@ -77,8 +84,10 @@ export function renderLabs(root, initialLabType = null) {
       const cutBtn = el('button', {
         type: 'button',
         class: 'btn btn-ghost btn-sm',
+        'aria-pressed': 'false',
         onClick: () => {
-          const next = ctrl?.toggleCutaway?.();
+          const next = Boolean(ctrl?.toggleCutaway?.());
+          cutBtn.setAttribute('aria-pressed', String(next));
           cutBtn.textContent = next ? 'Show full cloud' : 'Toggle cutaway';
         },
       }, 'Toggle cutaway');
@@ -108,7 +117,7 @@ export function renderLabs(root, initialLabType = null) {
       const mRow = el('div', { class: 'lab-pill-row' },
         el('button', { type: 'button', class: 'lab-pill is-active', 'data-m': 'aufbau', onClick: () => switchMode('aufbau') }, 'Aufbau'),
         el('button', { type: 'button', class: 'lab-pill', 'data-m': 'cft', onClick: () => switchMode('cft') }, 'Crystal Field (Octahedral)'),
-        el('button', { type: 'button', class: 'lab-pill', 'data-m': 'mo', onClick: () => switchMode('mo') }, 'MO Levels')
+        el('button', { type: 'button', class: 'lab-pill', 'data-m': 'mot', onClick: () => switchMode('mot') }, 'MO Levels')
       );
       wrap.appendChild(el('h2', { style: { fontSize: 'var(--fs-lg)', fontWeight: '700', margin: '0' } }, 'Interactive Orbital Box Rack'));
       wrap.appendChild(mRow);
