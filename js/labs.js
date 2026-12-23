@@ -12,7 +12,6 @@ import { el, svgEl, clear, announce } from './utils.js';
 import { renderMathText } from './math.js';
 import { mountOrbital3D } from './orbital3d.js';
 import { getLabTypeForSubunit } from './data.js';
-import { getLabTypeForSubunit } from './data.js';
 
 function mathEl(text, tag = 'span', cls = '') {
   const n = el(tag, cls ? { class: cls } : null);
