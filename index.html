@@ -1,33 +1,2782 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="system" data-accent="terracotta" data-text-size="md" data-density="comfortable">
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#C96442">
-  <meta name="description" content="IChO Trap-First Trainer — catch tempting chemistry misconceptions before the exam with interactive builders, virtual labs, and spaced review.">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
-  <title>IChO Trap-First Trainer</title>
-  <link rel="manifest" href="./manifest.json">
-  <link rel="stylesheet" href="./vendor/katex/katex.inline.css">
-  <link rel="stylesheet" href="./css/tokens.css">
-  <link rel="stylesheet" href="./css/base.css">
-  <link rel="stylesheet" href="./css/components.css">
-  <link rel="stylesheet" href="./css/builders.css">
-  <link rel="stylesheet" href="./css/motion.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IChO Trap-First Trainer — 3D Labs, Cards, Lessons &amp; Tests</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX + mhchem for clean chemistry & math rendering (fails gracefully if offline) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/mhchem.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    /* ==========================================================================
+       1. ARCHITECTURAL DESIGN TOKENS & THEME SYSTEM
+       ========================================================================== */
+    :root {
+      --obs-bg: #09090B;
+      --obs-surface: #111114;
+      --obs-surface-2: #18181D;
+      --obs-ink: #F5F3EE;
+      --obs-muted: #9A9890;
+      --obs-line: rgba(255, 255, 255, 0.08);
+      --obs-line-strong: rgba(255, 255, 255, 0.16);
+
+      --ala-bg: #F9F8F5;
+      --ala-surface: #FFFFFF;
+      --ala-surface-2: #F1EFE9;
+      --ala-ink: #1A1A18;
+      --ala-muted: #66655E;
+      --ala-line: #E5E4DE;
+      --ala-line-strong: #CECCC3;
+
+      --terra: #E05A32;
+      --terra-deep: #C96442;
+      --terra-soft: rgba(224, 90, 50, 0.14);
+      --sage: #3DD68C;
+      --sage-deep: #2E6F40;
+      --sage-soft: rgba(61, 214, 140, 0.14);
+      --amber: #F59E0B;
+      --amber-soft: rgba(245, 158, 11, 0.15);
+
+      --font-display: 'Syne', 'Inter', sans-serif;
+      --font-serif: 'Instrument Serif', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+      --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --nav-h: 66px;
+    }
+
+    [data-theme="dark"] .band-cinema,
+    [data-theme="dark"] .app-shell {
+      --bg: var(--obs-bg);
+      --surface: var(--obs-surface);
+      --surface-2: var(--obs-surface-2);
+      --ink: var(--obs-ink);
+      --muted: var(--obs-muted);
+      --line: var(--obs-line);
+      --line-strong: var(--obs-line-strong);
+      --accent-sage: var(--sage);
+    }
+
+    [data-theme="light"] .band-cinema {
+      --bg: #121216;
+      --surface: #1A1A20;
+      --surface-2: #222229;
+      --ink: var(--obs-ink);
+      --muted: var(--obs-muted);
+      --line: var(--obs-line);
+      --line-strong: var(--obs-line-strong);
+      --accent-sage: var(--sage);
+    }
+
+    [data-theme="dark"] .band-editorial,
+    [data-theme="light"] .band-editorial,
+    [data-theme="light"] .app-shell {
+      --bg: var(--ala-bg);
+      --surface: var(--ala-surface);
+      --surface-2: var(--ala-surface-2);
+      --ink: var(--ala-ink);
+      --muted: var(--ala-muted);
+      --line: var(--ala-line);
+      --line-strong: var(--ala-line-strong);
+      --accent-sage: var(--sage-deep);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      background: var(--obs-bg);
+      color: var(--obs-ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    body {
+      background: var(--obs-bg);
+      color: var(--obs-ink);
+      line-height: 1.55;
+      overflow-x: clip;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+    input, textarea, select { font-family: inherit; }
+    :focus-visible { outline: 2px solid var(--terra); outline-offset: 2px; border-radius: 4px; }
+
+    .container {
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 clamp(1rem, 3.2vw, 2.5rem);
+    }
+
+    .mono { font-family: var(--font-mono); }
+    .serif-it { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
+    .hidden { display: none !important; }
+
+    .band-cinema { background: var(--bg); color: var(--ink); position: relative; border-top: 1px solid var(--line); }
+    .band-editorial { background: var(--bg); color: var(--ink); position: relative; border-top: 1px solid var(--line); }
+
+    .arch-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .arch-tag .pulse-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--terra);
+      box-shadow: 0 0 10px var(--terra);
+    }
+
+    /* ==========================================================================
+       2. CINEMATIC PRELOADER CURTAIN
+       ========================================================================== */
+    .preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .preloader.done { pointer-events: none; }
+    .preloader-half {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 50.5%;
+      background: #070709;
+      transition: transform 0.85s var(--ease-expo);
+      will-change: transform;
+    }
+    .preloader-half.top { top: 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .preloader-half.bottom { bottom: 0; border-top: 1px solid rgba(255,255,255,0.08); }
+    .preloader.done .preloader-half.top { transform: translateY(-102%); }
+    .preloader.done .preloader-half.bottom { transform: translateY(102%); }
+    .preloader-hud {
+      position: relative;
+      z-index: 2;
+      width: min(500px, 88vw);
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      transition: opacity 0.3s ease, transform 0.4s var(--ease-expo);
+    }
+    .preloader.done .preloader-hud { opacity: 0; transform: scale(0.96); }
+    .preloader-top { display: flex; justify-content: space-between; align-items: baseline; font-family: var(--font-mono); }
+    .preloader-psi { font-size: 0.82rem; color: var(--terra); letter-spacing: 0.08em; }
+    .preloader-pct { font-size: clamp(2.2rem, 5.5vw, 3.8rem); font-weight: 600; color: #F5F3EE; line-height: 1; font-variant-numeric: tabular-nums; }
+    .preloader-laser-track { width: 100%; height: 2px; background: rgba(255,255,255,0.1); overflow: hidden; }
+    .preloader-laser-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--terra), var(--amber), var(--sage)); }
+    .preloader-foot { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.68rem; color: rgba(255,255,255,0.45); }
+
+    /* ==========================================================================
+       3. CUSTOM MAGNETIC PHYSICS CURSOR (DESKTOP ONLY)
+       ========================================================================== */
+    @media (hover: hover) and (pointer: fine) {
+      .cursor-ring, .cursor-dot {
+        position: fixed;
+        top: 0; left: 0;
+        pointer-events: none;
+        z-index: 9500;
+        transform: translate3d(-100px, -100px, 0);
+        will-change: transform;
+      }
+      .cursor-dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: var(--terra); }
+      .cursor-ring {
+        width: 34px; height: 34px; margin: -17px 0 0 -17px;
+        border-radius: 999px;
+        border: 1px solid rgba(224, 90, 50, 0.65);
+        background: rgba(224, 90, 50, 0.04);
+        display: flex; align-items: center; justify-content: center;
+        font-family: var(--font-mono); font-size: 0.62rem; font-weight: 600;
+        letter-spacing: 0.08em; color: #FFFFFF; white-space: nowrap; overflow: hidden;
+        transition: width 0.28s var(--ease-expo), height 0.28s var(--ease-expo), margin 0.28s var(--ease-expo), background-color 0.2s ease;
+      }
+      .cursor-ring.has-label {
+        width: auto; min-width: 108px; height: 30px; padding: 0 0.8rem; margin: -15px 0 0 -54px;
+        background: rgba(15, 15, 18, 0.92); border-color: var(--terra);
+      }
+      .cursor-ring.has-label + .cursor-dot { opacity: 0; }
+    }
+    @media (hover: none), (pointer: coarse) {
+      .cursor-ring, .cursor-dot { display: none !important; }
+    }
+
+    /* ==========================================================================
+       4. FLOATING ARCHITECTURAL NAVBAR + MOBILE BOTTOM BAR
+       ========================================================================== */
+    .scroll-hairline {
+      position: fixed; top: 0; left: 0; width: 100%; height: 2px;
+      background: linear-gradient(90deg, var(--terra), var(--amber), var(--sage));
+      transform-origin: left center; transform: scaleX(0); z-index: 1001; pointer-events: none;
+    }
+
+    .site-nav {
+      position: fixed; top: 0; left: 0; width: 100%; height: var(--nav-h); z-index: 900;
+      background: rgba(9, 9, 11, 0.84);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      color: #F5F3EE;
+    }
+
+    .nav-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; }
+
+    .nav-brand {
+      display: inline-flex; align-items: center; gap: 0.55rem;
+      font-family: var(--font-mono); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em; white-space: nowrap;
+    }
+
+    .nav-brand-badge {
+      width: 26px; height: 26px; border-radius: 6px;
+      border: 1px solid rgba(224, 90, 50, 0.75); background: rgba(224, 90, 50, 0.14);
+      color: var(--terra); display: grid; place-items: center; font-size: 0.72rem;
+    }
+
+    .nav-view-tabs {
+      display: flex; align-items: center; gap: 0.25rem;
+      padding: 0.22rem; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .nav-vbtn {
+      padding: 0.42rem 0.9rem; border-radius: 999px;
+      font-size: 0.78rem; font-weight: 500; color: rgba(245, 243, 238, 0.72);
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      transition: all 0.2s ease; white-space: nowrap;
+    }
+
+    .nav-vbtn:hover { color: #FFFFFF; }
+    .nav-vbtn.active {
+      background: var(--terra); color: #FFFFFF; font-weight: 600;
+      box-shadow: 0 0 18px rgba(224, 90, 50, 0.4);
+    }
+
+    .nav-badge {
+      font-family: var(--font-mono); font-size: 0.65rem;
+      padding: 0.08rem 0.4rem; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16); color: #FFFFFF;
+    }
+
+    .nav-controls { display: flex; align-items: center; gap: 0.4rem; }
+
+    .ctrl-pill {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.36rem 0.68rem; border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.15); background: rgba(255, 255, 255, 0.04);
+      font-family: var(--font-mono); font-size: 0.68rem; color: rgba(245, 243, 238, 0.8);
+      transition: all 0.2s ease; white-space: nowrap;
+    }
+    .ctrl-pill:hover { border-color: var(--terra); color: #FFFFFF; }
+    .ctrl-pill .dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.3); }
+    .ctrl-pill[aria-pressed="true"] .dot { background: var(--sage); box-shadow: 0 0 8px var(--sage); }
+
+    .btn-cta {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      padding: 0.72rem 1.4rem; border-radius: 999px;
+      background: var(--terra); color: #FFFFFF;
+      font-size: 0.84rem; font-weight: 600;
+      box-shadow: 0 0 26px rgba(224, 90, 50, 0.32);
+      transition: transform 0.22s var(--ease-expo), background-color 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-cta:hover { background: #EB6840; }
+
+    .btn-ghost {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      padding: 0.72rem 1.4rem; border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22); background: rgba(255, 255, 255, 0.05);
+      color: #F5F3EE; font-size: 0.84rem; font-weight: 500;
+      transition: all 0.2s ease; white-space: nowrap;
+    }
+    .btn-ghost:hover { border-color: #FFFFFF; background: rgba(255, 255, 255, 0.12); }
+
+    .mobile-bottom-nav {
+      display: none;
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 920;
+      background: rgba(11, 11, 14, 0.94); backdrop-filter: blur(16px);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 0.45rem 0.5rem;
+      justify-content: space-around;
+    }
+    .mob-btn {
+      display: flex; flex-direction: column; align-items: center; gap: 0.18rem;
+      font-family: var(--font-mono); font-size: 0.64rem; color: rgba(245, 243, 238, 0.65);
+      padding: 0.35rem 0.6rem; border-radius: 10px;
+    }
+    .mob-btn.active { color: var(--terra); background: rgba(224, 90, 50, 0.12); font-weight: 600; }
+
+    /* ==========================================================================
+       5. HERO — WEBGL 3D QUANTUM ORBITAL THEATRE
+       ========================================================================== */
+    .hero {
+      position: relative; min-height: 100svh;
+      padding-top: calc(var(--nav-h) + 1.4rem); padding-bottom: 1.75rem;
+      display: flex; flex-direction: column; justify-content: space-between;
+      overflow: hidden;
+      background: radial-gradient(circle at 65% 45%, #16141C 0%, #09090B 68%);
+    }
+    #hero-webgl { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; cursor: crosshair; }
+    .hero-grid-overlay {
+      position: absolute; inset: 0; z-index: 0; pointer-events: none;
+      background-image: linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: radial-gradient(circle at 50% 50%, black 35%, transparent 90%);
+    }
+    .hero-top-hud {
+      position: relative; z-index: 3; pointer-events: none;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.7rem;
+      font-family: var(--font-mono); font-size: 0.72rem; color: rgba(245, 243, 238, 0.68);
+    }
+    .hud-chip {
+      display: inline-flex; align-items: center; gap: 0.55rem;
+      padding: 0.34rem 0.75rem; border-radius: 6px;
+      background: rgba(17, 17, 20, 0.74); backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .hud-chip strong { color: #FFFFFF; font-weight: 500; }
+    .hud-chip .val-terra { color: var(--terra); }
+    .hud-chip .val-sage { color: var(--sage); }
+
+    .hero-main { position: relative; z-index: 3; pointer-events: none; margin: auto 0; padding: 1.8rem 0; max-width: 780px; }
+    .hero-headline {
+      font-family: var(--font-display); font-size: clamp(2.6rem, 7vw, 6.2rem); font-weight: 800;
+      line-height: 0.92; letter-spacing: -0.04em; text-transform: uppercase; color: #F5F3EE; pointer-events: auto;
+    }
+    .hero-line { display: block; overflow: hidden; padding: 0.04em 0; }
+    .hero-line-inner { display: inline-block; transform: translateY(112%); opacity: 0; transition: transform 1s var(--ease-expo), opacity 0.7s ease; }
+    .hero-ready .hero-line-inner { transform: translateY(0%); opacity: 1; }
+    .hero-line:nth-child(2) .hero-line-inner { transition-delay: 110ms; }
+    .hero-headline .accent-serif { font-family: var(--font-serif); font-style: italic; font-weight: 400; text-transform: none; color: var(--terra); }
+    .hero-sub { margin-top: 1.3rem; max-width: 50ch; font-size: clamp(0.95rem, 1.25vw, 1.08rem); color: rgba(245, 243, 238, 0.74); pointer-events: auto; }
+    .hero-actions { margin-top: 1.75rem; display: flex; flex-wrap: wrap; gap: 0.75rem; pointer-events: auto; }
+
+    .hero-bottom-bar {
+      position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem; padding-top: 1.1rem; border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .orbital-dock {
+      display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.28rem; border-radius: 999px;
+      background: rgba(17, 17, 20, 0.84); border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .orb-btn { padding: 0.4rem 0.85rem; border-radius: 999px; font-family: var(--font-mono); font-size: 0.74rem; color: rgba(245, 243, 238, 0.65); transition: all 0.22s ease; }
+    .orb-btn:hover { color: #FFFFFF; }
+    .orb-btn.active { background: var(--terra); color: #FFFFFF; box-shadow: 0 0 16px rgba(224, 90, 50, 0.45); }
+    .photon-readout { font-family: var(--font-mono); font-size: 0.72rem; color: rgba(245, 243, 238, 0.68); display: inline-flex; align-items: center; gap: 0.75rem; }
+
+    /* ==========================================================================
+       6. MANIFESTO + ODOMETERS + 3D PES + UNITS + 360° BUILDERS + REACTOR + MARQUEE
+       ========================================================================== */
+    .manifesto-scroll-zone { position: relative; min-height: 175vh; }
+    .manifesto-sticky { position: sticky; top: 0; min-height: 100vh; display: flex; align-items: center; overflow: hidden; padding: calc(var(--nav-h) + 2rem) 0 3rem; }
+    #manifesto-wireframe { position: absolute; right: -4%; top: 50%; transform: translateY(-50%); width: min(520px, 52vw); height: min(520px, 52vw); opacity: 0.26; pointer-events: none; }
+    .manifesto-inner { position: relative; z-index: 2; max-width: 940px; }
+    .manifesto-copy { margin: 1.5rem 0 2.2rem; font-size: clamp(1.6rem, 3.5vw, 3.2rem); font-weight: 500; line-height: 1.24; letter-spacing: -0.025em; color: var(--ink); }
+    .m-word { display: inline-block; margin-right: 0.24em; opacity: 0.14; filter: blur(1.4px); transition: opacity 0.18s ease, filter 0.18s ease; }
+    .m-word.lit { opacity: 1; filter: blur(0); }
+    .m-word.lit.k-terra { color: var(--terra-deep); font-weight: 600; }
+    .m-word.lit.k-sage { color: var(--sage-deep); font-weight: 600; }
+    .manifesto-rail { display: flex; align-items: center; gap: 1rem; }
+    .manifesto-bar { flex: 1; height: 2px; background: var(--line); position: relative; overflow: hidden; }
+    .manifesto-bar-fill { position: absolute; inset: 0; background: var(--terra); transform-origin: left; transform: scaleX(0); }
+
+    .odometer-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--surface); }
+    .odo-cell { padding: clamp(1.6rem, 3vw, 2.5rem) clamp(1.1rem, 2.4vw, 1.9rem); border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 0.45rem; }
+    .odo-cell:last-child { border-right: none; }
+    .odo-val { display: inline-flex; align-items: baseline; font-family: var(--font-display); font-size: clamp(2.4rem, 4.8vw, 4.2rem); font-weight: 700; line-height: 1; letter-spacing: -0.04em; color: var(--ink); }
+    .odo-digit-slot { display: inline-block; height: 1em; overflow: hidden; vertical-align: top; }
+    .odo-digit-drum { display: flex; flex-direction: column; transform: translateY(0%); transition: transform 1.3s var(--ease-expo); }
+    .odo-digit-drum span { display: block; height: 1em; line-height: 1em; }
+    .odo-suffix { color: var(--terra); margin-left: 0.04em; }
+    .odo-label { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+
+    .section-title { font-family: var(--font-display); font-size: clamp(2rem, 4.8vw, 3.9rem); font-weight: 700; line-height: 0.98; letter-spacing: -0.035em; }
+
+    .pes-section, .units-section, .builders-section, .reactor-section, .marquee-section { padding: clamp(4rem, 8vw, 6.8rem) 0; }
+    .pes-head, .units-top, .builders-head { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 1.4rem; margin-bottom: 2rem; }
+    .pes-stage {
+      position: relative; width: 100%; height: clamp(380px, 55vh, 560px); border-radius: 20px;
+      border: 1px solid var(--line-strong); background: radial-gradient(circle at 50% 35%, #16161D 0%, #0A0A0D 80%);
+      overflow: hidden; cursor: grab; touch-action: none;
+    }
+    .pes-stage:active { cursor: grabbing; }
+    #pes-canvas { width: 100%; height: 100%; display: block; }
+    .pes-hud-top { position: absolute; top: 1.1rem; left: 1.1rem; right: 1.1rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.6rem; pointer-events: none; font-family: var(--font-mono); font-size: 0.72rem; }
+    .pes-hud-bottom { position: absolute; bottom: 1.1rem; left: 1.1rem; right: 1.1rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.7rem; pointer-events: none; font-family: var(--font-mono); font-size: 0.72rem; color: rgba(245, 243, 238, 0.72); }
+
+    .unit-big-index { font-family: var(--font-mono); font-size: clamp(1.3rem, 2.5vw, 2.1rem); font-weight: 600; color: var(--ink); }
+    .unit-big-index span { color: var(--terra-deep); }
+    .units-split { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: clamp(1.8rem, 4vw, 3.5rem); align-items: start; }
+    .units-list { display: flex; flex-direction: column; }
+    .unit-item { padding: 1.65rem 1.2rem; border-top: 1px solid var(--line); cursor: pointer; transition: background-color 0.25s ease; }
+    .unit-item:last-child { border-bottom: 1px solid var(--line); }
+    .unit-item.active { background: var(--surface); border-top-color: var(--terra-deep); box-shadow: 0 12px 34px rgba(26, 26, 24, 0.06); border-radius: 14px; }
+    .unit-meta { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.74rem; color: var(--muted); margin-bottom: 0.55rem; }
+    .unit-item.active .unit-idx { color: var(--terra-deep); font-weight: 600; }
+    .unit-item h3 { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; margin-bottom: 0.4rem; }
+    .unit-item p { font-size: 0.9rem; color: var(--muted); margin-bottom: 0.9rem; }
+    .unit-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+    .u-pill { padding: 0.24rem 0.6rem; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); font-family: var(--font-mono); font-size: 0.68rem; color: var(--muted); }
+    .u-pill-link { padding: 0.24rem 0.65rem; border-radius: 999px; background: var(--terra-soft); border: 1px solid var(--terra-deep); font-family: var(--font-mono); font-size: 0.68rem; color: var(--terra-deep); font-weight: 600; }
+
+    .unit-lab-sticky { position: sticky; top: calc(var(--nav-h) + 1.4rem); background: #0F0F13; color: #F5F3EE; border-radius: 20px; border: 1px solid rgba(26,26,24,0.14); padding: 1.2rem; box-shadow: 0 24px 60px rgba(26,26,24,0.14); }
+    .lab-viewport { position: relative; width: 100%; aspect-ratio: 4 / 3; border-radius: 14px; background: radial-gradient(circle at 50% 45%, #191922 0%, #0A0A0D 85%); border: 1px solid rgba(255,255,255,0.08); overflow: hidden; transition: clip-path 0.4s var(--ease-expo); clip-path: inset(0 0 0 0 round 14px); }
+    .lab-viewport.wiping { clip-path: inset(0 0 100% 0 round 14px); }
+    #unit-lab-canvas { width: 100%; height: 100%; display: block; }
+    .lab-controls { margin-top: 0.95rem; display: flex; flex-direction: column; gap: 0.65rem; font-family: var(--font-mono); font-size: 0.74rem; }
+    .lab-ctrl-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
+    .lab-btn-group { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .lab-mini-btn { padding: 0.34rem 0.68rem; border-radius: 999px; border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.04); color: rgba(245,243,238,0.78); font-family: var(--font-mono); font-size: 0.68rem; }
+    .lab-mini-btn.active { background: var(--terra); border-color: var(--terra); color: #FFFFFF; }
+    .lab-slider { width: 100%; accent-color: var(--terra); cursor: pointer; }
+
+    .builders-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 0.65rem; }
+    .seg-group { display: inline-flex; padding: 0.24rem; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); gap: 0.2rem; }
+    .seg-btn { padding: 0.4rem 0.85rem; border-radius: 999px; font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); transition: all 0.2s ease; }
+    .seg-btn.active { background: var(--terra); color: #FFFFFF; }
+
+    .orbit-stage { position: relative; height: 430px; perspective: 1350px; display: flex; align-items: center; justify-content: center; cursor: grab; user-select: none; touch-action: pan-y; }
+    .orbit-stage:active { cursor: grabbing; }
+    .orbit-ring { position: relative; width: 260px; height: 300px; transform-style: preserve-3d; }
+    .b-card {
+      background: linear-gradient(145deg, #17171D 0%, #101014 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 18px; padding: 1.3rem;
+      display: flex; flex-direction: column; justify-content: space-between;
+      position: relative; overflow: hidden; cursor: pointer; transition: border-color 0.25s ease;
+    }
+    .b-card:hover { border-color: var(--terra); }
+    .orbit-ring .b-card { position: absolute; inset: 0; backface-visibility: visible; }
+    .b-mini-svg { width: 100%; height: 74px; border-radius: 10px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); display: flex; align-items: center; justify-content: center; margin-bottom: 0.85rem; }
+    .b-card h3 { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; margin-bottom: 0.3rem; color: #F5F3EE; }
+    .b-card p { font-size: 0.8rem; color: var(--muted); line-height: 1.45; }
+    .b-foot { margin-top: 0.8rem; padding-top: 0.65rem; border-top: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.68rem; }
+    .orbit-nav { display: flex; justify-content: center; align-items: center; gap: 0.85rem; margin-top: 0.75rem; flex-wrap: wrap; }
+    .builders-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.15rem; }
+
+    .reactor-split { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(2rem, 4.5vw, 4rem); align-items: start; margin-top: 2.5rem; }
+    .laser-timeline { position: relative; padding-left: 2.2rem; display: flex; flex-direction: column; gap: 1.65rem; }
+    .laser-spine-bg { position: absolute; top: 0.4rem; bottom: 0.4rem; left: 7px; width: 2px; background: var(--line); }
+    .laser-spine-fill { position: absolute; top: 0.4rem; bottom: 0.4rem; left: 7px; width: 2px; background: linear-gradient(180deg, var(--terra), var(--sage-deep)); transform-origin: top; transform: scaleY(0); }
+    .t-step { position: relative; opacity: 0.48; transform: translateX(-6px); transition: all 0.35s ease; }
+    .t-step.lit { opacity: 1; transform: translateX(0); }
+    .t-node { position: absolute; left: -2.2rem; top: 0.25rem; width: 16px; height: 16px; border-radius: 50%; background: var(--bg); border: 2px solid var(--line-strong); }
+    .t-step.lit .t-node { border-color: var(--terra-deep); background: var(--terra-deep); box-shadow: 0 0 12px rgba(224,90,50,0.45); }
+    .t-step h3 { font-family: var(--font-display); font-size: 1.18rem; margin-bottom: 0.25rem; }
+    .t-step p { font-size: 0.88rem; color: var(--muted); }
+
+    .reactor-card { position: relative; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 22px; padding: clamp(1.3rem, 3vw, 2rem); box-shadow: 0 20px 55px rgba(26,26,24,0.08); overflow: hidden; }
+    .reactor-card.wobble { animation: trapShake 0.42s ease; border-color: var(--terra); }
+    .reactor-card.mastered { border-color: var(--sage-deep); box-shadow: 0 0 0 4px var(--sage-soft); }
+    @keyframes trapShake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-8px); } 55% { transform: translateX(8px); } 80% { transform: translateX(-4px); } }
+    #reactor-burst-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
+    .reactor-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.2rem; }
+    .r-tab { padding: 0.36rem 0.78rem; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-2); font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); }
+    .r-tab.active { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+    .reactor-q { font-size: 1.04rem; font-weight: 500; margin-bottom: 1.1rem; }
+    .reactor-options { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .r-opt { padding: 0.9rem 1rem; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface-2); text-align: left; font-family: var(--font-mono); font-size: 0.82rem; color: var(--ink); transition: all 0.2s ease; }
+    .r-opt:hover { border-color: var(--terra-deep); transform: translateY(-2px); }
+    .r-opt.is-trap { border-color: var(--terra); background: var(--terra-soft); }
+    .r-opt.is-right { border-color: var(--sage-deep); background: var(--sage-soft); }
+    .reactor-diag { margin-top: 1.1rem; padding: 0.95rem 1.1rem; border-radius: 12px; font-size: 0.86rem; display: none; }
+    .reactor-diag.trap { display: block; background: var(--terra-soft); border: 1px solid var(--terra); }
+    .reactor-diag.right { display: block; background: var(--sage-soft); border: 1px solid var(--sage-deep); }
+
+    .marquee-stage { margin-top: 2rem; display: flex; flex-direction: column; gap: 1rem; mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent); -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent); }
+    .marquee-row { display: flex; gap: 1rem; width: max-content; will-change: transform; }
+    .m-card { width: 330px; flex-shrink: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1.05rem 1.2rem; display: flex; flex-direction: column; gap: 0.5rem; }
+    .m-card-head { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.66rem; }
+    .m-trap-txt { font-size: 0.88rem; font-weight: 500; color: #F5F3EE; }
+    .m-truth-txt { font-size: 0.78rem; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 0.45rem; }
+
+    .footer-cinema { position: relative; padding: clamp(4.5rem, 9vw, 8rem) 0 3rem; overflow: hidden; }
+    #footer-stars { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0.65; }
+    .footer-inner { position: relative; z-index: 2; }
+    .mega-kinetic { font-family: var(--font-display); font-size: clamp(2.8rem, 11.5vw, 11rem); font-weight: 800; line-height: 0.88; letter-spacing: -0.05em; text-transform: uppercase; text-align: center; margin-bottom: clamp(2.8rem, 5vw, 4.5rem); user-select: none; }
+    .mega-line { display: block; }
+    .k-char { display: inline-block; transition: color 0.2s ease; will-change: transform; }
+    .footer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; padding-top: 2rem; border-top: 1px solid var(--line); font-family: var(--font-mono); font-size: 0.76rem; color: var(--muted); }
+    .footer-col { display: flex; flex-direction: column; gap: 0.5rem; }
+    .footer-col strong { color: #F5F3EE; margin-bottom: 0.2rem; }
+    .footer-col a:hover, .footer-col button:hover { color: var(--terra); text-align: left; }
+
+    /* ==========================================================================
+       7. INTEGRATED STUDY WORKSPACE (CARDS / LESSONS / TESTS & SPRINT)
+       ========================================================================== */
+    .app-shell {
+      min-height: 100vh;
+      padding-top: calc(var(--nav-h) + 1.8rem);
+      padding-bottom: 5rem;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    .app-header-row {
+      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+      gap: 1rem; margin-bottom: 1.6rem; padding-bottom: 1.2rem; border-bottom: 1px solid var(--line);
+    }
+
+    .pill-bar { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; margin-bottom: 1.25rem; }
+    .filter-pill {
+      padding: 0.38rem 0.82rem; border-radius: 999px;
+      border: 1px solid var(--line-strong); background: var(--surface);
+      font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted);
+      transition: all 0.2s ease;
+    }
+    .filter-pill:hover { border-color: var(--terra); color: var(--ink); }
+    .filter-pill.active { background: var(--terra); border-color: var(--terra); color: #FFFFFF; font-weight: 600; }
+
+    .study-card {
+      background: var(--surface); border: 1px solid var(--line-strong);
+      border-radius: 20px; overflow: hidden;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.14);
+    }
+
+    .study-card-pad { padding: clamp(1.25rem, 3vw, 2rem); }
+
+    .badge-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 1rem; }
+    .tag-chip {
+      padding: 0.25rem 0.65rem; border-radius: 8px; font-family: var(--font-mono); font-size: 0.72rem;
+      background: var(--surface-2); border: 1px solid var(--line); color: var(--ink);
+    }
+    .tag-chip.terra { background: var(--terra-soft); border-color: var(--terra); color: var(--terra); }
+    .tag-chip.sage { background: var(--sage-soft); border-color: var(--accent-sage); color: var(--accent-sage); }
+    .tag-chip.amber { background: var(--amber-soft); border-color: var(--amber); color: var(--amber); }
+
+    .scratch-box {
+      width: 100%; min-height: 110px; padding: 0.9rem 1rem; border-radius: 12px;
+      background: var(--surface-2); border: 1px solid var(--line-strong); color: var(--ink);
+      font-size: 0.9rem; resize: vertical;
+    }
+
+    .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.25rem; }
+    .compare-box { padding: 1.1rem; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--line); }
+
+    .trap-callout {
+      padding: 1.15rem 1.25rem; border-radius: 14px;
+      background: var(--terra-soft); border: 1px solid var(--terra); border-left: 4px solid var(--terra);
+      margin-bottom: 1.25rem;
+    }
+
+    .lesson-accordion {
+      border-radius: 14px; border: 1px solid var(--line-strong); background: var(--surface-2); overflow: hidden; margin-bottom: 1.25rem;
+    }
+    .lesson-acc-btn {
+      width: 100%; padding: 0.9rem 1.1rem; display: flex; justify-content: space-between; align-items: center;
+      font-weight: 600; font-size: 0.9rem; text-align: left;
+    }
+    .lesson-acc-body { padding: 0 1.1rem 1.1rem; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 0.9rem; }
+
+    .rating-row { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; justify-content: space-between; padding-top: 0.8rem; border-top: 1px solid var(--line); }
+
+    .study-btn {
+      padding: 0.58rem 1.1rem; border-radius: 10px; font-size: 0.82rem; font-weight: 600;
+      border: 1px solid var(--line-strong); background: var(--surface-2); color: var(--ink);
+      transition: all 0.2s ease;
+    }
+    .study-btn:hover { border-color: var(--terra); }
+    .study-btn.primary { background: var(--terra); border-color: var(--terra); color: #FFFFFF; }
+    .study-btn.sage { background: var(--sage-soft); border-color: var(--accent-sage); color: var(--accent-sage); }
+    .study-btn.sage.active { background: var(--sage-deep); color: #FFFFFF; }
+    .study-btn.terra { background: var(--terra-soft); border-color: var(--terra); color: var(--terra); }
+    .study-btn.terra.active { background: var(--terra); color: #FFFFFF; }
+    .study-btn.amber { background: var(--amber-soft); border-color: var(--amber); color: var(--amber); }
+    .study-btn.amber.active { background: var(--amber); color: #111; }
+
+    /* Lessons Grid */
+    .lessons-layout { display: grid; grid-template-columns: 290px 1fr; gap: 1.5rem; align-items: start; }
+    .lesson-sidebar {
+      background: var(--surface); border: 1px solid var(--line-strong); border-radius: 16px;
+      padding: 0.85rem; display: flex; flex-direction: column; gap: 0.35rem;
+      position: sticky; top: calc(var(--nav-h) + 1.2rem); max-height: 75vh; overflow-y: auto;
+    }
+    .lesson-nav-item {
+      text-align: left; padding: 0.65rem 0.8rem; border-radius: 10px; font-size: 0.82rem;
+      color: var(--muted); transition: all 0.18s ease; display: flex; flex-direction: column; gap: 0.15rem;
+    }
+    .lesson-nav-item:hover { background: var(--surface-2); color: var(--ink); }
+    .lesson-nav-item.active { background: var(--terra-soft); color: var(--ink); border: 1px solid var(--terra); }
+
+    /* Test Runner & Sprint Grid */
+    .stats-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.9rem; margin-bottom: 1.5rem; }
+    .stat-tile { background: var(--surface); border: 1px solid var(--line-strong); border-radius: 14px; padding: 1.1rem; }
+    .stat-tile-num { font-family: var(--font-display); font-size: 1.9rem; font-weight: 700; margin-top: 0.25rem; }
+
+    .sprint-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; margin-top: 1.25rem; }
+    .sprint-card { background: var(--surface); border: 1px solid var(--line-strong); border-radius: 16px; padding: 1.2rem; display: flex; flex-direction: column; gap: 0.7rem; }
+
+    /* ==========================================================================
+       8. MODALS & TOASTS
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(5, 5, 7, 0.78); backdrop-filter: blur(12px);
+      z-index: 5000; display: none; align-items: center; justify-content: center; padding: 1rem;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-panel {
+      width: min(640px, 100%); max-height: 90vh; overflow-y: auto;
+      background: #131318; color: #F5F3EE; border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 22px; padding: 1.5rem; box-shadow: 0 30px 90px rgba(0,0,0,0.65);
+    }
+    .modal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+    .modal-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.2rem; }
+    .m-tab { padding: 0.36rem 0.75rem; border-radius: 999px; border: 1px solid rgba(255,255,255,0.14); font-family: var(--font-mono); font-size: 0.7rem; color: rgba(245,243,238,0.68); }
+    .m-tab.active { background: var(--terra); border-color: var(--terra); color: #FFFFFF; }
+    .orb-boxes { display: flex; gap: 0.65rem; margin: 1rem 0; }
+    .orb-box { flex: 1; height: 64px; border-radius: 10px; border: 1.5px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.04); color: #F5F3EE; font-family: var(--font-mono); font-size: 1.4rem; }
+    .chain-list { display: flex; flex-direction: column; gap: 0.5rem; margin: 1rem 0; }
+    .chain-tile { padding: 0.7rem 0.9rem; border-radius: 10px; border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.04); text-align: left; font-size: 0.84rem; display: flex; justify-content: space-between; align-items: center; }
+    .modal-msg { margin-top: 1rem; padding: 0.9rem 1rem; border-radius: 10px; font-size: 0.85rem; display: none; }
+    .modal-msg.trap { display: block; background: var(--terra-soft); border: 1px solid var(--terra); }
+    .modal-msg.ok { display: block; background: var(--sage-soft); border: 1px solid var(--sage); }
+
+    #toast-wrap { position: fixed; bottom: 4.5rem; right: 1.25rem; z-index: 6000; display: flex; flex-direction: column; gap: 0.5rem; pointer-events: none; }
+    .toast-item { padding: 0.65rem 1rem; border-radius: 10px; background: #18181D; color: #F5F3EE; border: 1px solid rgba(255,255,255,0.16); font-family: var(--font-mono); font-size: 0.74rem; box-shadow: 0 10px 30px rgba(0,0,0,0.4); }
+
+    /* ==========================================================================
+       9. REDUCED MOTION & RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    html.reduced-motion *, html.reduced-motion *::before, html.reduced-motion *::after {
+      animation-duration: 0.001ms !important; transition-duration: 0.001ms !important;
+    }
+    html.reduced-motion .m-word { opacity: 1 !important; filter: none !important; }
+
+    @media (max-width: 1024px) {
+      .nav-view-tabs { display: none; }
+      .mobile-bottom-nav { display: flex; }
+      .odometer-grid, .stats-grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .units-split, .reactor-split, .lessons-layout, .compare-grid { grid-template-columns: 1fr; }
+      .unit-lab-sticky, .lesson-sidebar { position: relative; top: 0; max-height: none; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .reactor-options { grid-template-columns: 1fr; }
+      .hide-sm { display: none; }
+      .m-card { width: 275px; }
+    }
+  </style>
 </head>
 <body>
-  <div id="app">
-    <main class="app-main container" style="padding: 48px 16px;">
-      <p>Loading IChO Trap-First Trainer…</p>
-      <noscript>
-        <p>JavaScript is required to run the interactive trainer, KaTeX math renderer, and local progress storage.</p>
-      </noscript>
-    </main>
+  <!-- CINEMATIC PRELOADER CURTAIN -->
+  <div class="preloader" id="preloader" title="Click to skip">
+    <div class="preloader-half top"></div>
+    <div class="preloader-half bottom"></div>
+    <div class="preloader-hud">
+      <div class="preloader-top">
+        <span class="preloader-psi" id="pre-psi">Ψ(1, 0, 0) · 1s</span>
+        <span class="preloader-pct" id="pre-pct">000%</span>
+      </div>
+      <div class="preloader-laser-track"><div class="preloader-laser-fill" id="pre-laser"></div></div>
+      <div class="preloader-foot">
+        <span>IChO TRAP-FIRST ENGINE</span>
+        <span>CLICK TO SKIP</span>
+      </div>
+    </div>
   </div>
-  <div id="toast-stack" class="toast-stack no-print" aria-live="polite" aria-atomic="false"></div>
-  <div id="sr-announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
-  <script defer src="./vendor/katex/katex.min.js"></script>
-  <script defer src="./vendor/katex/contrib/mhchem.min.js"></script>
-  <script type="module" src="./js/app.js"></script>
+
+  <!-- CUSTOM MAGNETIC CURSOR & SCROLL HAIRLINE -->
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+  <div class="scroll-hairline" id="scroll-hairline" aria-hidden="true"></div>
+
+  <!-- TOP ARCHITECTURAL NAVBAR (WITH FULL APP ACCESS) -->
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <button class="nav-brand" onclick="appSwitchView('home')" data-cursor="HOME">
+        <span class="nav-brand-badge">Ψ</span>
+        <span>IChO / TRAP-FIRST</span>
+      </button>
+
+      <nav class="nav-view-tabs" aria-label="Main Views">
+        <button class="nav-vbtn active" data-view-btn="home" onclick="appSwitchView('home')">3D Home</button>
+        <button class="nav-vbtn" data-view-btn="cards" onclick="appSwitchView('cards')">Cards <span class="nav-badge" id="nav-cards-count">0</span></button>
+        <button class="nav-vbtn" data-view-btn="lessons" onclick="appSwitchView('lessons')">Lessons</button>
+        <button class="nav-vbtn" data-view-btn="tests" onclick="appSwitchView('tests')">Tests &amp; Sprint <span class="nav-badge" id="nav-mistakes-count">0</span></button>
+      </nav>
+
+      <div class="nav-controls">
+        <button class="ctrl-pill" id="io-open-btn" title="Import or export icho-cards.json">JSON</button>
+        <button class="ctrl-pill" id="sfx-toggle" aria-pressed="false" title="Toggle Web Audio SFX">
+          <span class="dot"></span><span>SFX <span class="hide-sm" id="sfx-lbl">OFF</span></span>
+        </button>
+        <button class="ctrl-pill" id="motion-toggle" aria-pressed="true" title="Toggle motion">
+          <span class="dot"></span><span class="hide-sm" id="motion-lbl">Motion</span>
+        </button>
+        <button class="ctrl-pill" id="theme-toggle" title="Toggle theme"><span id="theme-lbl">Obsidian</span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE BOTTOM NAVIGATION BAR -->
+  <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
+    <button class="mob-btn active" data-view-btn="home" onclick="appSwitchView('home')"><span>✦</span><span>3D Home</span></button>
+    <button class="mob-btn" data-view-btn="cards" onclick="appSwitchView('cards')"><span>▤</span><span>Cards</span></button>
+    <button class="mob-btn" data-view-btn="lessons" onclick="appSwitchView('lessons')"><span>◈</span><span>Lessons</span></button>
+    <button class="mob-btn" data-view-btn="tests" onclick="appSwitchView('tests')"><span>✓</span><span>Tests</span></button>
+  </nav>
+
+  <!-- ========================================================================
+       VIEW 1: 3D ANIMATED LANDING PAGE & INTERACTIVE LABS
+       ======================================================================== -->
+  <div id="view-home">
+    <!-- HERO: WEBGL 3D QUANTUM ORBITAL -->
+    <section class="hero band-cinema" id="hero">
+      <div class="hero-grid-overlay" aria-hidden="true"></div>
+      <canvas id="hero-webgl" data-cursor="EXCITE PHOTON"></canvas>
+
+      <div class="container hero-top-hud">
+        <div class="hud-chip">
+          <span>WAVEFUNCTION</span>
+          <strong class="val-terra" id="hud-psi">Ψ(3, 2, 0) · 3d_z²</strong>
+        </div>
+        <div class="hud-chip">
+          <span>ENERGY <strong id="hud-energy">-1.51 eV</strong></span>
+          <span>·</span>
+          <span>BEARING <strong class="val-sage" id="hud-bearing">180.0°</strong></span>
+        </div>
+      </div>
+
+      <div class="container hero-main">
+        <div class="arch-tag" style="margin-bottom: 1rem;">
+          <span class="pulse-dot"></span>
+          <span id="hero-deck-status">[ IChO Trap-First Trainer · Cards, Lessons, Tests &amp; 3D Labs ]</span>
+        </div>
+
+        <h1 class="hero-headline">
+          <span class="hero-line"><span class="hero-line-inner">TRAP-FIRST</span></span>
+          <span class="hero-line"><span class="hero-line-inner">OLYMPIAD <span class="accent-serif">chemistry</span></span></span>
+        </h1>
+
+        <p class="hero-sub">
+          Don't read solutions and confuse familiarity with mastery. Train with 3-stage Trap-First cards, interactive 3D quantum &amp; PES labs, structured Units 01–05 lessons, and timed Olympiad tests.
+        </p>
+
+        <div class="hero-actions">
+          <button class="btn-cta magnetic" onclick="appSwitchView('cards')" data-cursor="OPEN CARDS">Start Training Cards →</button>
+          <button class="btn-ghost magnetic" onclick="appSwitchView('lessons')" data-cursor="LESSONS">Browse Lessons</button>
+          <button class="btn-ghost magnetic" onclick="appSwitchView('tests')" data-cursor="TAKE TEST">Take Practice Test</button>
+        </div>
+      </div>
+
+      <div class="container hero-bottom-bar">
+        <div class="orbital-dock" role="tablist" aria-label="Switch 3D Quantum Orbital">
+          <button class="orb-btn" data-orb="1s">1s</button>
+          <button class="orb-btn" data-orb="2pz">2p_z</button>
+          <button class="orb-btn active" data-orb="3dz2">3d_z²</button>
+          <button class="orb-btn" data-orb="4fz3">4f_z³</button>
+          <button class="orb-btn" data-orb="sp3">sp³</button>
+        </div>
+        <div class="photon-readout">
+          <span>CLICK CANVAS TO FIRE PHOTON · <strong style="color:var(--terra);" id="photon-count">00</strong> EXCITED</span>
+          <span class="hide-sm">[ SCROLL FOR 3D LABS ↓ ]</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- MANIFESTO + SLOT-MACHINE ODOMETERS -->
+    <section class="manifesto-band band-editorial" id="manifesto">
+      <div class="manifesto-scroll-zone" id="manifesto-zone">
+        <div class="manifesto-sticky">
+          <canvas id="manifesto-wireframe" aria-hidden="true"></canvas>
+          <div class="container manifesto-inner">
+            <div class="arch-tag"><span class="pulse-dot"></span><span>[ 01 · The Trap-First Method ]</span></div>
+            <p class="manifesto-copy" id="manifesto-copy">
+              Most students read solutions and mistake familiarity for mastery. We strip away passive memorization. Every card exposes a real IChO trap first — so you build the chemistry, confront the misconception, and never fall twice.
+            </p>
+            <div class="manifesto-rail">
+              <span class="mono" style="font-size:0.72rem; color:var(--muted);">SCRUB PROGRESS</span>
+              <div class="manifesto-bar"><div class="manifesto-bar-fill" id="manifesto-bar-fill"></div></div>
+              <span class="mono" style="font-size:0.72rem; color:var(--terra-deep);" id="manifesto-pct">00%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="odometer-grid" id="odometer-grid">
+        <div class="odo-cell"><div class="odo-val" data-odo="290" data-suffix="+"></div><span class="odo-label">Trap-First Cards</span></div>
+        <div class="odo-cell"><div class="odo-val" data-odo="58" data-suffix=""></div><span class="odo-label">IChO Subunits</span></div>
+        <div class="odo-cell"><div class="odo-val" data-odo="10" data-suffix=""></div><span class="odo-label">Interactive Builders</span></div>
+        <div class="odo-cell"><div class="odo-val" data-odo="15" data-suffix=""></div><span class="odo-label">Day Olympiad Sprint</span></div>
+      </div>
+    </section>
+
+    <!-- 3D POTENTIAL ENERGY SURFACE (PES) -->
+    <section class="pes-section band-cinema" id="pes">
+      <div class="container">
+        <div class="pes-head">
+          <div>
+            <div class="arch-tag" style="margin-bottom:0.65rem;"><span class="pulse-dot"></span><span>[ 02 · Reaction Coordinate Topography ]</span></div>
+            <h2 class="section-title">Potential Energy<br /><span class="serif-it" style="color:var(--terra);">Surface</span> Telemetry.</h2>
+          </div>
+          <div class="seg-group">
+            <button class="seg-btn active" id="pes-uncat">Uncatalyzed</button>
+            <button class="seg-btn" id="pes-cat">Catalyzed Pathway</button>
+          </div>
+        </div>
+
+        <div class="pes-stage" id="pes-stage" data-cursor="ORBIT 3D">
+          <canvas id="pes-canvas"></canvas>
+          <div class="pes-hud-top">
+            <div class="hud-chip"><span>E_a <strong class="val-terra" id="pes-ea">142.4 kJ/mol</strong></span><span>·</span><span>ELEV <strong id="pes-elev">1240 kJ</strong></span></div>
+            <div class="hud-chip"><span>BEARING <strong class="val-sage" id="pes-bearing">180.0°</strong></span><span>·</span><span>ΔH <strong>−48.2 kJ/mol</strong></span></div>
+          </div>
+          <div class="pes-hud-bottom">
+            <span>DRAG TO ORBIT &amp; PITCH 3D TERRAIN</span>
+            <span>SADDLE POINT: TRANSITION STATE [‡]</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PINNED 01 / 05 CURRICULUM + 5 LIVE SIMULATIONS -->
+    <section class="units-section band-editorial" id="units">
+      <div class="container">
+        <div class="units-top">
+          <div>
+            <div class="arch-tag" style="margin-bottom:0.6rem;"><span class="pulse-dot"></span><span>[ 03 · Foundation Curriculum &amp; Virtual Labs ]</span></div>
+            <h2 class="section-title">Five live <span class="serif-it" style="color:var(--terra-deep);">interactive</span> units.</h2>
+          </div>
+          <div class="unit-big-index"><span id="unit-num">01</span> / 05</div>
+        </div>
+
+        <div class="units-split">
+          <div class="units-list" id="units-list">
+            <article class="unit-item active" data-unit="0">
+              <div class="unit-meta"><span class="unit-idx">01 / 05</span><span>15 SUBUNITS · ATOM &amp; QUANTUM</span></div>
+              <h3>The Atom &amp; Quantum</h3>
+              <p>Scan radial and angular nodes, interpret photoelectron spectra, and master why 4s electrons ionize before 3d in transition metals.</p>
+              <div class="unit-pills">
+                <span class="u-pill">Radial Nodes</span><span class="u-pill">Aufbau Traps</span>
+                <button class="u-pill-link" onclick="event.stopPropagation(); openUnitInTrainer('01')">Practice Unit 01 →</button>
+              </div>
+            </article>
+            <article class="unit-item" data-unit="1">
+              <div class="unit-meta"><span class="unit-idx">02 / 05</span><span>9 SUBUNITS · BONDING &amp; VSEPR</span></div>
+              <h3>Bonding &amp; VSEPR</h3>
+              <p>Watch lone-pair electron clouds dynamically compress bond angles in real time across tetrahedral, seesaw, and square-planar geometries.</p>
+              <div class="unit-pills">
+                <span class="u-pill">VSEPR</span><span class="u-pill">MO Theory</span>
+                <button class="u-pill-link" onclick="event.stopPropagation(); openUnitInTrainer('02')">Practice Unit 02 →</button>
+              </div>
+            </article>
+            <article class="unit-item" data-unit="2">
+              <div class="unit-meta"><span class="unit-idx">03 / 05</span><span>6 SUBUNITS · CALCULATIONS</span></div>
+              <h3>Calculations &amp; Kinetics</h3>
+              <p>Connect gas-phase molecular collisions, Maxwell-Boltzmann speed distributions, and multi-step back-titration stoichiometry.</p>
+              <div class="unit-pills">
+                <span class="u-pill">Maxwell-Boltzmann</span><span class="u-pill">Stoichiometry</span>
+                <button class="u-pill-link" onclick="event.stopPropagation(); openUnitInTrainer('03')">Practice Unit 03 →</button>
+              </div>
+            </article>
+            <article class="unit-item" data-unit="3">
+              <div class="unit-meta"><span class="unit-idx">04 / 05</span><span>12 SUBUNITS · PERIODICITY</span></div>
+              <h3>Periodicity &amp; Trends</h3>
+              <p>Explore the periodic landscape—spotting the Be/B and N/O ionization energy anomalies, atomic radius contractions, and electronegativity peaks.</p>
+              <div class="unit-pills">
+                <span class="u-pill">IE₁ Sawtooth</span><span class="u-pill">Z_eff</span>
+                <button class="u-pill-link" onclick="event.stopPropagation(); openUnitInTrainer('04')">Practice Unit 04 →</button>
+              </div>
+            </article>
+            <article class="unit-item" data-unit="4">
+              <div class="unit-meta"><span class="unit-idx">05 / 05</span><span>16 SUBUNITS · COORDINATION</span></div>
+              <h3>Coordination &amp; Inorganic</h3>
+              <p>Slide ligand field strength Δₒ from weak-field I⁻ to strong-field CN⁻ to flip d⁶ complexes from High Spin to Low Spin and shift absorbed color.</p>
+              <div class="unit-pills">
+                <span class="u-pill">CFT Δₒ</span><span class="u-pill">High/Low Spin</span>
+                <button class="u-pill-link" onclick="event.stopPropagation(); openUnitInTrainer('05')">Practice Unit 05 →</button>
+              </div>
+            </article>
+          </div>
+
+          <div class="unit-lab-sticky" data-cursor="INSPECT LAB">
+            <div class="lab-viewport" id="lab-viewport"><canvas id="unit-lab-canvas"></canvas></div>
+            <div class="lab-controls" id="lab-controls"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRUE 3D CYLINDRICAL 360° / GRID BUILDERS -->
+    <section class="builders-section band-cinema" id="builders">
+      <div class="container">
+        <div class="builders-head">
+          <div>
+            <div class="arch-tag" style="margin-bottom:0.6rem;"><span class="pulse-dot"></span><span>[ 04 · 10 Hands-On Answer Builders ]</span></div>
+            <h2 class="section-title">Build. <span class="serif-it" style="color:var(--terra);">Never</span> guess.</h2>
+          </div>
+          <div class="builders-toolbar">
+            <div class="seg-group" id="builder-filters">
+              <button class="seg-btn active" data-cat="all">All 10</button>
+              <button class="seg-btn" data-cat="visual">Visual &amp; 3D</button>
+              <button class="seg-btn" data-cat="quant">Quantitative</button>
+              <button class="seg-btn" data-cat="logic">Logic</button>
+            </div>
+            <div class="seg-group" id="builder-views">
+              <button class="seg-btn active" data-view="orbit">360°</button>
+              <button class="seg-btn" data-view="grid">Grid</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="orbit-stage" id="orbit-stage" data-cursor="DRAG 360°">
+          <div class="orbit-ring" id="orbit-ring"></div>
+        </div>
+        <div class="orbit-nav" id="orbit-nav">
+          <button class="btn-ghost" id="orbit-prev">← Spin</button>
+          <span class="mono" style="font-size:0.72rem; color:var(--muted);">DRAG TO COAST 360° · CLICK ANY CARD TO LAUNCH SANDBOX</span>
+          <button class="btn-ghost" id="orbit-next">Spin →</button>
+        </div>
+        <div class="builders-grid hidden" id="builders-grid"></div>
+      </div>
+    </section>
+
+    <!-- LIVE ON-PAGE TRAP-FIRST REACTOR + 4-STAGE LASER TIMELINE -->
+    <section class="reactor-section band-editorial" id="reactor">
+      <div class="container">
+        <div class="arch-tag" style="margin-bottom:0.6rem;"><span class="pulse-dot"></span><span>[ 05 · From First Spark to Final Mastery ]</span></div>
+        <h2 class="section-title">Trigger the trap <span class="serif-it" style="color:var(--terra-deep);">right now.</span></h2>
+
+        <div class="reactor-split">
+          <div class="laser-timeline" id="laser-timeline">
+            <div class="laser-spine-bg"></div>
+            <div class="laser-spine-fill" id="laser-spine-fill"></div>
+            <div class="t-step lit"><div class="t-node"></div><span class="mono" style="font-size:0.72rem; color:var(--terra-deep);">01</span><h3>Attempt Blind</h3><p>Build the answer cold—before reading a single hint or formula sheet.</p></div>
+            <div class="t-step"><div class="t-node"></div><span class="mono" style="font-size:0.72rem; color:var(--terra-deep);">02</span><h3>Trigger the Trap</h3><p>If your build matches a classic IChO misconception, the card catches it immediately.</p></div>
+            <div class="t-step"><div class="t-node"></div><span class="mono" style="font-size:0.72rem; color:var(--terra-deep);">03</span><h3>Dissect the Why</h3><p>Read the targeted diagnostic explaining the exact chemical flaw—not just "incorrect".</p></div>
+            <div class="t-step"><div class="t-node"></div><span class="mono" style="font-size:0.72rem; color:var(--terra-deep);">04</span><h3>Lock Mastery</h3><p>Every tripped card enters your Mistake Log until you solve it clean on the first try.</p></div>
+          </div>
+
+          <div class="reactor-card" id="reactor-card" data-cursor="TRY TRAP">
+            <canvas id="reactor-burst-canvas" aria-hidden="true"></canvas>
+            <div class="reactor-tabs" id="reactor-tabs">
+              <button class="r-tab active" data-trap="0">⁴⁰₂₀Ca²⁺ Count</button>
+              <button class="r-tab" data-trap="1">Fe²⁺ 4s vs 3d</button>
+              <button class="r-tab" data-trap="2">BF₃ + F⁻ Shape</button>
+            </div>
+            <p class="reactor-q" id="reactor-q"></p>
+            <div class="reactor-options" id="reactor-options"></div>
+            <div class="reactor-diag" id="reactor-diag"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VELOCITY-REACTIVE MARQUEE -->
+    <section class="marquee-section band-cinema" id="traps">
+      <div class="container">
+        <div class="arch-tag" style="margin-bottom:0.6rem;"><span class="pulse-dot"></span><span>[ 06 · 14 Iconic IChO Misconceptions ]</span></div>
+        <h2 class="section-title">Scroll faster. <span class="serif-it" style="color:var(--terra);">Outrun</span> the traps.</h2>
+      </div>
+      <div class="marquee-stage" id="marquee-stage">
+        <div class="marquee-row" id="m-row-1"></div>
+        <div class="marquee-row" id="m-row-2"></div>
+      </div>
+    </section>
+
+    <!-- MONUMENTAL KINETIC FOOTER -->
+    <footer class="footer-cinema band-cinema">
+      <canvas id="footer-stars" aria-hidden="true"></canvas>
+      <div class="container footer-inner">
+        <div class="mega-kinetic" id="mega-kinetic" aria-label="LET'S CRUSH THE IChO">
+          <span class="mega-line">LET'S</span>
+          <span class="mega-line">CRUSH</span>
+          <span class="mega-line">THE IChO</span>
+        </div>
+        <div class="footer-grid">
+          <div class="footer-col">
+            <strong>IChO TRAP-FIRST TRAINER</strong>
+            <span>3-Stage Trap-First Cards · Lessons · Timed Tests</span>
+            <span>Auto-loads ./data/icho-cards.json on GitHub Pages</span>
+          </div>
+          <div class="footer-col">
+            <strong>STUDY WORKSPACE</strong>
+            <button onclick="appSwitchView('cards')">Open Card Trainer →</button>
+            <button onclick="appSwitchView('lessons')">Open Units 01–05 Lessons →</button>
+            <button onclick="appSwitchView('tests')">Open Timed Tests &amp; Sprint →</button>
+          </div>
+          <div class="footer-col">
+            <strong>LAUNCH SANDBOX</strong>
+            <button data-open-modal="orbital">Orbital Box Filler →</button>
+            <button data-open-modal="calc">Calculation Step Builder →</button>
+            <button data-open-modal="vsepr">VSEPR Structure Picker →</button>
+            <button data-open-modal="chain">Reason Chain Assembler →</button>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ========================================================================
+       VIEW 2: FULL 3-STAGE TRAP-FIRST CARD TRAINER & DECK
+       ======================================================================== -->
+  <section id="view-cards" class="app-shell hidden">
+    <div class="container" style="max-width: 960px;">
+      <div class="app-header-row">
+        <div>
+          <div class="arch-tag" style="margin-bottom:0.45rem;"><span class="pulse-dot"></span><span>[ 3-Stage Trap-First Trainer ]</span></div>
+          <h2 class="section-title" style="font-size:clamp(1.7rem, 3.6vw, 2.6rem);">Active Study Deck</h2>
+        </div>
+        <div style="display:flex; gap:0.6rem; flex-wrap:wrap; align-items:center;">
+          <input id="card-search" type="search" placeholder="Search cards or traps..." style="padding:0.48rem 0.85rem; border-radius:999px; border:1px solid var(--line-strong); background:var(--surface); color:var(--ink); font-size:0.8rem; width:210px;" />
+          <label class="filter-pill" style="display:inline-flex; align-items:center; gap:0.4rem; cursor:pointer;">
+            <input type="checkbox" id="hide-extras-chk" style="accent-color:var(--terra);" />
+            <span>Hide Extras</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="pill-bar" id="trainer-unit-pills"></div>
+
+      <div id="trainer-card-root"></div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:1.25rem; flex-wrap:wrap; gap:0.75rem;">
+        <button class="study-btn" id="card-prev-btn">← Previous Card</button>
+        <span class="mono" style="font-size:0.78rem; color:var(--muted);" id="card-pos-label">0 / 0</span>
+        <button class="study-btn" id="card-next-btn">Next Card →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       VIEW 3: STRUCTURED LESSONS BROWSER (UNITS 01–05 + CORE CONCEPTS)
+       ======================================================================== -->
+  <section id="view-lessons" class="app-shell hidden">
+    <div class="container">
+      <div class="app-header-row">
+        <div>
+          <div class="arch-tag" style="margin-bottom:0.45rem;"><span class="pulse-dot"></span><span>[ IChO Theoretical Syllabus ]</span></div>
+          <h2 class="section-title" style="font-size:clamp(1.7rem, 3.6vw, 2.6rem);">Lessons &amp; Trap Summaries</h2>
+        </div>
+        <button class="study-btn primary" onclick="appSwitchView('cards')">Jump to Trainer Cards →</button>
+      </div>
+
+      <div class="lessons-layout">
+        <aside class="lesson-sidebar" id="lesson-sidebar"></aside>
+        <article class="study-card study-card-pad" id="lesson-content"></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       VIEW 4: TIMED TESTS, MISTAKE LOG & 15-DAY SPRINT PLANNER
+       ======================================================================== -->
+  <section id="view-tests" class="app-shell hidden">
+    <div class="container">
+      <div class="app-header-row">
+        <div>
+          <div class="arch-tag" style="margin-bottom:0.45rem;"><span class="pulse-dot"></span><span>[ Assessment &amp; Readiness ]</span></div>
+          <h2 class="section-title" style="font-size:clamp(1.7rem, 3.6vw, 2.6rem);">Practice Tests, Mistake Log &amp; Sprint</h2>
+        </div>
+        <div class="seg-group" id="test-subtabs">
+          <button class="seg-btn active" data-tsub="quiz">Timed Test</button>
+          <button class="seg-btn" data-tsub="mistakes">Mistake Log</button>
+          <button class="seg-btn" data-tsub="sprint">15-Day Sprint</button>
+        </div>
+      </div>
+
+      <div class="stats-grid-4" id="readiness-stats"></div>
+
+      <!-- Sub-panel A: Timed Practice Test -->
+      <div id="test-panel-quiz"></div>
+
+      <!-- Sub-panel B: Mistake Log -->
+      <div id="test-panel-mistakes" class="hidden"></div>
+
+      <!-- Sub-panel C: 15-Day Sprint -->
+      <div id="test-panel-sprint" class="hidden"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       MODALS: INTERACTIVE BUILDER SANDBOX & JSON IMPORT / EXPORT
+       ======================================================================== -->
+  <div class="modal-backdrop" id="sandbox-modal" role="dialog" aria-modal="true">
+    <div class="modal-panel">
+      <div class="modal-top">
+        <span class="arch-tag"><span class="pulse-dot"></span><span>[ Interactive Builder Sandbox ]</span></span>
+        <button class="ctrl-pill" id="modal-close">ESC ✕</button>
+      </div>
+      <div class="modal-tabs" id="modal-tabs">
+        <button class="m-tab active" data-mtab="orbital">Orbital</button>
+        <button class="m-tab" data-mtab="calc">Calculation</button>
+        <button class="m-tab" data-mtab="vsepr">VSEPR</button>
+        <button class="m-tab" data-mtab="chain">Reason Chain</button>
+      </div>
+      <div id="modal-body"></div>
+      <div class="modal-msg" id="modal-msg"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="io-modal" role="dialog" aria-modal="true">
+    <div class="modal-panel">
+      <div class="modal-top">
+        <span class="arch-tag"><span class="pulse-dot"></span><span>[ Deck JSON Import / Export ]</span></span>
+        <button class="ctrl-pill" id="io-close">ESC ✕</button>
+      </div>
+      <p style="font-size:0.84rem; color:var(--obs-muted); margin-bottom:1rem;">
+        Paste your <code>data/icho-cards.json</code> array (up to 290+ cards) or upload a <code>.json</code> file. When hosted on GitHub Pages alongside <code>./data/icho-cards.json</code>, this site automatically loads your full deck on startup.
+      </p>
+      <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:1rem;">
+        <button class="study-btn primary" id="io-download">Download Backup .json</button>
+        <button class="study-btn" id="io-copy">Copy JSON</button>
+        <label class="study-btn" style="cursor:pointer;">
+          Upload .json File
+          <input type="file" id="io-file" accept=".json,application/json" style="display:none;" />
+        </label>
+      </div>
+      <textarea id="io-textarea" class="scratch-box" style="font-family:var(--font-mono); font-size:0.75rem; min-height:150px;" placeholder='Paste JSON array [ { "id": "...", "unit": "01", ... } ] here...'></textarea>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:0.85rem; flex-wrap:wrap; gap:0.6rem;">
+        <label style="font-size:0.78rem; color:var(--obs-muted); display:inline-flex; align-items:center; gap:0.4rem;">
+          <input type="checkbox" id="io-replace" /> Replace existing deck
+        </label>
+        <button class="study-btn primary" id="io-import-btn">Import &amp; Merge Cards</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-wrap" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ======================================================================
+         0. UTILITIES, TOASTS, KATEX & SFX
+         ====================================================================== */
+      const root = document.documentElement;
+      const STORAGE_KEY = 'icho_trap_first_unified_v2';
+      let motionEnabled = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let sfxEnabled = false;
+      let audioCtx = null;
+      let currentView = 'home';
+
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function toast(msg) {
+        const wrap = document.getElementById('toast-wrap');
+        const el = document.createElement('div');
+        el.className = 'toast-item';
+        el.textContent = msg;
+        wrap.appendChild(el);
+        setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.25s'; setTimeout(() => el.remove(), 260); }, 2600);
+      }
+
+      function renderMath(el) {
+        if (typeof window.renderMathInElement === 'function' && el) {
+          try {
+            window.renderMathInElement(el, {
+              delimiters: [
+                { left: '$$', right: '$$', display: true },
+                { left: '$', right: '$', display: false },
+                { left: '\\[', right: '\\]', display: true },
+                { left: '\\(', right: '\\)', display: false }
+              ],
+              throwOnError: false
+            });
+          } catch (e) {}
+        }
+      }
+
+      function playSfx(type) {
+        if (!sfxEnabled) return;
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          if (type === 'tick') {
+            osc.type = 'sine'; osc.frequency.setValueAtTime(760, now);
+            gain.gain.setValueAtTime(0.03, now); gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.045);
+            osc.start(now); osc.stop(now + 0.05);
+          } else if (type === 'photon') {
+            osc.type = 'triangle'; osc.frequency.setValueAtTime(520, now); osc.frequency.exponentialRampToValueAtTime(1180, now + 0.16);
+            gain.gain.setValueAtTime(0.05, now); gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+            osc.start(now); osc.stop(now + 0.23);
+          } else if (type === 'trap') {
+            osc.type = 'sawtooth'; osc.frequency.setValueAtTime(175, now); osc.frequency.linearRampToValueAtTime(115, now + 0.18);
+            gain.gain.setValueAtTime(0.045, now); gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.2);
+            osc.start(now); osc.stop(now + 0.22);
+          } else if (type === 'mastery') {
+            [523.25, 659.25, 783.99].forEach((freq, i) => {
+              const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+              o.type = 'sine'; o.frequency.setValueAtTime(freq, now + i * 0.05);
+              g.gain.setValueAtTime(0.04, now + i * 0.05); g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.05 + 0.4);
+              o.connect(g); g.connect(audioCtx.destination);
+              o.start(now + i * 0.05); o.stop(now + i * 0.05 + 0.42);
+            });
+          }
+        } catch (e) {}
+      }
+
+      // Top Controls
+      const motionBtn = document.getElementById('motion-toggle');
+      const motionLbl = document.getElementById('motion-lbl');
+      function syncMotion() {
+        root.classList.toggle('reduced-motion', !motionEnabled);
+        motionBtn.setAttribute('aria-pressed', String(motionEnabled));
+        motionLbl.textContent = motionEnabled ? 'Motion ON' : 'Motion OFF';
+      }
+      syncMotion();
+      motionBtn.addEventListener('click', () => { motionEnabled = !motionEnabled; syncMotion(); playSfx('tick'); });
+
+      const sfxBtn = document.getElementById('sfx-toggle');
+      const sfxLbl = document.getElementById('sfx-lbl');
+      sfxBtn.addEventListener('click', () => {
+        sfxEnabled = !sfxEnabled;
+        sfxBtn.setAttribute('aria-pressed', String(sfxEnabled));
+        sfxLbl.textContent = sfxEnabled ? 'ON' : 'OFF';
+        if (sfxEnabled) playSfx('tick');
+      });
+
+      const themeBtn = document.getElementById('theme-toggle');
+      const themeLbl = document.getElementById('theme-lbl');
+      themeBtn.addEventListener('click', () => {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        themeLbl.textContent = next === 'dark' ? 'Obsidian' : 'Editorial';
+        playSfx('tick');
+      });
+
+      /* ======================================================================
+         1. VIEW ROUTING (3D HOME / CARDS / LESSONS / TESTS)
+         ====================================================================== */
+      function appSwitchView(viewName) {
+        currentView = viewName;
+        ['home', 'cards', 'lessons', 'tests'].forEach(v => {
+          document.getElementById('view-' + v).classList.toggle('hidden', v !== viewName);
+        });
+        document.querySelectorAll('[data-view-btn]').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.viewBtn === viewName);
+        });
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        if (viewName === 'cards') renderTrainer();
+        if (viewName === 'lessons') renderLessons();
+        if (viewName === 'tests') renderTestsHub();
+        playSfx('tick');
+      }
+      window.appSwitchView = appSwitchView;
+
+      window.openUnitInTrainer = function (unitCode) {
+        studyState.unitFilter = unitCode;
+        studyState.cardIdx = 0;
+        appSwitchView('cards');
+      };
+
+      /* ======================================================================
+         2. SEEDED IChO CARDS, LESSONS & TIMED TEST BANK (+ AUTO-LOAD JSON)
+         ====================================================================== */
+      const SEED_CARDS = [
+        {
+          id: 'u01-111-nuclide',
+          unit: '01',
+          moduleCode: '1.1.1',
+          title: 'Nuclide Bookkeeping: The Contradictory Line',
+          prompt: 'A table lists $\\ce{^{56}_{26}Fe^{2+}}$, $\\ce{^{56}_{27}Fe}$, and $\\ce{^{14}_{7}N^{3-}}$. Identify the contradictory entry and give $(N, e^-)$ for the two valid ions.',
+          prerequisitesHint: 'Atomic number $Z$ uniquely locks the element symbol. $N = A - Z$ and $e^- = Z - q$.',
+          markScheme: [
+            '$\\ce{^{56}_{27}Fe}$ is impossible: $Z=27$ is Cobalt ($\\ce{Co}$), while $\\ce{Fe}$ strictly requires $Z=26$.',
+            '$\\ce{^{56}_{26}Fe^{2+}}$: $N = 56 - 26 = 30$, $e^- = 26 - 2 = 24$.',
+            '$\\ce{^{14}_{7}N^{3-}}$: $N = 14 - 7 = 7$, $e^- = 7 - (-3) = 10$.'
+          ],
+          workedSolution: 'Chemical ionisation never changes the nucleus ($Z$ or $N$). Only electrons change via $e^- = Z - q$.',
+          trapWhy: 'Students frequently subtract the ionic charge from neutrons or protons instead of electrons, or assume mass number $A=56$ fixes the element.',
+          tldr: 'Element symbol locks $Z$; charge changes only $e^-$ ($e^- = Z - q$).',
+          lessonCore: 'Nuclide notation $\\ce{^{A}_{Z}X^{q}}$ encodes proton count $Z$ (identity), nucleon count $A = Z + N$, and charge $q = Z - e^-$.',
+          keyEquations: '$$A = Z + N \\qquad e^- = Z - q$$',
+          connections: ['01', '03'],
+          isBeyondSyllabus: false
+        },
+        {
+          id: 'u01-125-fe2-ion',
+          unit: '01',
+          moduleCode: '1.2.5',
+          title: 'Transition Metal Ionization: 4s vs 3d',
+          prompt: 'Ground-state neutral iron is $[\\text{Ar}]\\,3d^6 4s^2$. Write the ground-state electron configuration of $\\ce{Fe^{2+}}$ and $\\ce{Fe^{3+}}$, and state the number of unpaired electrons in each.',
+          prerequisitesHint: 'Compare orbital energies once $3d$ is occupied: which shell has the larger principal quantum number $n$?',
+          markScheme: [
+            '$\\ce{Fe^{2+}}$: $[\\text{Ar}]\\,3d^6$ (4 unpaired electrons).',
+            '$\\ce{Fe^{3+}}$: $[\\text{Ar}]\\,3d^5$ (5 unpaired electrons).',
+            'Both $4s$ electrons are removed before any $3d$ electron.'
+          ],
+          workedSolution: 'Although $4s$ fills before $3d$ in neutral $\\ce{K}$ and $\\ce{Ca}$, in $d$-block atoms and cations $3d$ lies lower in energy than $4s$. Ionization therefore removes $4s$ first: $\\ce{Fe^{2+}} = [\\text{Ar}]\\,3d^6$.',
+          trapWhy: 'Blindly reversing the Aufbau filling order and removing two $3d$ electrons to write $[\\text{Ar}]\\,3d^4 4s^2$.',
+          tldr: 'For all transition-metal cations, outer $ns$ electrons ionize before $(n-1)d$ electrons.',
+          lessonCore: 'Orbital energy ordering depends on nuclear charge $Z$ and shielding. Once $3d$ is populated, $3d$ contracts closer to the nucleus and sits below $4s$.',
+          keyEquations: '$$\\ce{Fe}([\\text{Ar}]3d^6 4s^2) \\xrightarrow{-2e^-} \\ce{Fe^{2+}}([\\text{Ar}]3d^6)$$',
+          connections: ['01', '05'],
+          isBeyondSyllabus: false
+        },
+        {
+          id: 'u02-212-sf4-xef4',
+          unit: '02',
+          moduleCode: '2.1.2',
+          title: 'Seesaw vs. Square Planar Polarity',
+          prompt: 'Compare the molecular shapes and net dipole moments ($\\mu$) of $\\ce{SF4}$ and $\\ce{XeF4}$. Why is $\\ce{XeF4}$ nonpolar despite having two lone pairs?',
+          prerequisitesHint: 'Find the steric number first, then place lone pairs to minimize $90^\\circ$ lone-pair repulsions.',
+          markScheme: [
+            '$\\ce{SF4}$: SN = 5 (4 bp + 1 lp). Lone pair sits equatorial $\\rightarrow$ seesaw ($C_{2v}$), polar ($\\mu \\neq 0$).',
+            '$\\ce{XeF4}$: SN = 6 (4 bp + 2 lp). Lone pairs sit trans ($180^\\circ$ apart) $\\rightarrow$ square planar ($D_{4h}$), nonpolar ($\\mu = 0$).'
+          ],
+          workedSolution: 'In $\\ce{SF4}$, equatorial placement gives only two $90^\\circ$ lp–bp repulsions (vs three for axial). In $\\ce{XeF4}$, trans lone pairs cancel each other and leave four symmetric planar $\\ce{Xe-F}$ dipoles.',
+          trapWhy: 'Assuming "any lone pair on the central atom makes a molecule polar", or placing the lone pair in $\\ce{SF4}$ axially.',
+          tldr: 'Lone pairs only create polarity if they break vector symmetry; trans lone pairs in $AX_4E_2$ cancel cleanly.',
+          lessonCore: 'VSEPR repulsion is dominated by $90^\\circ$ interactions: $\\text{lp–lp} > \\text{lp–bp} > \\text{bp–bp}$.',
+          keyEquations: '$$\\vec{\\mu}_{\\text{net}} = \\sum_i \\vec{\\mu}_i$$',
+          connections: ['02', '05'],
+          isBeyondSyllabus: false
+        },
+        {
+          id: 'u03-311-back-titration',
+          unit: '03',
+          moduleCode: '3.1.1',
+          title: 'Back-Titration Stoichiometry Sign Trap',
+          prompt: 'A $0.500\\text{ g}$ sample of impure $\\ce{CaCO3}$ ($M = 100.09\\text{ g mol}^{-1}$) is dissolved in $25.00\\text{ mL}$ of $0.500\\text{ M } \\ce{HCl}$. The excess acid requires $15.00\\text{ mL}$ of $0.250\\text{ M } \\ce{NaOH}$. Find the mass percent of $\\ce{CaCO3}$.',
+          prerequisitesHint: 'Compute $n(\\ce{HCl})_{\\text{total}} - n(\\ce{HCl})_{\\text{excess}} = n(\\ce{HCl})_{\\text{reacted}}$, then remember the $2:1$ ratio with $\\ce{CaCO3}$.',
+          markScheme: [
+            '$n(\\ce{HCl})_{\\text{total}} = 0.02500 \\times 0.500 = 12.50\\text{ mmol}$.',
+            '$n(\\ce{HCl})_{\\text{excess}} = n(\\ce{NaOH}) = 0.01500 \\times 0.250 = 3.75\\text{ mmol}$.',
+            '$n(\\ce{HCl})_{\\text{reacted}} = 12.50 - 3.75 = 8.75\\text{ mmol}$.',
+            '$n(\\ce{CaCO3}) = \\frac{1}{2}(8.75\\text{ mmol}) = 4.375\\text{ mmol} \\implies m = 0.4379\\text{ g} \\implies 87.6\\%$.'
+          ],
+          workedSolution: '$\\ce{CaCO3 + 2 HCl -> CaCl2 + H2O + CO2}$. Always subtract excess acid before applying the $1:2$ stoichiometric factor.',
+          trapWhy: 'Forgetting the factor of $1/2$ (yielding $>100\\%$ purity!) or using $n(\\ce{NaOH})$ directly as $n(\\ce{CaCO3})$.',
+          tldr: 'Back-titration = (Total − Excess) × stoichiometric ratio.',
+          lessonCore: 'Back-titrations are used when the analyte is insoluble or reacts slowly with a direct titrant.',
+          keyEquations: '$$n_{\\text{analyte}} = \\frac{1}{2}\\left(n_{\\text{acid,init}} - n_{\\text{base}}\\right)$$',
+          connections: ['03', '06'],
+          isBeyondSyllabus: false
+        },
+        {
+          id: 'u04-412-ie-anomalies',
+          unit: '04',
+          moduleCode: '4.1.2',
+          title: 'Period-2 Ionization Energy Sawtooth (Be/B & N/O)',
+          prompt: 'First ionization energy generally increases across Period 2, yet $IE_1(\\ce{B}) < IE_1(\\ce{Be})$ and $IE_1(\\ce{O}) < IE_1(\\ce{N})$. Explain the distinct physical cause of each dip.',
+          prerequisitesHint: 'Look at the subshell ($2s$ vs $2p$) for Be/B and spin-pairing inside $2p$ for N/O.',
+          markScheme: [
+            'Be $\\to$ B: Boron’s outermost electron enters the higher-energy, more shielded $2p$ subshell rather than penetrating $2s$.',
+            'N $\\to$ O: Oxygen’s 4th $2p$ electron must pair up in an already occupied $2p$ orbital, adding spin-pairing repulsion.'
+          ],
+          workedSolution: 'Two different quantum effects create the sawtooth: subshell penetration/shielding ($2s$ vs $2p$) causes the Group 2→13 dip, while inter-electronic pairing repulsion causes the Group 15→16 dip.',
+          trapWhy: 'Claiming "half-filled shells are magically stable" without citing spin-pairing repulsion in $\\ce{O}$ (or blaming $Z$).',
+          tldr: 'Be→B is $2s$ vs $2p$ shielding; N→O is $2p$ spin-pairing repulsion.',
+          lessonCore: 'Periodic trends are governed by effective nuclear charge $Z_{\\text{eff}}$, orbital penetration, and electron–electron repulsion.',
+          keyEquations: '$$Z_{\\text{eff}} = Z - \\sigma$$',
+          connections: ['04', '01'],
+          isBeyondSyllabus: false
+        },
+        {
+          id: 'u05-521-cft-spin',
+          unit: '05',
+          moduleCode: '5.2.1',
+          title: 'Octahedral d⁶ High-Spin vs. Low-Spin & Color',
+          prompt: 'Compare the magnetic behavior and relative absorbed wavelength $\\lambda_{\\text{abs}}$ of $[\\ce{Fe(H2O)6}]^{2+}$ (weak field) and $[\\ce{Fe(CN)6}]^{4-}$ (strong field).',
+          prerequisitesHint: 'Compare $\\Delta_o$ against the pairing energy $P$, and remember $E = hc/\\lambda$.',
+          markScheme: [
+            'Both contain $\\ce{Fe^{2+}}$ ($d^6$).',
+            '$[\\ce{Fe(H2O)6}]^{2+}$: $\\Delta_o < P \\implies t_{2g}^4 e_g^2$ (high spin, 4 unpaired $e^-$, paramagnetic).',
+            '$[\\ce{Fe(CN)6}]^{4-}$: $\\Delta_o > P \\implies t_{2g}^6 e_g^0$ (low spin, 0 unpaired $e^-$, diamagnetic).',
+            'Larger $\\Delta_o$ in $[\\ce{Fe(CN)6}]^{4-}$ absorbs a shorter wavelength $\\lambda_{\\text{abs}}$.'
+          ],
+          workedSolution: 'Strong-field $\\ce{CN-}$ is a $\\pi$-acceptor that enlarges $\\Delta_o$ above pairing energy $P$, forcing all 6 electrons into $t_{2g}$ and shifting absorption to shorter $\\lambda$ (higher energy).',
+          trapWhy: 'Thinking larger $\\Delta_o$ means longer absorbed wavelength, or forgetting that $\\ce{Fe^{2+}}$ is $d^6$ (not $d^4$).',
+          tldr: 'Larger $\\Delta_o \\implies$ Low Spin (when $\\Delta_o > P$) and shorter absorbed $\\lambda$.',
+          lessonCore: 'Crystal Field Theory splits $d$ orbitals in an octahedral field into lower $t_{2g}$ ($-0.4\\Delta_o$) and upper $e_g$ ($+0.6\\Delta_o$).',
+          keyEquations: '$$\\Delta_o = \\frac{hc}{\\lambda_{\\text{abs}}}$$',
+          connections: ['05', '01'],
+          isBeyondSyllabus: false
+        },
+        {
+          id: 'u06-621-latimer',
+          unit: '06',
+          moduleCode: '6.2.1',
+          title: 'Non-Additivity of Electrode Potentials (Latimer)',
+          prompt: 'Given $E^\\circ(\\ce{Fe^{3+}/Fe^{2+}}) = +0.77\\text{ V}$ and $E^\\circ(\\ce{Fe^{2+}/Fe}) = -0.44\\text{ V}$, calculate $E^\\circ(\\ce{Fe^{3+}/Fe})$.',
+          prerequisitesHint: '$E^\\circ$ is intensive; convert to extensive $\\Delta G^\\circ = -nFE^\\circ$ before adding.',
+          markScheme: [
+            '$\\Delta G^\\circ_3 = \\Delta G^\\circ_1 + \\Delta G^\\circ_2 \\implies 3E^\\circ_3 = 1(+0.77) + 2(-0.44) = -0.11\\text{ V}$.',
+            '$E^\\circ(\\ce{Fe^{3+}/Fe}) = -0.11 / 3 = -0.037\\text{ V}$.'
+          ],
+          workedSolution: 'Weight each half-reaction potential by its electron count $n$: $E^\\circ_{\\text{net}} = \\frac{n_1 E^\\circ_1 + n_2 E^\\circ_2}{n_1 + n_2} = -0.037\\text{ V}$.',
+          trapWhy: 'Directly adding $+0.77 + (-0.44) = +0.33\\text{ V}$ without weighting by electron stoichiometry.',
+          tldr: 'Never add $E^\\circ$ directly — always weight by $n$ through $\\Delta G^\\circ = -nFE^\\circ$.',
+          lessonCore: 'Free energy is extensive while electric potential is energy per unit charge.',
+          keyEquations: '$$\\Delta G^\\circ = -nFE^\\circ \\qquad E^\\circ_{\\text{net}} = \\frac{\\sum n_i E^\\circ_i}{\\sum n_i}$$',
+          connections: ['06', '05'],
+          isBeyondSyllabus: false
+        },
+        {
+          id: 'u12-122-edta',
+          unit: '12',
+          moduleCode: '12.2',
+          title: 'Conditional Formation Constants in EDTA Titrations',
+          prompt: 'Why must a complexometric titration of $\\ce{Ca^{2+}}$ with $\\ce{EDTA}$ be buffered at $\\text{pH } 10$ instead of $\\text{pH } 4$, even though $K_f(\\ce{CaY^{2-}}) = 5.0\\times 10^{10}$?',
+          prerequisitesHint: 'Compute $K_f\' = \\alpha_{\\ce{Y^{4-}}} K_f$ at both pH values.',
+          markScheme: [
+            'Only fully deprotonated $\\ce{Y^{4-}}$ binds strongly; $K_f\' = \\alpha_{\\ce{Y^{4-}}} K_f$.',
+            'At pH 4, $\\alpha_{\\ce{Y^{4-}}} \\approx 3.8\\times 10^{-9} \\implies K_f\' \\approx 190$ (too small for a sharp endpoint).',
+            'At pH 10, $\\alpha_{\\ce{Y^{4-}}} \\approx 0.35 \\implies K_f\' \\approx 1.8\\times 10^{10}$ (quantitative).'
+          ],
+          workedSolution: 'Protons compete with $\\ce{Ca^{2+}}$ for $\\ce{EDTA}$ donor sites. Raising pH to 10 increases $\\alpha_{\\ce{Y^{4-}}}$ enough for $K_f\' \\gg 10^6$.',
+          trapWhy: 'Assuming tabulated $K_f$ applies at all pH values without multiplying by $\\alpha_{\\ce{Y^{4-}}}$.',
+          tldr: 'Always check conditional $K_f\' = \\alpha_{\\ce{Y^{4-}}} K_f$ at the buffer pH.',
+          lessonCore: 'Polyprotic ligands experience strong pH competition quantified by the alpha fraction.',
+          keyEquations: '$$K_f\' = \\alpha_{\\ce{Y^{4-}}} K_f \\ge 10^6$$',
+          connections: ['06', '05'],
+          isBeyondSyllabus: true
+        }
+      ];
+
+      const LESSONS_DATA = [
+        {
+          unit: '01',
+          title: 'Unit 01 · The Atom & Quantum Mechanics',
+          subunits: '15 Subunits (1.1.1 – 1.3.4)',
+          summary: 'Master nuclide bookkeeping, mass spectrometry, Bohr/Rydberg transitions, quantum numbers $(n, l, m_l, m_s)$, radial vs. angular nodes, and transition-metal ionization.',
+          keyPoints: [
+            'Total nodes $= n - 1$; Angular nodes $= l$; Radial nodes $= n - l - 1$.',
+            'Ionization removes $4s$ before $3d$ for all first-row transition metals.',
+            'Isoelectronic species shrink as nuclear charge $Z$ increases.'
+          ],
+          formulas: '$$E_n = -13.6\\frac{Z^2}{n^2}\\text{ eV} \\qquad \\text{Nodes: } (n-l-1)\\text{ radial},\\; l\\text{ angular}$$',
+          classicTrap: 'Reversing the Aufbau arrow diagram when ionizing transition metals (writing $\\ce{Fe^{2+}} = [\\text{Ar}]3d^4 4s^2$ instead of $[\\text{Ar}]3d^6$).'
+        },
+        {
+          unit: '02',
+          title: 'Unit 02 · Chemical Bonding, VSEPR & MO Theory',
+          subunits: '9 Subunits (2.1.1 – 2.4.5)',
+          summary: 'Predict molecular geometries up to SN = 6, resonance bond orders, hybridization %s-character, and Period-2 diatomic MO diagrams with $s$–$p$ mixing.',
+          keyPoints: [
+            'In trigonal bipyramidal (SN = 5), lone pairs ALWAYS occupy equatorial sites first.',
+            'In Period-2 diatomics, $s$–$p$ mixing puts $\\pi_{2p}$ below $\\sigma_{2p}$ up to $\\ce{N2}$, flipping at $\\ce{O2}$.',
+            'Resonance is NOT an equilibrium — the nuclear framework is fixed.'
+          ],
+          formulas: '$$\\text{BO} = \\frac{n_b - n_a}{2} \\qquad \\mu_{\\text{spin}} = \\sqrt{n(n+2)}\\,\\mu_B$$',
+          classicTrap: 'Assuming lone pairs always cause polarity (forgetting square planar $\\ce{XeF4}$ and linear $\\ce{XeF2}$ have $\\mu = 0$).'
+        },
+        {
+          unit: '03',
+          title: 'Unit 03 · Chemical Calculations & Gas Kinetics',
+          subunits: '6 Subunits (3.1.1 – 3.2.3)',
+          summary: 'Conquer back-titrations, limiting reagent traps, real-gas deviations (van der Waals), and Maxwell-Boltzmann speed distributions.',
+          keyPoints: [
+            'Always track millimoles ($\\text{mmol} = \\text{mL} \\times \\text{M}$) in multi-step titrations.',
+            'Higher temperature flattens and shifts the Maxwell-Boltzmann peak to higher speed while keeping total area $= 1$.',
+            'Graham’s effusion scales as $1/\\sqrt{M}$ for molar mass $M$.'
+          ],
+          formulas: '$$v_{\\text{rms}} = \\sqrt{\\frac{3RT}{M}} \\qquad \\left(P + \\frac{an^2}{V^2}\\right)(V - nb) = nRT$$',
+          classicTrap: 'Forgetting stoichiometric ratios in back-titrations or thinking the total area under a Maxwell-Boltzmann curve increases with $T$.'
+        },
+        {
+          unit: '04',
+          title: 'Unit 04 · Periodicity & Main-Group Trends',
+          subunits: '12 Subunits (4.1.1 – 4.3.4)',
+          summary: 'Decode $Z_{\\text{eff}}$, ionization energy anomalies, electron affinity anomalies ($\\ce{F}$ vs $\\ce{Cl}$), diagonal relationships, and the inert-pair effect.',
+          keyPoints: [
+            '$IE_1(\\ce{B}) < IE_1(\\ce{Be})$ due to $2p$ vs $2s$ shielding; $IE_1(\\ce{O}) < IE_1(\\ce{N})$ due to $2p$ spin-pairing repulsion.',
+            'Chlorine has a more exothermic electron affinity than Fluorine due to compact $2p$ crowding in $\\ce{F}$.',
+            'Relativistic $6s$ contraction drives the inert-pair effect in $\\ce{Tl^+}$, $\\ce{Pb^{2+}}$, and $\\ce{Bi^{3+}}$.'
+          ],
+          formulas: '$$Z_{\\text{eff}} = Z - \\sigma \\qquad \\text{Acidic oxide} \\leftarrow \\text{Amphoteric} \\rightarrow \\text{Basic oxide}$$',
+          classicTrap: 'Assuming Fluorine has the highest electron affinity in the periodic table (it is Chlorine!).'
+        },
+        {
+          unit: '05',
+          title: 'Unit 05 · Coordination & Inorganic Chemistry',
+          subunits: '16 Subunits (5.1.1 – 5.4.4)',
+          summary: 'Apply Crystal Field Theory ($\\Delta_o$ vs $P$), spectrochemical series, CFSE, Jahn-Teller distortion, chelate effect, and octahedral stereoisomers (cis/trans, fac/mer, $\\Delta/\\Lambda$).',
+          keyPoints: [
+            'Spectrochemical series: $\\ce{I-} < \\ce{Br-} < \\ce{Cl-} < \\ce{F-} < \\ce{H2O} < \\ce{NH3} < \\ce{en} < \\ce{CN-} < \\ce{CO}$.',
+            'Strong Jahn-Teller elongation occurs in $d^9$ ($\\ce{Cu^{2+}}$), high-spin $d^4$, and low-spin $d^7$.',
+            'The chelate effect is primarily entropically driven ($\\Delta S^\\circ > 0$ from releasing monodentate ligands).'
+          ],
+          formulas: '$$\\text{CFSE} = (-0.4\\,n_{t_{2g}} + 0.6\\,n_{e_g})\\Delta_o + n_p P$$',
+          classicTrap: 'Confusing absorbed color with observed complementary color, or thinking larger $\\Delta_o$ means longer absorbed wavelength.'
+        }
+      ];
+
+      const QUIZ_BANK = [
+        {
+          unit: '01',
+          q: 'Which electron configuration is correct for ground-state Fe²⁺ (Z = 26)?',
+          opts: ['[Ar] 3d⁴ 4s²', '[Ar] 3d⁶', '[Ar] 3d⁵ 4s¹', '[Ar] 3d⁸'],
+          ans: 1,
+          why: 'In transition-metal cations, 4s electrons are always removed before 3d electrons.'
+        },
+        {
+          unit: '01',
+          q: 'How many radial nodes and angular nodes does a 4p orbital have?',
+          opts: ['2 radial, 1 angular', '3 radial, 1 angular', '1 radial, 2 angular', '3 radial, 0 angular'],
+          ans: 0,
+          why: 'For 4p (n=4, l=1): radial nodes = n − l − 1 = 2; angular nodes = l = 1.'
+        },
+        {
+          unit: '02',
+          q: 'Which molecule has lone pairs on the central atom yet a net dipole moment of ZERO?',
+          opts: ['SF₄', 'NH₃', 'XeF₄', 'SO₂'],
+          ans: 2,
+          why: 'XeF₄ has two trans lone pairs (square planar, D₄h), so all Xe–F dipoles cancel.'
+        },
+        {
+          unit: '02',
+          q: 'When O₂ is oxidized to O₂⁺, what happens to its bond order and bond length?',
+          opts: ['BO decreases 2.0→1.5, lengthens', 'BO increases 2.0→2.5, shortens', 'BO stays 2.0, unchanged', 'BO increases 2.0→3.0, shortens'],
+          ans: 1,
+          why: 'Ionizing O₂ removes an antibonding π*₂p electron, raising BO from 2.0 to 2.5 and shortening the bond.'
+        },
+        {
+          unit: '04',
+          q: 'Why is the first ionization energy of Oxygen lower than that of Nitrogen?',
+          opts: ['Oxygen has a smaller nuclear charge', 'Oxygen valence electron is in 3s', 'Spin-pairing repulsion in O’s doubly occupied 2p orbital', 'Nitrogen has a larger atomic radius'],
+          ans: 2,
+          why: 'The 4th 2p electron in Oxygen must pair up, increasing inter-electronic repulsion.'
+        },
+        {
+          unit: '05',
+          q: 'How many unpaired electrons are in low-spin octahedral [Fe(CN)₆]⁴⁻ (Fe²⁺, d⁶)?',
+          opts: ['0 (diamagnetic)', '2 (paramagnetic)', '4 (paramagnetic)', '6 (paramagnetic)'],
+          ans: 0,
+          why: 'Strong-field CN⁻ makes Δₒ > P, pairing all 6 d-electrons in the lower t₂g orbitals (t₂g⁶ eg⁰).'
+        },
+        {
+          unit: '06',
+          q: 'Given E°(Fe³⁺/Fe²⁺) = +0.77 V and E°(Fe²⁺/Fe) = −0.44 V, what is E°(Fe³⁺/Fe)?',
+          opts: ['+0.33 V', '−0.037 V', '+0.165 V', '−1.21 V'],
+          ans: 1,
+          why: 'Weight by electron count n: (1×0.77 + 2×(−0.44)) / 3 = −0.11 / 3 = −0.037 V.'
+        }
+      ];
+
+      const SPRINT_SCHEDULE = [
+        { days: 'Days 1–2', title: 'Units 01–02: Atom, Quantum & Bonding', units: ['01', '02'] },
+        { days: 'Days 3–4', title: 'Units 03–04: Calculations & Periodicity', units: ['03', '04'] },
+        { days: 'Days 5–7', title: 'Unit 05: Inorganic & Coordination (CFT)', units: ['05'] },
+        { days: 'Days 8–10', title: 'Unit 06: Physical, Thermo & Electrochem', units: ['06'] },
+        { days: 'Days 11–12', title: 'Unit 12 & Beyond-Syllabus Extras', units: ['12'] },
+        { days: 'Days 13–15', title: 'Mistake Log & Mixed Olympiad Synthesis', units: ['ALL'] }
+      ];
+
+      /* ======================================================================
+         3. STUDY STATE, PERSISTENCE & AUTO-LOAD ./data/icho-cards.json
+         ====================================================================== */
+      let studyState = {
+        cards: JSON.parse(JSON.stringify(SEED_CARDS)),
+        progress: {},
+        unitFilter: 'ALL',
+        search: '',
+        hideExtras: false,
+        cardIdx: 0,
+        activeLessonUnit: '01',
+        activeTestSubtab: 'quiz'
+      };
+
+      function loadStudyState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const p = JSON.parse(raw);
+            if (Array.isArray(p.cards) && p.cards.length) studyState.cards = p.cards;
+            if (p.progress && typeof p.progress === 'object') studyState.progress = p.progress;
+          }
+        } catch (e) {}
+      }
+
+      function saveStudyState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            cards: studyState.cards,
+            progress: studyState.progress
+          }));
+        } catch (e) {}
+      }
+
+      function normalizeCard(c, idx) {
+        return {
+          id: c.id || ('card-' + idx),
+          unit: String(c.unit || '01').padStart(2, '0'),
+          moduleCode: c.moduleCode || c.module || '',
+          title: c.title || 'Untitled IChO Card',
+          prompt: c.prompt || c.question || '',
+          prerequisitesHint: c.prerequisitesHint || c.hint || '',
+          markScheme: Array.isArray(c.markScheme) ? c.markScheme : (c.markScheme ? [String(c.markScheme)] : []),
+          workedSolution: c.workedSolution || '',
+          trapWhy: c.trapWhy || c.trapMisconception || '',
+          tldr: c.tldr || c.trapTldr || '',
+          lessonCore: c.lessonCore || (c.lesson && c.lesson.coreConcept) || '',
+          keyEquations: c.keyEquations || (c.lesson && c.lesson.keyFormulas) || '',
+          connections: Array.isArray(c.connections) ? c.connections : [],
+          isBeyondSyllabus: Boolean(c.isBeyondSyllabus || c.beyondSyllabus)
+        };
+      }
+
+      function getProg(id) {
+        if (!studyState.progress[id]) {
+          studyState.progress[id] = { stage: 1, scratch: '', conf: null, rating: null, hintOpen: false, lessonOpen: false };
+        }
+        return studyState.progress[id];
+      }
+
+      function updateNavCounts() {
+        document.getElementById('nav-cards-count').textContent = studyState.cards.length;
+        const mCount = studyState.cards.filter(c => {
+          const p = studyState.progress[c.id];
+          return p && (p.rating === 'trap' || p.rating === 'review');
+        }).length;
+        document.getElementById('nav-mistakes-count').textContent = mCount;
+      }
+
+      // Attempt auto-load of ./data/icho-cards.json when hosted on GitHub Pages
+      async function autoLoadRepoCards() {
+        try {
+          const res = await fetch('./data/icho-cards.json', { cache: 'no-store' });
+          if (!res.ok) return;
+          const parsed = await res.json();
+          const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.cards) ? parsed.cards : []);
+          if (arr.length > 0) {
+            const map = new Map(studyState.cards.map(c => [c.id, c]));
+            arr.forEach((raw, i) => {
+              const nc = normalizeCard(raw, i);
+              map.set(nc.id, nc);
+            });
+            studyState.cards = Array.from(map.values());
+            saveStudyState();
+            updateNavCounts();
+            document.getElementById('hero-deck-status').textContent = '[ Loaded ' + studyState.cards.length + ' Cards from ./data/icho-cards.json ]';
+            if (currentView === 'cards') renderTrainer();
+          }
+        } catch (e) {
+          // Silent fallback to seeded cards when running offline / in preview
+        }
+      }
+
+      /* ======================================================================
+         4. VIEW 2 RENDERER: 3-STAGE TRAP-FIRST CARD TRAINER
+         ====================================================================== */
+      function getFilteredCards() {
+        const q = studyState.search.trim().toLowerCase();
+        return studyState.cards.filter(c => {
+          if (studyState.hideExtras && c.isBeyondSyllabus) return false;
+          if (studyState.unitFilter === 'MISTAKES') {
+            const p = studyState.progress[c.id];
+            if (!p || (p.rating !== 'trap' && p.rating !== 'review')) return false;
+          } else if (studyState.unitFilter !== 'ALL' && c.unit !== studyState.unitFilter) {
+            return false;
+          }
+          if (q) {
+            const hay = (c.title + ' ' + c.prompt + ' ' + c.moduleCode + ' ' + c.trapWhy).toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+      }
+
+      function renderTrainer() {
+        updateNavCounts();
+        const units = ['ALL', '01', '02', '03', '04', '05', '06', '12', 'MISTAKES'];
+        const pillsEl = document.getElementById('trainer-unit-pills');
+        pillsEl.innerHTML = units.map(u => {
+          const label = u === 'ALL' ? 'All Units' : (u === 'MISTAKES' ? 'Mistake Log' : 'Unit ' + u);
+          return '<button class="filter-pill ' + (studyState.unitFilter === u ? 'active' : '') + '" data-uf="' + u + '">' + label + '</button>';
+        }).join('');
+        pillsEl.querySelectorAll('[data-uf]').forEach(b => b.addEventListener('click', () => {
+          studyState.unitFilter = b.dataset.uf;
+          studyState.cardIdx = 0;
+          renderTrainer();
+        }));
+
+        const list = getFilteredCards();
+        const rootEl = document.getElementById('trainer-card-root');
+        const posEl = document.getElementById('card-pos-label');
+
+        if (!list.length) {
+          posEl.textContent = '0 / 0';
+          rootEl.innerHTML =
+            '<div class="study-card study-card-pad" style="text-align:center;">' +
+              '<h3 style="margin-bottom:0.5rem;">No cards match this filter.</h3>' +
+              '<p style="color:var(--muted); font-size:0.88rem; margin-bottom:1rem;">Switch to All Units or import your full JSON deck.</p>' +
+              '<button class="study-btn primary" id="reset-filter-btn">Show All Cards</button>' +
+            '</div>';
+          document.getElementById('reset-filter-btn').addEventListener('click', () => {
+            studyState.unitFilter = 'ALL'; studyState.search = '';
+            document.getElementById('card-search').value = '';
+            renderTrainer();
+          });
+          return;
+        }
+
+        if (studyState.cardIdx >= list.length) studyState.cardIdx = 0;
+        if (studyState.cardIdx < 0) studyState.cardIdx = list.length - 1;
+        posEl.textContent = (studyState.cardIdx + 1) + ' / ' + list.length;
+
+        const card = list[studyState.cardIdx];
+        const p = getProg(card.id);
+
+        let html = '<article class="study-card"><div class="study-card-pad">';
+        html += '<div class="badge-row" style="justify-content:space-between;">' +
+          '<div style="display:flex; gap:0.45rem; flex-wrap:wrap;">' +
+            '<span class="tag-chip terra">Unit ' + esc(card.unit) + (card.moduleCode ? ' · ' + esc(card.moduleCode) : '') + '</span>' +
+            '<span class="tag-chip ' + (card.isBeyondSyllabus ? 'amber' : 'sage') + '">' + (card.isBeyondSyllabus ? 'Beyond-Syllabus Extra' : 'IChO Core') + '</span>' +
+            (p.rating ? '<span class="tag-chip">' + esc(p.rating.toUpperCase()) + '</span>' : '') +
+          '</div>' +
+          (p.stage > 1 ? '<button class="study-btn" style="padding:0.3rem 0.7rem; font-size:0.72rem;" id="c-reset">Reset Card</button>' : '') +
+        '</div>';
+
+        html += '<h3 style="font-family:var(--font-display); font-size:1.35rem; margin-bottom:0.7rem;">' + esc(card.title) + '</h3>';
+        html += '<div style="font-size:0.96rem; line-height:1.65; margin-bottom:1.1rem;">' + card.prompt + '</div>';
+
+        if (card.prerequisitesHint) {
+          html += '<div style="margin-bottom:1.1rem;">' +
+            '<button class="study-btn" style="padding:0.35rem 0.75rem; font-size:0.74rem;" id="c-hint-btn">' + (p.hintOpen ? '▾ Hide Prerequisite Hint' : '▸ Show Prerequisite Hint') + '</button>' +
+            (p.hintOpen ? '<div style="margin-top:0.6rem; padding:0.85rem 1rem; border-radius:10px; background:var(--amber-soft); border:1px solid var(--amber); font-size:0.85rem;">' + card.prerequisitesHint + '</div>' : '') +
+          '</div>';
+        }
+
+        if (p.stage === 1) {
+          html += '<div style="border-top:1px solid var(--line); padding-top:1rem;">' +
+            '<label class="mono" style="display:block; font-size:0.72rem; color:var(--muted); margin-bottom:0.45rem;">STAGE 1 · SCRATCHPAD / YOUR ATTEMPT (TRAP HIDDEN UNTIL REVEAL)</label>' +
+            '<textarea id="c-scratch" class="scratch-box" placeholder="Write your numeric answer, balanced equation, or reasoning cold...">' + esc(p.scratch) + '</textarea>' +
+            '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-top:0.85rem;">' +
+              '<div style="display:flex; gap:0.45rem; align-items:center;">' +
+                '<span class="mono" style="font-size:0.72rem; color:var(--muted);">CONFIDENCE:</span>' +
+                '<button class="study-btn ' + (p.conf === 'Confident' ? 'primary' : '') + '" id="c-conf-1">Confident</button>' +
+                '<button class="study-btn ' + (p.conf === 'Guessing' ? 'primary' : '') + '" id="c-conf-2">Guessing</button>' +
+              '</div>' +
+              '<button class="study-btn primary" id="c-reveal">Submit &amp; Reveal Trap →</button>' +
+            '</div>' +
+          '</div>';
+        } else {
+          html += '<div style="border-top:1px solid var(--line); padding-top:1.2rem;">' +
+            '<div class="compare-grid">' +
+              '<div class="compare-box">' +
+                '<div class="mono" style="font-size:0.7rem; color:var(--muted); margin-bottom:0.45rem;">YOUR ATTEMPT (' + esc(p.conf || 'Guessing') + ')</div>' +
+                '<div style="font-size:0.88rem; white-space:pre-wrap;">' + (p.scratch.trim() ? esc(p.scratch) : '<em style="color:var(--muted);">No scratchpad text entered.</em>') + '</div>' +
+              '</div>' +
+              '<div class="compare-box">' +
+                '<div class="mono" style="font-size:0.7rem; color:var(--accent-sage); margin-bottom:0.45rem;">MARK SCHEME &amp; WORKED SOLUTION</div>' +
+                '<ul style="padding-left:1.15rem; font-size:0.85rem; margin-bottom:0.65rem;">' +
+                  card.markScheme.map(m => '<li style="margin-bottom:0.3rem;">' + m + '</li>').join('') +
+                '</ul>' +
+                '<div style="font-size:0.85rem; color:var(--muted);">' + card.workedSolution + '</div>' +
+              '</div>' +
+            '</div>' +
+
+            '<div class="trap-callout">' +
+              '<div class="mono" style="font-size:0.72rem; font-weight:700; color:var(--terra); margin-bottom:0.35rem;">⚠ THE IChO TRAP</div>' +
+              '<p style="font-size:0.88rem; margin-bottom:0.4rem;"><strong>Why it fails:</strong> ' + card.trapWhy + '</p>' +
+              (card.tldr ? '<p style="font-size:0.86rem; font-weight:600;">TL;DR: ' + card.tldr + '</p>' : '') +
+            '</div>' +
+
+            '<div class="lesson-accordion">' +
+              '<button class="lesson-acc-btn" id="c-lesson-btn"><span>Stage 3 · Lesson Breakdown &amp; Key Formulas</span><span>' + (p.lessonOpen ? '▴' : '▾') + '</span></button>' +
+              (p.lessonOpen ? (
+                '<div class="lesson-acc-body">' +
+                  '<div style="padding-top:0.75rem; font-size:0.88rem;"><strong>Core Concept:</strong> ' + card.lessonCore + '</div>' +
+                  (card.keyEquations ? '<div style="padding:0.6rem; border-radius:8px; background:var(--surface); border:1px solid var(--line); text-align:center;">' + card.keyEquations + '</div>' : '') +
+                '</div>'
+              ) : '') +
+            '</div>' +
+
+            '<div class="rating-row">' +
+              '<span class="mono" style="font-size:0.72rem; color:var(--muted);">SELF-RATE (UPDATES MISTAKE LOG):</span>' +
+              '<div style="display:flex; gap:0.5rem; flex-wrap:wrap;">' +
+                '<button class="study-btn sage ' + (p.rating === 'mastered' ? 'active' : '') + '" id="r-mastered">✓ Mastered</button>' +
+                '<button class="study-btn terra ' + (p.rating === 'trap' ? 'active' : '') + '" id="r-trap">✕ Fell for Trap</button>' +
+                '<button class="study-btn amber ' + (p.rating === 'review' ? 'active' : '') + '" id="r-review">↻ Review Later</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+        }
+
+        html += '</div></article>';
+        rootEl.innerHTML = html;
+        renderMath(rootEl);
+
+        // Bind Card Interactions
+        const hintBtn = document.getElementById('c-hint-btn');
+        if (hintBtn) hintBtn.addEventListener('click', () => { p.hintOpen = !p.hintOpen; saveStudyState(); renderTrainer(); });
+
+        const resetBtn = document.getElementById('c-reset');
+        if (resetBtn) resetBtn.addEventListener('click', () => { p.stage = 1; p.hintOpen = false; p.lessonOpen = false; saveStudyState(); renderTrainer(); });
+
+        if (p.stage === 1) {
+          document.getElementById('c-scratch').addEventListener('input', e => { p.scratch = e.target.value; saveStudyState(); });
+          document.getElementById('c-conf-1').addEventListener('click', () => { p.conf = 'Confident'; saveStudyState(); renderTrainer(); });
+          document.getElementById('c-conf-2').addEventListener('click', () => { p.conf = 'Guessing'; saveStudyState(); renderTrainer(); });
+          document.getElementById('c-reveal').addEventListener('click', () => {
+            if (!p.conf) p.conf = 'Guessing';
+            p.stage = 2;
+            saveStudyState();
+            playSfx('photon');
+            renderTrainer();
+          });
+        } else {
+          document.getElementById('c-lesson-btn').addEventListener('click', () => { p.lessonOpen = !p.lessonOpen; saveStudyState(); renderTrainer(); });
+          document.getElementById('r-mastered').addEventListener('click', () => { p.rating = 'mastered'; saveStudyState(); playSfx('mastery'); toast('Marked Mastered!'); renderTrainer(); });
+          document.getElementById('r-trap').addEventListener('click', () => { p.rating = 'trap'; saveStudyState(); playSfx('trap'); toast('Added to Mistake Log (Fell for Trap)'); renderTrainer(); });
+          document.getElementById('r-review').addEventListener('click', () => { p.rating = 'review'; saveStudyState(); playSfx('tick'); toast('Added to Mistake Log (Review Later)'); renderTrainer(); });
+        }
+      }
+
+      let searchTimer = null;
+      document.getElementById('card-search').addEventListener('input', e => {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(() => {
+          studyState.search = e.target.value;
+          studyState.cardIdx = 0;
+          renderTrainer();
+        }, 150);
+      });
+      document.getElementById('hide-extras-chk').addEventListener('change', e => {
+        studyState.hideExtras = e.target.checked;
+        studyState.cardIdx = 0;
+        renderTrainer();
+      });
+      document.getElementById('card-prev-btn').addEventListener('click', () => { studyState.cardIdx--; renderTrainer(); });
+      document.getElementById('card-next-btn').addEventListener('click', () => { studyState.cardIdx++; renderTrainer(); });
+
+      /* ======================================================================
+         5. VIEW 3 RENDERER: LESSONS BROWSER
+         ====================================================================== */
+      function renderLessons() {
+        const side = document.getElementById('lesson-sidebar');
+        const body = document.getElementById('lesson-content');
+
+        side.innerHTML = LESSONS_DATA.map(l =>
+          '<button class="lesson-nav-item ' + (l.unit === studyState.activeLessonUnit ? 'active' : '') + '" data-lu="' + l.unit + '">' +
+            '<strong style="font-family:var(--font-mono); font-size:0.74rem; color:var(--terra);">UNIT ' + l.unit + '</strong>' +
+            '<span>' + esc(l.title.replace(/^Unit \d+ · /, '')) + '</span>' +
+          '</button>'
+        ).join('');
+
+        side.querySelectorAll('[data-lu]').forEach(b => b.addEventListener('click', () => {
+          studyState.activeLessonUnit = b.dataset.lu;
+          renderLessons();
+        }));
+
+        const cur = LESSONS_DATA.find(l => l.unit === studyState.activeLessonUnit) || LESSONS_DATA[0];
+        body.innerHTML =
+          '<div class="badge-row">' +
+            '<span class="tag-chip terra">UNIT ' + cur.unit + '</span>' +
+            '<span class="tag-chip">' + esc(cur.subunits) + '</span>' +
+          '</div>' +
+          '<h3 style="font-family:var(--font-display); font-size:1.65rem; margin-bottom:0.65rem;">' + esc(cur.title) + '</h3>' +
+          '<p style="font-size:0.95rem; color:var(--muted); margin-bottom:1.35rem;">' + cur.summary + '</p>' +
+          '<div style="margin-bottom:1.25rem;">' +
+            '<div class="mono" style="font-size:0.72rem; color:var(--accent-sage); margin-bottom:0.5rem;">KEY CONCEPTUAL ANCHORS</div>' +
+            '<ul style="padding-left:1.2rem; display:flex; flex-direction:column; gap:0.45rem; font-size:0.9rem;">' +
+              cur.keyPoints.map(pt => '<li>' + pt + '</li>').join('') +
+            '</ul>' +
+          '</div>' +
+          '<div style="padding:0.9rem; border-radius:12px; background:var(--surface-2); border:1px solid var(--line); text-align:center; margin-bottom:1.25rem;">' + cur.formulas + '</div>' +
+          '<div class="trap-callout">' +
+            '<div class="mono" style="font-size:0.72rem; font-weight:700; color:var(--terra); margin-bottom:0.3rem;">⚠ SIGNATURE UNIT TRAP</div>' +
+            '<p style="font-size:0.88rem;">' + cur.classicTrap + '</p>' +
+          '</div>' +
+          '<div style="display:flex; gap:0.65rem; flex-wrap:wrap;">' +
+            '<button class="study-btn primary" onclick="openUnitInTrainer(\'' + cur.unit + '\')">Practice Unit ' + cur.unit + ' Cards →</button>' +
+            '<button class="study-btn" onclick="appSwitchView(\'home\'); setTimeout(function(){ document.getElementById(\'units\').scrollIntoView({behavior:\'smooth\'}); }, 60);">Open 3D Virtual Lab</button>' +
+          '</div>';
+        renderMath(body);
+      }
+
+      /* ======================================================================
+         6. VIEW 4 RENDERER: TIMED TESTS, MISTAKE LOG & 15-DAY SPRINT
+         ====================================================================== */
+      let quizState = { active: false, idx: 0, score: 0, answers: [], startedAt: 0, timerId: null, elapsed: 0 };
+
+      function renderTestsHub() {
+        updateNavCounts();
+        const total = studyState.cards.length;
+        const mastered = studyState.cards.filter(c => studyState.progress[c.id] && studyState.progress[c.id].rating === 'mastered').length;
+        const mistakes = studyState.cards.filter(c => {
+          const p = studyState.progress[c.id];
+          return p && (p.rating === 'trap' || p.rating === 'review');
+        });
+        const traps = studyState.cards.filter(c => studyState.progress[c.id] && studyState.progress[c.id].rating === 'trap').length;
+
+        document.getElementById('readiness-stats').innerHTML =
+          '<div class="stat-tile"><div class="mono" style="font-size:0.68rem; color:var(--muted);">LOADED CARDS</div><div class="stat-tile-num">' + total + '</div></div>' +
+          '<div class="stat-tile"><div class="mono" style="font-size:0.68rem; color:var(--accent-sage);">MASTERED</div><div class="stat-tile-num" style="color:var(--accent-sage);">' + mastered + '</div></div>' +
+          '<div class="stat-tile"><div class="mono" style="font-size:0.68rem; color:var(--amber);">MISTAKE QUEUE</div><div class="stat-tile-num" style="color:var(--amber);">' + mistakes.length + '</div></div>' +
+          '<div class="stat-tile"><div class="mono" style="font-size:0.68rem; color:var(--terra);">TRAPS CAUGHT</div><div class="stat-tile-num" style="color:var(--terra);">' + traps + '</div></div>';
+
+        ['quiz', 'mistakes', 'sprint'].forEach(sub => {
+          document.getElementById('test-panel-' + sub).classList.toggle('hidden', studyState.activeTestSubtab !== sub);
+        });
+        document.querySelectorAll('#test-subtabs .seg-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.tsub === studyState.activeTestSubtab);
+        });
+
+        renderQuizPanel();
+        renderMistakesPanel(mistakes);
+        renderSprintPanel();
+      }
+
+      function renderQuizPanel() {
+        const el = document.getElementById('test-panel-quiz');
+        if (!quizState.active) {
+          el.innerHTML =
+            '<div class="study-card study-card-pad">' +
+              '<h3 style="font-family:var(--font-display); font-size:1.35rem; margin-bottom:0.5rem;">Timed IChO Trap-Check Test (' + QUIZ_BANK.length + ' Questions)</h3>' +
+              '<p style="font-size:0.9rem; color:var(--muted); margin-bottom:1.2rem;">Test yourself cold across Units 01–06 under a live timer with immediate trap diagnostics at the end.</p>' +
+              '<button class="study-btn primary" id="start-quiz-btn">Start Timed Practice Test →</button>' +
+            '</div>';
+          document.getElementById('start-quiz-btn').addEventListener('click', () => {
+            quizState = { active: true, idx: 0, score: 0, answers: [], startedAt: Date.now(), elapsed: 0, timerId: null };
+            quizState.timerId = setInterval(() => {
+              quizState.elapsed = Math.floor((Date.now() - quizState.startedAt) / 1000);
+              const tEl = document.getElementById('quiz-timer');
+              if (tEl) tEl.textContent = String(Math.floor(quizState.elapsed / 60)).padStart(2, '0') + ':' + String(quizState.elapsed % 60).padStart(2, '0');
+            }, 500);
+            renderQuizPanel();
+          });
+          return;
+        }
+
+        if (quizState.idx >= QUIZ_BANK.length) {
+          clearInterval(quizState.timerId);
+          const pct = Math.round((quizState.score / QUIZ_BANK.length) * 100);
+          el.innerHTML =
+            '<div class="study-card study-card-pad">' +
+              '<div class="badge-row"><span class="tag-chip sage">TEST COMPLETE</span><span class="tag-chip">TIME: ' + quizState.elapsed + 's</span></div>' +
+              '<h3 style="font-family:var(--font-display); font-size:1.8rem; margin-bottom:0.4rem;">Score: ' + quizState.score + ' / ' + QUIZ_BANK.length + ' (' + pct + '%)</h3>' +
+              '<div style="display:flex; flex-direction:column; gap:0.75rem; margin:1.25rem 0;">' +
+                QUIZ_BANK.map((q, i) => {
+                  const chosen = quizState.answers[i];
+                  const ok = chosen === q.ans;
+                  return '<div class="compare-box" style="border-left:4px solid ' + (ok ? 'var(--accent-sage)' : 'var(--terra)') + ';">' +
+                    '<div class="mono" style="font-size:0.7rem; color:' + (ok ? 'var(--accent-sage)' : 'var(--terra)') + ';">Q' + (i + 1) + ' · UNIT ' + q.unit + ' · ' + (ok ? 'CLEAN' : 'TRAP TRIPPED') + '</div>' +
+                    '<div style="font-size:0.88rem; font-weight:600; margin:0.25rem 0;">' + esc(q.q) + '</div>' +
+                    '<div style="font-size:0.82rem; color:var(--muted);">Correct: <strong>' + esc(q.opts[q.ans]) + '</strong> — ' + esc(q.why) + '</div>' +
+                  '</div>';
+                }).join('') +
+              '</div>' +
+              '<button class="study-btn primary" id="retake-quiz-btn">Retake Test</button>' +
+            '</div>';
+          document.getElementById('retake-quiz-btn').addEventListener('click', () => { quizState.active = false; renderQuizPanel(); });
+          return;
+        }
+
+        const q = QUIZ_BANK[quizState.idx];
+        el.innerHTML =
+          '<div class="study-card study-card-pad">' +
+            '<div class="badge-row" style="justify-content:space-between;">' +
+              '<span class="tag-chip terra">QUESTION ' + (quizState.idx + 1) + ' OF ' + QUIZ_BANK.length + ' · UNIT ' + q.unit + '</span>' +
+              '<span class="tag-chip" id="quiz-timer">00:00</span>' +
+            '</div>' +
+            '<h3 style="font-size:1.12rem; margin-bottom:1.1rem;">' + esc(q.q) + '</h3>' +
+            '<div class="reactor-options">' +
+              q.opts.map((opt, i) => '<button class="r-opt" data-qopt="' + i + '">' + esc(opt) + '</button>').join('') +
+            '</div>' +
+          '</div>';
+
+        el.querySelectorAll('[data-qopt]').forEach(btn => btn.addEventListener('click', () => {
+          const pick = Number(btn.dataset.qopt);
+          quizState.answers.push(pick);
+          if (pick === q.ans) { quizState.score++; playSfx('mastery'); }
+          else { playSfx('trap'); }
+          quizState.idx++;
+          renderQuizPanel();
+        }));
+      }
+
+      function renderMistakesPanel(mistakes) {
+        const el = document.getElementById('test-panel-mistakes');
+        if (!mistakes.length) {
+          el.innerHTML = '<div class="study-card study-card-pad" style="text-align:center;"><h3>Mistake Log is clean!</h3><p style="color:var(--muted); font-size:0.88rem; margin-top:0.4rem;">Cards rated "Fell for Trap" or "Review Later" in the Card Trainer appear here automatically.</p></div>';
+          return;
+        }
+        el.innerHTML =
+          '<div style="display:flex; justify-content:flex-end; margin-bottom:1rem;">' +
+            '<button class="study-btn primary" id="drill-mistakes-btn">Drill Mistake Queue in Trainer →</button>' +
+          '</div>' +
+          '<div style="display:flex; flex-direction:column; gap:0.8rem;">' +
+            mistakes.map(c => {
+              const p = getProg(c.id);
+              return '<div class="study-card study-card-pad" style="display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap;">' +
+                '<div>' +
+                  '<div class="badge-row"><span class="tag-chip terra">Unit ' + esc(c.unit) + '</span><span class="tag-chip amber">' + esc(p.rating.toUpperCase()) + '</span></div>' +
+                  '<h4 style="font-size:1rem; margin-bottom:0.25rem;">' + esc(c.title) + '</h4>' +
+                  '<p style="font-size:0.84rem; color:var(--muted);">' + esc(c.tldr || c.trapWhy) + '</p>' +
+                '</div>' +
+                '<button class="study-btn primary" data-retry-id="' + esc(c.id) + '">Retry →</button>' +
+              '</div>';
+            }).join('') +
+          '</div>';
+
+        document.getElementById('drill-mistakes-btn').addEventListener('click', () => {
+          studyState.unitFilter = 'MISTAKES'; studyState.cardIdx = 0; appSwitchView('cards');
+        });
+        el.querySelectorAll('[data-retry-id]').forEach(btn => btn.addEventListener('click', () => {
+          const p = getProg(btn.dataset.retryId);
+          p.stage = 1; saveStudyState();
+          studyState.unitFilter = 'MISTAKES'; studyState.cardIdx = 0; appSwitchView('cards');
+        }));
+      }
+
+      function renderSprintPanel() {
+        const el = document.getElementById('test-panel-sprint');
+        el.innerHTML = '<div class="sprint-grid">' +
+          SPRINT_SCHEDULE.map(b =>
+            '<div class="sprint-card">' +
+              '<span class="tag-chip terra" style="align-self:flex-start;">' + esc(b.days) + '</span>' +
+              '<h4 style="font-family:var(--font-display); font-size:1.08rem;">' + esc(b.title) + '</h4>' +
+              '<button class="study-btn" data-sprint-u="' + esc(b.units[0]) + '">Launch Block in Trainer →</button>' +
+            '</div>'
+          ).join('') +
+        '</div>';
+        el.querySelectorAll('[data-sprint-u]').forEach(btn => btn.addEventListener('click', () => {
+          studyState.unitFilter = btn.dataset.sprintU;
+          studyState.cardIdx = 0;
+          appSwitchView('cards');
+        }));
+      }
+
+      document.querySelectorAll('#test-subtabs .seg-btn').forEach(b => b.addEventListener('click', () => {
+        studyState.activeTestSubtab = b.dataset.tsub;
+        renderTestsHub();
+      }));
+
+      /* ======================================================================
+         7. JSON IMPORT / EXPORT MODAL
+         ====================================================================== */
+      const ioModal = document.getElementById('io-modal');
+      document.getElementById('io-open-btn').addEventListener('click', () => ioModal.classList.add('open'));
+      document.getElementById('io-close').addEventListener('click', () => ioModal.classList.remove('open'));
+      ioModal.addEventListener('click', e => { if (e.target === ioModal) ioModal.classList.remove('open'); });
+
+      document.getElementById('io-download').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify({ cards: studyState.cards, progress: studyState.progress }, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a'); a.href = url; a.download = 'icho-cards-backup.json'; a.click();
+        URL.revokeObjectURL(url);
+        toast('Downloaded icho-cards-backup.json');
+      });
+
+      document.getElementById('io-copy').addEventListener('click', () => {
+        const ta = document.createElement('textarea');
+        ta.value = JSON.stringify(studyState.cards, null, 2);
+        ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); toast('Copied deck JSON to clipboard'); } catch (e) {}
+        document.body.removeChild(ta);
+      });
+
+      document.getElementById('io-file').addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const r = new FileReader();
+        r.onload = ev => { document.getElementById('io-textarea').value = ev.target.result; toast('File loaded — click Import & Merge'); };
+        r.readAsText(file);
+      });
+
+      document.getElementById('io-import-btn').addEventListener('click', () => {
+        const raw = document.getElementById('io-textarea').value.trim();
+        if (!raw) return toast('Paste JSON or upload a file first.');
+        try {
+          const parsed = JSON.parse(raw);
+          const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.cards) ? parsed.cards : null);
+          if (!arr || !arr.length) return toast('Expected a JSON array of cards.');
+          const normalized = arr.map((c, i) => normalizeCard(c, i));
+          if (document.getElementById('io-replace').checked) {
+            studyState.cards = normalized;
+          } else {
+            const map = new Map(studyState.cards.map(c => [c.id, c]));
+            normalized.forEach(c => map.set(c.id, c));
+            studyState.cards = Array.from(map.values());
+          }
+          saveStudyState();
+          updateNavCounts();
+          ioModal.classList.remove('open');
+          document.getElementById('io-textarea').value = '';
+          toast('Imported ' + normalized.length + ' cards! Total: ' + studyState.cards.length);
+          if (currentView === 'cards') renderTrainer();
+        } catch (err) {
+          toast('Invalid JSON syntax — please check formatting.');
+        }
+      });
+
+      /* ======================================================================
+         8. PRELOADER, CURSOR & 3D LANDING ANIMATIONS
+         ====================================================================== */
+      const preloader = document.getElementById('preloader');
+      const prePct = document.getElementById('pre-pct');
+      const prePsi = document.getElementById('pre-psi');
+      const preLaser = document.getElementById('pre-laser');
+      const heroSec = document.getElementById('hero');
+      const psiSteps = ['Ψ(1, 0, 0) · 1s', 'Ψ(2, 1, 0) · 2p_z', 'Ψ(3, 2, 0) · 3d_z²'];
+      let preDone = false;
+
+      function finishPreloader() {
+        if (preDone) return;
+        preDone = true;
+        preloader.classList.add('done');
+        heroSec.classList.add('hero-ready');
+        setTimeout(() => { preloader.style.display = 'none'; }, 950);
+      }
+      preloader.addEventListener('click', finishPreloader);
+      if (!motionEnabled) {
+        finishPreloader();
+      } else {
+        const t0 = performance.now();
+        function preTick(now) {
+          if (preDone) return;
+          const p = Math.min(1, (now - t0) / 1150);
+          const eased = 1 - Math.pow(1 - p, 3);
+          const val = Math.round(eased * 100);
+          prePct.textContent = String(val).padStart(3, '0') + '%';
+          preLaser.style.width = val + '%';
+          prePsi.textContent = psiSteps[Math.min(2, Math.floor(eased * 3))];
+          if (p < 1) requestAnimationFrame(preTick); else setTimeout(finishPreloader, 100);
+        }
+        requestAnimationFrame(preTick);
+      }
+
+      // Custom Magnetic Cursor
+      const cRing = document.getElementById('cursor-ring');
+      const cDot = document.getElementById('cursor-dot');
+      let mx = -100, my = -100, rx = -100, ry = -100;
+      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        window.addEventListener('mousemove', e => {
+          mx = e.clientX; my = e.clientY;
+          cDot.style.transform = 'translate3d(' + mx + 'px, ' + my + 'px, 0)';
+          const target = e.target.closest('[data-cursor]');
+          if (target) { cRing.textContent = target.dataset.cursor; cRing.classList.add('has-label'); }
+          else { cRing.textContent = ''; cRing.classList.remove('has-label'); }
+        }, { passive: true });
+        (function cursorLoop() {
+          rx += (mx - rx) * 0.16; ry += (my - ry) * 0.16;
+          cRing.style.transform = 'translate3d(' + rx + 'px, ' + ry + 'px, 0)';
+          requestAnimationFrame(cursorLoop);
+        })();
+      }
+
+      // WebGL 6,500-Particle Quantum Orbital Hero
+      const heroCanvas = document.getElementById('hero-webgl');
+      const hudPsi = document.getElementById('hud-psi');
+      const hudEnergy = document.getElementById('hud-energy');
+      const hudBearing = document.getElementById('hud-bearing');
+      const photonCountEl = document.getElementById('photon-count');
+      const ORB_META = {
+        '1s': { psi: 'Ψ(1, 0, 0) · 1s', e: '-13.60 eV' },
+        '2pz': { psi: 'Ψ(2, 1, 0) · 2p_z', e: '-3.40 eV' },
+        '3dz2': { psi: 'Ψ(3, 2, 0) · 3d_z²', e: '-1.51 eV' },
+        '4fz3': { psi: 'Ψ(4, 3, 0) · 4f_z³', e: '-0.85 eV' },
+        'sp3': { psi: 'Ψ(sp³) · Tetrahedral', e: '-2.12 eV' }
+      };
+      const NUM_PTS = 6500;
+      function genOrbitalData(type) {
+        const pos = new Float32Array(NUM_PTS * 3), phase = new Float32Array(NUM_PTS);
+        for (let i = 0; i < NUM_PTS; i++) {
+          let x = 0, y = 0, z = 0, ph = 1;
+          const u = Math.random() * Math.PI * 2, v = Math.acos(2 * Math.random() - 1);
+          const sv = Math.sin(v), cv = Math.cos(v);
+          if (type === '1s') {
+            const r = Math.pow(Math.random(), 0.45) * 1.15;
+            x = r * sv * Math.cos(u); y = r * cv; z = r * sv * Math.sin(u); ph = r < 0.72 ? 1 : -1;
+          } else if (type === '2pz') {
+            const r = (0.25 + 1.55 * Math.abs(cv)) * Math.pow(Math.random(), 0.5);
+            x = r * sv * Math.cos(u) * 0.78; y = r * cv * 1.25; z = r * sv * Math.sin(u) * 0.78; ph = cv >= 0 ? 1 : -1;
+          } else if (type === '3dz2') {
+            const val = 3 * cv * cv - 1, r = Math.abs(val) * 0.95 * (0.45 + 0.55 * Math.random());
+            x = r * sv * Math.cos(u) * 1.15; y = r * cv * 1.15; z = r * sv * Math.sin(u) * 1.15; ph = val >= 0 ? 1 : -1;
+          } else if (type === '4fz3') {
+            const val = 5 * cv * cv * cv - 3 * cv, r = Math.abs(val) * 0.85 * (0.45 + 0.55 * Math.random());
+            x = r * sv * Math.cos(u) * 1.2; y = r * cv * 1.2; z = r * sv * Math.sin(u) * 1.2; ph = val >= 0 ? 1 : -1;
+          } else {
+            const dirs = [[0,1,0],[0.943,-0.333,0],[-0.471,-0.333,0.816],[-0.471,-0.333,-0.816]];
+            const d = dirs[i % 4], t = Math.pow(Math.random(), 0.55) * 1.55, spread = 0.28 * Math.sin((t / 1.55) * Math.PI);
+            x = d[0] * t + (Math.random() - 0.5) * spread * 2.2;
+            y = d[1] * t + (Math.random() - 0.5) * spread * 2.2;
+            z = d[2] * t + (Math.random() - 0.5) * spread * 2.2;
+            ph = (i % 4) % 2 === 0 ? 1 : -1;
+          }
+          pos[i * 3] = x; pos[i * 3 + 1] = y; pos[i * 3 + 2] = z; phase[i] = ph;
+        }
+        return { pos, phase };
+      }
+
+      const orbCache = { '1s': genOrbitalData('1s'), '2pz': genOrbitalData('2pz'), '3dz2': genOrbitalData('3dz2'), '4fz3': genOrbitalData('4fz3'), 'sp3': genOrbitalData('sp3') };
+      let curOrb = '3dz2', morphT = 1, photonCount = 0, shockwave = 0, balmerIdx = 0;
+      let heroCamX = 0, heroCamY = 0, heroTargetX = 0, heroTargetY = 0;
+
+      heroCanvas.addEventListener('mousemove', e => {
+        const r = heroCanvas.getBoundingClientRect();
+        heroTargetX = ((e.clientX - r.left) / r.width - 0.5) * 1.1;
+        heroTargetY = ((e.clientY - r.top) / r.height - 0.5) * 0.7;
+      });
+      heroCanvas.addEventListener('click', () => {
+        shockwave = 1.0; balmerIdx = (balmerIdx + 1) % 3; photonCount++;
+        photonCountEl.textContent = String(photonCount).padStart(2, '0');
+        playSfx('photon');
+      });
+
+      const gl = heroCanvas.getContext('webgl', { alpha: true, antialias: true });
+      let glProg, posA, posB, phA, phB, uTime, uMorph, uRot, uShock, uBalmer, uRes, bufPosA, bufPosB, bufPhA, bufPhB;
+
+      if (gl) {
+        const vsSrc = [
+          'attribute vec3 aPosA; attribute vec3 aPosB; attribute float aPhA; attribute float aPhB;',
+          'uniform float uTime; uniform float uMorph; uniform vec2 uRot; uniform float uShock; uniform vec2 uRes;',
+          'varying float vPhase; varying float vDepth; varying float vShock;',
+          'void main() {',
+          '  float m = uMorph * uMorph * (3.0 - 2.0 * uMorph);',
+          '  vec3 p = mix(aPosA, aPosB, m);',
+          '  float swirl = sin(m * 3.14159) * 0.45;',
+          '  p.x += sin(p.y * 3.5 + uTime * 2.0) * swirl; p.z += cos(p.x * 3.5 + uTime * 2.0) * swirl;',
+          '  float dist = length(p);',
+          '  float wave = exp(-pow((dist - (1.0 - uShock) * 2.4) * 3.2, 2.0)) * uShock;',
+          '  p += normalize(p + vec3(0.001)) * wave * 0.42;',
+          '  float cy = cos(uRot.x), sy = sin(uRot.x), cx = cos(uRot.y), sx = sin(uRot.y);',
+          '  vec3 r1 = vec3(p.x * cy - p.z * sy, p.y, p.x * sy + p.z * cy);',
+          '  vec3 r2 = vec3(r1.x, r1.y * cx - r1.z * sx, r1.y * sx + r1.z * cx);',
+          '  r2.x += (uRes.x > 900.0 ? 0.52 : 0.0); r2.z += 3.6;',
+          '  float aspect = uRes.x / max(uRes.y, 1.0);',
+          '  gl_Position = vec4((r2.x * 1.65) / (r2.z * aspect), (r2.y * 1.65) / r2.z, 0.0, 1.0);',
+          '  gl_PointSize = clamp((13.5 / r2.z) + wave * 6.0, 1.6, 8.5);',
+          '  vPhase = mix(aPhA, aPhB, m); vDepth = clamp(1.35 - r2.z * 0.22, 0.2, 1.0); vShock = wave;',
+          '}'
+        ].join('\n');
+        const fsSrc = [
+          'precision mediump float; uniform vec3 uBalmer;',
+          'varying float vPhase; varying float vDepth; varying float vShock;',
+          'void main() {',
+          '  float d = length(gl_PointCoord - 0.5); if (d > 0.5) discard;',
+          '  float glow = pow(1.0 - d * 2.0, 1.8);',
+          '  vec3 baseCol = mix(vec3(0.22, 0.84, 0.62), vec3(0.92, 0.42, 0.22), smoothstep(-0.2, 0.2, vPhase));',
+          '  gl_FragColor = vec4(mix(baseCol, uBalmer, clamp(vShock * 1.4, 0.0, 1.0)), glow * vDepth * (0.72 + vShock * 0.5));',
+          '}'
+        ].join('\n');
+
+        function compile(type, src) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; }
+        glProg = gl.createProgram();
+        gl.attachShader(glProg, compile(gl.VERTEX_SHADER, vsSrc));
+        gl.attachShader(glProg, compile(gl.FRAGMENT_SHADER, fsSrc));
+        gl.linkProgram(glProg); gl.useProgram(glProg);
+
+        posA = gl.getAttribLocation(glProg, 'aPosA'); posB = gl.getAttribLocation(glProg, 'aPosB');
+        phA = gl.getAttribLocation(glProg, 'aPhA'); phB = gl.getAttribLocation(glProg, 'aPhB');
+        uTime = gl.getUniformLocation(glProg, 'uTime'); uMorph = gl.getUniformLocation(glProg, 'uMorph');
+        uRot = gl.getUniformLocation(glProg, 'uRot'); uShock = gl.getUniformLocation(glProg, 'uShock');
+        uBalmer = gl.getUniformLocation(glProg, 'uBalmer'); uRes = gl.getUniformLocation(glProg, 'uRes');
+        bufPosA = gl.createBuffer(); bufPosB = gl.createBuffer(); bufPhA = gl.createBuffer(); bufPhB = gl.createBuffer();
+
+        function uploadOrb(bp, bph, d) {
+          gl.bindBuffer(gl.ARRAY_BUFFER, bp); gl.bufferData(gl.ARRAY_BUFFER, d.pos, gl.STATIC_DRAW);
+          gl.bindBuffer(gl.ARRAY_BUFFER, bph); gl.bufferData(gl.ARRAY_BUFFER, d.phase, gl.STATIC_DRAW);
+        }
+        uploadOrb(bufPosA, bufPhA, orbCache[curOrb]);
+        uploadOrb(bufPosB, bufPhB, orbCache[curOrb]);
+        gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+
+        document.querySelectorAll('.orb-btn').forEach(btn => btn.addEventListener('click', () => {
+          const next = btn.dataset.orb; if (next === curOrb) return;
+          document.querySelectorAll('.orb-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          uploadOrb(bufPosA, bufPhA, orbCache[curOrb]);
+          uploadOrb(bufPosB, bufPhB, orbCache[next]);
+          curOrb = next; morphT = 0;
+          hudPsi.textContent = ORB_META[next].psi;
+          hudEnergy.textContent = ORB_META[next].e;
+          playSfx('tick');
+        }));
+      }
+
+      function resizeHeroGL() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        heroCanvas.width = heroCanvas.clientWidth * dpr;
+        heroCanvas.height = heroCanvas.clientHeight * dpr;
+        if (gl) gl.viewport(0, 0, heroCanvas.width, heroCanvas.height);
+      }
+      resizeHeroGL();
+      window.addEventListener('resize', resizeHeroGL);
+      const BALMER_COLS = [[1.0, 0.22, 0.24], [0.22, 0.82, 1.0], [0.58, 0.35, 1.0]];
+
+      // Manifesto Words + Slot-Machine Odometers
+      const mCopy = document.getElementById('manifesto-copy');
+      const mWordsRaw = mCopy.textContent.trim().split(/\s+/);
+      const terraSet = new Set(['trap', 'first', 'misconception,']);
+      const sageSet = new Set(['build', 'never', 'fall', 'twice.']);
+      mCopy.innerHTML = '';
+      const mWordEls = mWordsRaw.map(w => {
+        const sp = document.createElement('span'); sp.className = 'm-word';
+        if (terraSet.has(w.toLowerCase())) sp.classList.add('k-terra');
+        if (sageSet.has(w.toLowerCase())) sp.classList.add('k-sage');
+        sp.textContent = w; mCopy.appendChild(sp); return sp;
+      });
+      const mZone = document.getElementById('manifesto-zone');
+      const mBarFill = document.getElementById('manifesto-bar-fill');
+      const mPctEl = document.getElementById('manifesto-pct');
+      const mWireCanvas = document.getElementById('manifesto-wireframe');
+      const mWireCtx = mWireCanvas.getContext('2d');
+
+      document.querySelectorAll('.odo-val').forEach(el => {
+        [...el.dataset.odo].forEach(ch => {
+          const slot = document.createElement('span'); slot.className = 'odo-digit-slot';
+          const drum = document.createElement('span'); drum.className = 'odo-digit-drum'; drum.dataset.target = ch;
+          for (let d = 0; d <= 9; d++) { const s = document.createElement('span'); s.textContent = d; drum.appendChild(s); }
+          slot.appendChild(drum); el.appendChild(slot);
+        });
+        if (el.dataset.suffix) { const sf = document.createElement('span'); sf.className = 'odo-suffix'; sf.textContent = el.dataset.suffix; el.appendChild(sf); }
+      });
+      new IntersectionObserver(entries => {
+        if (!entries[0].isIntersecting) return;
+        document.querySelectorAll('.odo-digit-drum').forEach((d, idx) => {
+          d.style.transitionDelay = (idx * 85) + 'ms';
+          d.style.transform = 'translateY(-' + (Number(d.dataset.target) * 10) + '%)';
+        });
+      }, { threshold: 0.3 }).observe(document.getElementById('odometer-grid'));
+
+      // 3D PES Surface
+      const pesCanvas = document.getElementById('pes-canvas'), pesCtx = pesCanvas.getContext('2d');
+      const pesStage = document.getElementById('pes-stage');
+      let pesYaw = 0.55, pesPitch = 0.52, pesDrag = false, pesLX = 0, pesLY = 0;
+      let pesCatalyzed = false, pesBarrierCur = 1.0, pesBarrierTarget = 1.0, pesPacketT = 0;
+
+      document.getElementById('pes-uncat').addEventListener('click', e => {
+        pesCatalyzed = false; pesBarrierTarget = 1.0; e.target.classList.add('active');
+        document.getElementById('pes-cat').classList.remove('active');
+        document.getElementById('pes-ea').textContent = '142.4 kJ/mol'; document.getElementById('pes-elev').textContent = '1240 kJ'; playSfx('tick');
+      });
+      document.getElementById('pes-cat').addEventListener('click', e => {
+        pesCatalyzed = true; pesBarrierTarget = 0.42; e.target.classList.add('active');
+        document.getElementById('pes-uncat').classList.remove('active');
+        document.getElementById('pes-ea').textContent = '64.8 kJ/mol'; document.getElementById('pes-elev').textContent = '560 kJ'; playSfx('photon');
+      });
+      pesStage.addEventListener('pointerdown', e => { pesDrag = true; pesLX = e.clientX; pesLY = e.clientY; });
+      window.addEventListener('pointermove', e => {
+        if (!pesDrag) return;
+        pesYaw += (e.clientX - pesLX) * 0.008;
+        pesPitch = Math.max(0.22, Math.min(1.15, pesPitch + (e.clientY - pesLY) * 0.006));
+        pesLX = e.clientX; pesLY = e.clientY;
+        document.getElementById('pes-bearing').textContent = ((((pesYaw * 180 / Math.PI) % 360) + 360) % 360).toFixed(1) + '°';
+      });
+      window.addEventListener('pointerup', () => { pesDrag = false; });
+      function pesHeight(x, z, b) { return Math.exp(-(x * x * 1.4 + z * z * 0.8)) * 1.25 * b + z * z * 0.32 - x * 0.16; }
+
+      // 5 Live Unit Labs
+      const unitItems = [...document.querySelectorAll('.unit-item')];
+      const labViewport = document.getElementById('lab-viewport');
+      const labCanvas = document.getElementById('unit-lab-canvas'), labCtx = labCanvas.getContext('2d');
+      const labControls = document.getElementById('lab-controls');
+      let activeUnit = 0;
+      const labState = { nodeScan: 0.45, vsepr: 'CH4', tempK: 320, trend: 'IE', deltaO: 0.35 };
+      const gasPts = Array.from({ length: 26 }, () => ({ x: Math.random(), y: Math.random() * 0.4, vx: (Math.random() - 0.5) * 0.015, vy: (Math.random() - 0.5) * 0.015 }));
+
+      function renderLabControls(u) {
+        if (u === 0) {
+          labControls.innerHTML =
+            '<div class="lab-ctrl-row"><span>RADIAL NODE SCANNER (3s / 2p)</span><span style="color:var(--terra);" id="lc-val">r = ' + (labState.nodeScan * 10).toFixed(1) + ' a₀</span></div>' +
+            '<input type="range" class="lab-slider" min="0.05" max="0.95" step="0.01" value="' + labState.nodeScan + '" id="lc-slider" />';
+          document.getElementById('lc-slider').addEventListener('input', e => {
+            labState.nodeScan = Number(e.target.value);
+            document.getElementById('lc-val').textContent = 'r = ' + (labState.nodeScan * 10).toFixed(1) + ' a₀';
+          });
+        } else if (u === 1) {
+          const geoms = [['CH4','CH₄ 109.5°'],['NH3','NH₃ 107°'],['H2O','H₂O 104.5°'],['SF4','SF₄ Seesaw'],['XeF4','XeF₄ Sq.Pl.']];
+          labControls.innerHTML = '<div class="lab-ctrl-row"><span>VSEPR LONE-PAIR ENGINE</span></div><div class="lab-btn-group">' +
+            geoms.map(([k, l]) => '<button class="lab-mini-btn ' + (labState.vsepr === k ? 'active' : '') + '" data-g="' + k + '">' + l + '</button>').join('') + '</div>';
+          labControls.querySelectorAll('[data-g]').forEach(b => b.addEventListener('click', () => { labState.vsepr = b.dataset.g; renderLabControls(1); playSfx('tick'); }));
+        } else if (u === 2) {
+          labControls.innerHTML =
+            '<div class="lab-ctrl-row"><span>MAXWELL-BOLTZMANN GAS KINETICS</span><span style="color:var(--terra);" id="lc-t">T = ' + labState.tempK + ' K</span></div>' +
+            '<input type="range" class="lab-slider" min="180" max="800" step="10" value="' + labState.tempK + '" id="lc-temp" />';
+          document.getElementById('lc-temp').addEventListener('input', e => { labState.tempK = Number(e.target.value); document.getElementById('lc-t').textContent = 'T = ' + labState.tempK + ' K'; });
+        } else if (u === 3) {
+          const trs = [['IE','Ionization Energy'],['AR','Atomic Radius'],['EN','Electronegativity']];
+          labControls.innerHTML = '<div class="lab-ctrl-row"><span>PERIODIC TERRAIN</span></div><div class="lab-btn-group">' +
+            trs.map(([k, l]) => '<button class="lab-mini-btn ' + (labState.trend === k ? 'active' : '') + '" data-tr="' + k + '">' + l + '</button>').join('') + '</div>';
+          labControls.querySelectorAll('[data-tr]').forEach(b => b.addEventListener('click', () => { labState.trend = b.dataset.tr; renderLabControls(3); playSfx('tick'); }));
+        } else {
+          const low = labState.deltaO > 0.55;
+          labControls.innerHTML =
+            '<div class="lab-ctrl-row"><span>LIGAND FIELD Δₒ (I⁻ → CN⁻)</span><span style="color:' + (low ? 'var(--sage)' : 'var(--terra)') + ';" id="lc-spin">' + (low ? 'LOW SPIN (d⁶)' : 'HIGH SPIN (d⁶)') + '</span></div>' +
+            '<input type="range" class="lab-slider" min="0.1" max="0.95" step="0.01" value="' + labState.deltaO + '" id="lc-do" />';
+          document.getElementById('lc-do').addEventListener('input', e => {
+            labState.deltaO = Number(e.target.value);
+            const isL = labState.deltaO > 0.55;
+            const sp = document.getElementById('lc-spin');
+            sp.textContent = isL ? 'LOW SPIN (d⁶)' : 'HIGH SPIN (d⁶)';
+            sp.style.color = isL ? 'var(--sage)' : 'var(--terra)';
+          });
+        }
+      }
+      function setUnit(idx) {
+        if (idx === activeUnit && labControls.innerHTML) return;
+        activeUnit = idx;
+        unitItems.forEach((el, i) => el.classList.toggle('active', i === idx));
+        document.getElementById('unit-num').textContent = '0' + (idx + 1);
+        if (motionEnabled) { labViewport.classList.add('wiping'); setTimeout(() => { renderLabControls(idx); labViewport.classList.remove('wiping'); }, 170); }
+        else renderLabControls(idx);
+      }
+      renderLabControls(0);
+      unitItems.forEach((el, i) => el.addEventListener('click', () => { setUnit(i); playSfx('tick'); }));
+
+      // 360° Builders Carousel
+      const BUILDERS = [
+        { id: 'orbital', cat: 'visual', name: 'Orbital Rack', desc: 'Fill Aufbau, hybrid, CFT & MO boxes with live Hund/Pauli checks.' },
+        { id: 'vsepr', cat: 'visual', name: 'Lewis & VSEPR', desc: 'Wire bonds, assign lone pairs, formal charges & molecular shape.' },
+        { id: 'vsepr', cat: 'visual', name: '3D Isomer Placer', desc: 'Arrange octahedral ligands for cis/trans, fac/mer & chirality.' },
+        { id: 'calc', cat: 'quant', name: 'Equation Balancer', desc: 'Filter decoy side-products & balance lowest whole numbers.' },
+        { id: 'calc', cat: 'quant', name: 'Step Calculation', desc: 'Assemble symbolic working tiles while dodging sign-slip decoys.' },
+        { id: 'chain', cat: 'logic', name: 'Ranking Ladder', desc: 'Order species across tied tiers from lowest to highest property.' },
+        { id: 'chain', cat: 'logic', name: 'Reason Chain', desc: 'Assemble cause-to-effect proofs for "why" & "explain" prompts.' },
+        { id: 'chain', cat: 'logic', name: 'Compare Table', desc: 'Classify properties across rows & columns with decoy chips.' },
+        { id: 'orbital', cat: 'visual', name: 'Curve & Ladder', desc: 'Place species onto energy ladders, titration curves & diagrams.' },
+        { id: 'chain', cat: 'quant', name: 'Process Flow', desc: 'Link industrial syntheses & multi-step reaction conditions.' }
+      ];
+      const orbitStage = document.getElementById('orbit-stage'), orbitRing = document.getElementById('orbit-ring'), orbitNav = document.getElementById('orbit-nav'), buildersGrid = document.getElementById('builders-grid');
+      let builderCat = 'all', builderView = 'orbit', orbitAng = 0, orbitVel = 0, orbitDragging = false, orbitStartX = 0;
+
+      function createBuilderCard(b) {
+        const card = document.createElement('article'); card.className = 'b-card'; card.dataset.cursor = 'OPEN';
+        card.innerHTML = '<div><h3>' + b.name + '</h3><p>' + b.desc + '</p></div><div class="b-foot"><span style="color:var(--muted); text-transform:uppercase;">' + b.cat + '</span><span style="color:var(--terra);">LAUNCH →</span></div>';
+        card.addEventListener('click', () => openSandbox(b.id));
+        return card;
+      }
+      function renderBuilders() {
+        const list = builderCat === 'all' ? BUILDERS : BUILDERS.filter(b => b.cat === builderCat);
+        orbitRing.innerHTML = ''; buildersGrid.innerHTML = '';
+        const radius = list.length <= 4 ? 230 : 410;
+        list.forEach((b, i) => {
+          const c1 = createBuilderCard(b);
+          c1.style.transform = 'rotateY(' + ((360 / list.length) * i) + 'deg) translateZ(' + radius + 'px)';
+          orbitRing.appendChild(c1);
+          buildersGrid.appendChild(createBuilderCard(b));
+        });
+      }
+      renderBuilders();
+      document.querySelectorAll('#builder-filters .seg-btn').forEach(btn => btn.addEventListener('click', () => {
+        document.querySelectorAll('#builder-filters .seg-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active'); builderCat = btn.dataset.cat; renderBuilders(); playSfx('tick');
+      }));
+      document.querySelectorAll('#builder-views .seg-btn').forEach(btn => btn.addEventListener('click', () => {
+        document.querySelectorAll('#builder-views .seg-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active'); builderView = btn.dataset.view;
+        const isOrb = builderView === 'orbit';
+        orbitStage.classList.toggle('hidden', !isOrb); orbitNav.classList.toggle('hidden', !isOrb); buildersGrid.classList.toggle('hidden', isOrb); playSfx('tick');
+      }));
+      orbitStage.addEventListener('pointerdown', e => { orbitDragging = true; orbitStartX = e.clientX; orbitVel = 0; });
+      window.addEventListener('pointermove', e => { if (!orbitDragging) return; orbitVel = (e.clientX - orbitStartX) * 0.35; orbitAng += orbitVel; orbitStartX = e.clientX; });
+      window.addEventListener('pointerup', () => { orbitDragging = false; });
+      document.getElementById('orbit-prev').addEventListener('click', () => { orbitVel = 5.5; playSfx('tick'); });
+      document.getElementById('orbit-next').addEventListener('click', () => { orbitVel = -5.5; playSfx('tick'); });
+
+      // Live On-Page Trap Reactor
+      const TRAPS = [
+        { q: 'Card u01-111 · Give neutron (N) and electron (e⁻) counts for ⁴⁰₂₀Ca²⁺:', opts: [
+          { label: 'N = 18, e⁻ = 18', ok: false, msg: 'TRAP TRIGGERED: Ionisation never changes neutrons; N = 40 − 20 = 20.' },
+          { label: 'N = 20, e⁻ = 18', ok: true, msg: 'MASTERY LOCKED: N = 40 − 20 = 20 and e⁻ = 20 − 2 = 18.' },
+          { label: 'N = 20, e⁻ = 22', ok: false, msg: 'TRAP TRIGGERED: +2 cation lost 2 electrons, not gained.' },
+          { label: 'N = 40, e⁻ = 20', ok: false, msg: 'TRAP TRIGGERED: 40 is mass number A = Z + N.' }
+        ]},
+        { q: 'Card u01-125 · Ground-state Fe is [Ar] 3d⁶ 4s². Configuration of Fe²⁺?', opts: [
+          { label: '[Ar] 3d⁴ 4s²', ok: false, msg: 'TRAP TRIGGERED: 4s electrons always ionize before 3d in transition metals.' },
+          { label: '[Ar] 3d⁶', ok: true, msg: 'MASTERY LOCKED: Outer 4s leaves first, yielding [Ar] 3d⁶.' },
+          { label: '[Ar] 3d⁵ 4s¹', ok: false, msg: 'TRAP TRIGGERED: Both higher-energy 4s electrons leave first.' },
+          { label: '[Ar] 3d⁸', ok: false, msg: 'TRAP TRIGGERED: Fe²⁺ lost 2 electrons, not gained 2.' }
+        ]},
+        { q: 'Card u02-221 · When BF₃ reacts with F⁻ → BF₄⁻, what happens to the B–F angle?', opts: [
+          { label: 'Stays 120°', ok: false, msg: 'TRAP TRIGGERED: Adding F⁻ creates a 4th bonding domain (sp² → sp³).' },
+          { label: 'Drops 120° → 109.5°', ok: true, msg: 'MASTERY LOCKED: Trigonal planar (120°) becomes tetrahedral (109.5°).' },
+          { label: 'Drops 120° → 90°', ok: false, msg: 'TRAP TRIGGERED: 4 domains with 0 lone pairs are tetrahedral.' },
+          { label: 'Increases to 180°', ok: false, msg: 'TRAP TRIGGERED: Higher steric number decreases bond angle.' }
+        ]}
+      ];
+      const reactorCard = document.getElementById('reactor-card'), burstCanvas = document.getElementById('reactor-burst-canvas'), burstCtx = burstCanvas.getContext('2d');
+      let burstPts = [];
+      function loadTrap(idx) {
+        const t = TRAPS[idx];
+        document.getElementById('reactor-q').textContent = t.q;
+        const optsEl = document.getElementById('reactor-options'), diagEl = document.getElementById('reactor-diag');
+        optsEl.innerHTML = ''; diagEl.className = 'reactor-diag'; diagEl.textContent = '';
+        reactorCard.classList.remove('wobble', 'mastered');
+        t.opts.forEach(o => {
+          const btn = document.createElement('button'); btn.className = 'r-opt'; btn.textContent = o.label;
+          btn.addEventListener('click', () => {
+            optsEl.querySelectorAll('.r-opt').forEach(b => b.classList.remove('is-trap', 'is-right'));
+            reactorCard.classList.remove('wobble', 'mastered'); void reactorCard.offsetWidth;
+            if (o.ok) {
+              btn.classList.add('is-right'); reactorCard.classList.add('mastered');
+              diagEl.className = 'reactor-diag right'; diagEl.textContent = o.msg;
+              burstCanvas.width = reactorCard.clientWidth; burstCanvas.height = reactorCard.clientHeight;
+              burstPts = Array.from({ length: 36 }, () => { const a = Math.random() * Math.PI * 2, sp = 2.5 + Math.random() * 5; return { x: burstCanvas.width / 2, y: burstCanvas.height / 2, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1 }; });
+              playSfx('mastery');
+            } else {
+              btn.classList.add('is-trap'); reactorCard.classList.add('wobble');
+              diagEl.className = 'reactor-diag trap'; diagEl.textContent = o.msg; playSfx('trap');
+            }
+          });
+          optsEl.appendChild(btn);
+        });
+      }
+      loadTrap(0);
+      document.querySelectorAll('#reactor-tabs .r-tab').forEach(tab => tab.addEventListener('click', () => {
+        document.querySelectorAll('#reactor-tabs .r-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active'); loadTrap(Number(tab.dataset.trap)); playSfx('tick');
+      }));
+
+      // Velocity Marquee + Kinetic Footer
+      const M1 = [['Ionizing 3d before 4s','4s leaves first once 3d is occupied.'],['BF₃ + F⁻ stays planar','4th domain forces sp³ tetrahedral (109.5°).'],['ΔG° alone sets spontaneity','Use ΔG = ΔG° + RT ln Q at non-standard Q.'],['Larger Δₒ = longer λ','E = hc/λ: larger splitting absorbs shorter λ.'],['O has higher IE₁ than N','2p pairing repulsion lowers IE₁(O) below N.']];
+      const M2 = [['Common ion lowers K_sp','K_sp depends only on T; solubility s drops.'],['Catalysts shift K','Catalysts lower E_a equally; K is unchanged.'],['O₂ is diamagnetic','MO theory puts 2 unpaired e⁻ in π*₂p.'],['All d⁶ are paramagnetic','Strong-field CN⁻ gives low-spin diamagnetic.'],['F has highest EA','Chlorine has more exothermic EA than F.']];
+      function fillMarquee(id, items) {
+        const el = document.getElementById(id);
+        [...items, ...items].forEach(([tr, th]) => {
+          const d = document.createElement('div'); d.className = 'm-card';
+          d.innerHTML = '<div class="m-card-head"><span style="color:var(--terra);">TRAP</span><span style="color:var(--sage);">IChO TRUTH</span></div><div class="m-trap-txt">“' + tr + '”</div><div class="m-truth-txt">' + th + '</div>';
+          el.appendChild(d);
+        });
+      }
+      fillMarquee('m-row-1', M1); fillMarquee('m-row-2', M2);
+      let mX1 = 0, mX2 = -1000, mPaused = false;
+      const mRow1 = document.getElementById('m-row-1'), mRow2 = document.getElementById('m-row-2');
+      document.getElementById('marquee-stage').addEventListener('mouseenter', () => { mPaused = true; });
+      document.getElementById('marquee-stage').addEventListener('mouseleave', () => { mPaused = false; });
+
+      const megaEl = document.getElementById('mega-kinetic'), kChars = [];
+      megaEl.querySelectorAll('.mega-line').forEach(line => {
+        const txt = line.textContent; line.textContent = '';
+        [...txt].forEach(ch => { const sp = document.createElement('span'); sp.className = 'k-char'; sp.textContent = ch === ' ' ? '\u00A0' : ch; line.appendChild(sp); kChars.push(sp); });
+      });
+      megaEl.addEventListener('mousemove', e => {
+        if (!motionEnabled) return;
+        kChars.forEach(ch => {
+          const r = ch.getBoundingClientRect(), d = Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2));
+          if (d < 150) { const f = 1 - d / 150; ch.style.transform = 'translateY(' + (-f * 24) + 'px) scale(' + (1 + f * 0.14) + ')'; ch.style.color = f > 0.35 ? 'var(--terra)' : '#F5F3EE'; }
+          else { ch.style.transform = ''; ch.style.color = ''; }
+        });
+      });
+      megaEl.addEventListener('mouseleave', () => kChars.forEach(ch => { ch.style.transform = ''; ch.style.color = ''; }));
+
+      const fStarCanvas = document.getElementById('footer-stars'), fStarCtx = fStarCanvas.getContext('2d');
+      const fStars = Array.from({ length: 60 }, () => ({ x: Math.random(), y: Math.random(), r: 0.8 + Math.random() * 1.4, vx: (Math.random() - 0.5) * 0.0004 }));
+
+      // Sandbox Modal
+      const sandboxModal = document.getElementById('sandbox-modal'), modalBody = document.getElementById('modal-body'), modalMsg = document.getElementById('modal-msg');
+      function showModalMsg(ok, text) { modalMsg.className = 'modal-msg ' + (ok ? 'ok' : 'trap'); modalMsg.textContent = text; playSfx(ok ? 'mastery' : 'trap'); }
+      function renderSandboxTab(tab) {
+        document.querySelectorAll('#modal-tabs .m-tab').forEach(b => b.classList.toggle('active', b.dataset.mtab === tab));
+        modalMsg.className = 'modal-msg'; modalMsg.textContent = '';
+        if (tab === 'orbital') {
+          const st = [0, 0, 0], sym = ['', '↑', '↑↓'];
+          modalBody.innerHTML = '<p style="font-size:0.9rem; margin-bottom:0.4rem;">Place <strong>3 electrons</strong> into Nitrogen\'s degenerate <strong>2p</strong> orbitals:</p><div class="orb-boxes"><button class="orb-box" data-i="0"></button><button class="orb-box" data-i="1"></button><button class="orb-box" data-i="2"></button></div><button class="btn-cta" id="m-check" style="width:100%;">Check Orbital Build</button>';
+          modalBody.querySelectorAll('.orb-box').forEach(b => b.addEventListener('click', () => { const i = Number(b.dataset.i); st[i] = (st[i] + 1) % 3; b.textContent = sym[st[i]]; playSfx('tick'); }));
+          document.getElementById('m-check').addEventListener('click', () => {
+            if (st.every(v => v === 1)) showModalMsg(true, 'CLEAN BUILD: Hund’s rule places one parallel-spin electron in each degenerate 2p orbital first.');
+            else showModalMsg(false, 'TRAP TRIGGERED: Ground-state N (2p³) requires 1 unpaired electron in each of the 3 boxes.');
+          });
+        } else if (tab === 'calc') {
+          modalBody.innerHTML = '<p style="font-size:0.9rem; margin-bottom:0.8rem;">Select the valid electron count formula for an ion of atomic number <strong>Z</strong> and charge <strong>q</strong>:</p><div class="chain-list"><button class="chain-tile" data-ok="0"><span>e⁻ = A − Z − q</span><span class="mono">A</span></button><button class="chain-tile" data-ok="1"><span>e⁻ = Z − q</span><span class="mono">B</span></button><button class="chain-tile" data-ok="0"><span>e⁻ = Z + q</span><span class="mono">C</span></button></div>';
+          modalBody.querySelectorAll('.chain-tile').forEach(t => t.addEventListener('click', () => showModalMsg(t.dataset.ok === '1', t.dataset.ok === '1' ? 'CLEAN BUILD: Positive q means electrons were removed → e⁻ = Z − q.' : 'TRAP TRIGGERED: Check the sign of q!')));
+        } else if (tab === 'vsepr') {
+          modalBody.innerHTML = '<p style="font-size:0.9rem; margin-bottom:0.8rem;"><strong>SF₄</strong> has 4 bonding pairs and 1 lone pair. Select its molecular geometry:</p><div class="chain-list"><button class="chain-tile" data-ok="0"><span>Tetrahedral</span></button><button class="chain-tile" data-ok="1"><span>Seesaw (equatorial LP)</span></button><button class="chain-tile" data-ok="0"><span>Square Planar</span></button></div>';
+          modalBody.querySelectorAll('.chain-tile').forEach(t => t.addEventListener('click', () => showModalMsg(t.dataset.ok === '1', t.dataset.ok === '1' ? 'CLEAN BUILD: Equatorial lone pair minimizes 90° repulsions → Seesaw.' : 'TRAP TRIGGERED: Steric number is 5 (4 bp + 1 lp), not 4 or 6.')));
+        } else {
+          modalBody.innerHTML = '<p style="font-size:0.9rem; margin-bottom:0.8rem;">Why is <strong>IE₁(O) &lt; IE₁(N)</strong>?</p><div class="chain-list"><button class="chain-tile" data-ok="0"><span>Smaller nuclear charge Z</span></button><button class="chain-tile" data-ok="1"><span>2p spin-pairing repulsion in Oxygen</span></button></div>';
+          modalBody.querySelectorAll('.chain-tile').forEach(t => t.addEventListener('click', () => showModalMsg(t.dataset.ok === '1', t.dataset.ok === '1' ? 'CLEAN BUILD: Pairing the 4th 2p electron raises inter-electronic repulsion.' : 'TRAP TRIGGERED: O has higher Z (8 > 7).')));
+        }
+      }
+      function openSandbox(tab) { renderSandboxTab(tab || 'orbital'); sandboxModal.classList.add('open'); playSfx('tick'); }
+      document.querySelectorAll('[data-open-modal]').forEach(el => el.addEventListener('click', () => openSandbox(el.dataset.openModal)));
+      document.querySelectorAll('#modal-tabs .m-tab').forEach(b => b.addEventListener('click', () => { renderSandboxTab(b.dataset.mtab); playSfx('tick'); }));
+      document.getElementById('modal-close').addEventListener('click', () => sandboxModal.classList.remove('open'));
+      sandboxModal.addEventListener('click', e => { if (e.target === sandboxModal) sandboxModal.classList.remove('open'); });
+      window.addEventListener('keydown', e => { if (e.key === 'Escape') { sandboxModal.classList.remove('open'); ioModal.classList.remove('open'); } });
+
+      /* ======================================================================
+         9. UNIFIED 60FPS MASTER ANIMATION LOOP (NO DUPLICATE DECLARATIONS)
+         ====================================================================== */
+      const scrollHairline = document.getElementById('scroll-hairline');
+      const laserTimeline = document.getElementById('laser-timeline');
+      const laserFill = document.getElementById('laser-spine-fill');
+      const laserSteps = [...document.querySelectorAll('.t-step')];
+      let smoothY = window.scrollY, scrollVel = 0, time = 0;
+
+      function masterLoop() {
+        const targetY = window.scrollY;
+        scrollVel = targetY - smoothY;
+        smoothY += scrollVel * 0.12;
+        const maxS = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        scrollHairline.style.transform = 'scaleX(' + Math.min(1, Math.max(0, smoothY / maxS)) + ')';
+
+        if (currentView === 'home') {
+          if (motionEnabled) time += 0.016;
+
+          // A. Hero WebGL
+          if (gl) {
+            if (motionEnabled) {
+              morphT = Math.min(1, morphT + 0.028);
+              shockwave = Math.max(0, shockwave - 0.022);
+              heroCamX += (heroTargetX - heroCamX) * 0.06;
+              heroCamY += (heroTargetY - heroCamY) * 0.06;
+            } else morphT = 1;
+            const rotY = time * 0.25 + heroCamX, rotX = 0.22 + heroCamY;
+            hudBearing.textContent = ((((rotY * 180 / Math.PI) % 360) + 360) % 360).toFixed(1) + '°';
+
+            gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.useProgram(glProg);
+            gl.bindBuffer(gl.ARRAY_BUFFER, bufPosA); gl.enableVertexAttribArray(posA); gl.vertexAttribPointer(posA, 3, gl.FLOAT, false, 0, 0);
+            gl.bindBuffer(gl.ARRAY_BUFFER, bufPosB); gl.enableVertexAttribArray(posB); gl.vertexAttribPointer(posB, 3, gl.FLOAT, false, 0, 0);
+            gl.bindBuffer(gl.ARRAY_BUFFER, bufPhA); gl.enableVertexAttribArray(phA); gl.vertexAttribPointer(phA, 1, gl.FLOAT, false, 0, 0);
+            gl.bindBuffer(gl.ARRAY_BUFFER, bufPhB); gl.enableVertexAttribArray(phB); gl.vertexAttribPointer(phB, 1, gl.FLOAT, false, 0, 0);
+            gl.uniform1f(uTime, time); gl.uniform1f(uMorph, morphT); gl.uniform2f(uRot, rotY, rotX);
+            gl.uniform1f(uShock, shockwave); gl.uniform3fv(uBalmer, BALMER_COLS[balmerIdx]); gl.uniform2f(uRes, heroCanvas.width, heroCanvas.height);
+            gl.drawArrays(gl.POINTS, 0, NUM_PTS);
+          }
+
+          // B. Manifesto Scrub + Wireframe
+          const mr = mZone.getBoundingClientRect();
+          const mProg = Math.min(1, Math.max(0, -mr.top / Math.max(1, mr.height - window.innerHeight)));
+          const litN = !motionEnabled ? mWordEls.length : Math.floor(mProg * (mWordEls.length + 2));
+          mWordEls.forEach((w, i) => w.classList.toggle('lit', i < litN));
+          mBarFill.style.transform = 'scaleX(' + mProg + ')';
+          mPctEl.textContent = String(Math.round(mProg * 100)).padStart(2, '0') + '%';
+
+          if (mWireCanvas.width !== 400) { mWireCanvas.width = 400; mWireCanvas.height = 400; }
+          mWireCtx.clearRect(0, 0, 400, 400); mWireCtx.strokeStyle = '#C96442'; mWireCtx.lineWidth = 1;
+          const wRot = time * 0.4 + mProg * 2.5;
+          const cV = [[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]];
+          const cE = [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
+          const pW = cV.map(([x, y, z]) => {
+            const x1 = x * Math.cos(wRot) - z * Math.sin(wRot), z1 = x * Math.sin(wRot) + z * Math.cos(wRot);
+            const y2 = y * Math.cos(wRot * 0.7) - z1 * Math.sin(wRot * 0.7), z2 = y * Math.sin(wRot * 0.7) + z1 * Math.cos(wRot * 0.7);
+            const s = 320 / (4.2 + z2); return [200 + x1 * s, 200 + y2 * s];
+          });
+          cE.forEach(([a, b]) => { mWireCtx.beginPath(); mWireCtx.moveTo(pW[a][0], pW[a][1]); mWireCtx.lineTo(pW[b][0], pW[b][1]); mWireCtx.stroke(); });
+
+          // C. 3D PES Topography
+          const pw = pesCanvas.clientWidth, ph = pesCanvas.clientHeight;
+          if (pesCanvas.width !== pw || pesCanvas.height !== ph) { pesCanvas.width = pw; pesCanvas.height = ph; }
+          pesCtx.clearRect(0, 0, pw, ph);
+          pesBarrierCur += (pesBarrierTarget - pesBarrierCur) * 0.08;
+          if (motionEnabled && !pesDrag) pesYaw += 0.0022;
+          if (motionEnabled) pesPacketT = (pesPacketT + 0.009) % 1;
+          const cosY = Math.cos(pesYaw), sinY = Math.sin(pesYaw), cosP = Math.cos(pesPitch), sinP = Math.sin(pesPitch), sc = Math.min(pw, ph) * 0.32;
+          function projPES(x, y, z) {
+            const x1 = x * cosY - z * sinY, z1 = x * sinY + z * cosY;
+            const y2 = y * cosP - z1 * sinP, z2 = y * sinP + z1 * cosP;
+            const k = 4.2 / (4.8 + z2); return { x: pw / 2 + x1 * sc * k, y: ph * 0.56 - y2 * sc * k };
+          }
+          for (let iz = 0; iz <= 18; iz++) {
+            const z = (iz / 18 - 0.5) * 3.0;
+            pesCtx.beginPath();
+            for (let ix = 0; ix <= 18; ix++) {
+              const x = (ix / 18 - 0.5) * 3.2, pt = projPES(x, pesHeight(x, z, pesBarrierCur), z);
+              if (ix === 0) pesCtx.moveTo(pt.x, pt.y); else pesCtx.lineTo(pt.x, pt.y);
+            }
+            pesCtx.strokeStyle = 'rgba(255,255,255,0.12)'; pesCtx.lineWidth = 1; pesCtx.stroke();
+          }
+          const rxC = -1.5 + pesPacketT * 3.0, pPack = projPES(rxC, pesHeight(rxC, 0, pesBarrierCur) + 0.08, 0);
+          pesCtx.fillStyle = pesCatalyzed ? '#3DD68C' : '#E05A32';
+          pesCtx.beginPath(); pesCtx.arc(pPack.x, pPack.y, 7, 0, Math.PI * 2); pesCtx.fill();
+
+          // D. 5 Live Unit Labs
+          const lw = labCanvas.clientWidth, lh = labCanvas.clientHeight;
+          if (labCanvas.width !== lw || labCanvas.height !== lh) { labCanvas.width = lw; labCanvas.height = lh; }
+          labCtx.clearRect(0, 0, lw, lh);
+          const lcx = lw / 2, lcy = lh / 2;
+          if (activeUnit === 0) {
+            for (let r = 20; r <= 125; r += 34) { labCtx.strokeStyle = (r === 54 || r === 88) ? 'rgba(224,90,50,0.45)' : 'rgba(61,214,140,0.35)'; labCtx.lineWidth = 2; labCtx.beginPath(); labCtx.arc(lcx, lcy, r, 0, Math.PI * 2); labCtx.stroke(); }
+            labCtx.strokeStyle = '#FFFFFF'; labCtx.setLineDash([4, 4]); labCtx.beginPath(); labCtx.arc(lcx, lcy, labState.nodeScan * Math.min(lw, lh) * 0.44, 0, Math.PI * 2); labCtx.stroke(); labCtx.setLineDash([]);
+            labCtx.fillStyle = '#E05A32'; labCtx.beginPath(); labCtx.arc(lcx, lcy, 6, 0, Math.PI * 2); labCtx.fill();
+          } else if (activeUnit === 1) {
+            const cfgs = { CH4: { b: [[0,-1],[0.9,0.4],[-0.9,0.4],[0,0.6]], lp: [] }, NH3: { b: [[0.85,0.45],[-0.85,0.45],[0,0.65]], lp: [[0,-0.85]] }, H2O: { b: [[0.78,0.58],[-0.78,0.58]], lp: [[-0.55,-0.72],[0.55,-0.72]] }, SF4: { b: [[0,-0.95],[0,0.95],[0.88,0.28],[-0.88,0.28]], lp: [[0,-0.3]] }, XeF4: { b: [[0.9,0],[-0.9,0],[0,0.55],[0,-0.55]], lp: [[0,-0.95],[0,0.95]] } };
+            const cfg = cfgs[labState.vsepr], rad = Math.min(lw, lh) * 0.32;
+            cfg.lp.forEach(([x, y]) => { labCtx.fillStyle = 'rgba(224,90,50,0.22)'; labCtx.beginPath(); labCtx.ellipse(lcx + x * rad * 0.75, lcy + y * rad * 0.75, 22, 14, Math.atan2(y, x), 0, Math.PI * 2); labCtx.fill(); });
+            cfg.b.forEach(([x, y]) => { const bx = lcx + x * rad * Math.cos(time * 0.35), by = lcy + y * rad; labCtx.strokeStyle = 'rgba(255,255,255,0.65)'; labCtx.lineWidth = 3; labCtx.beginPath(); labCtx.moveTo(lcx, lcy); labCtx.lineTo(bx, by); labCtx.stroke(); labCtx.fillStyle = '#3DD68C'; labCtx.beginPath(); labCtx.arc(bx, by, 10, 0, Math.PI * 2); labCtx.fill(); });
+            labCtx.fillStyle = '#E05A32'; labCtx.beginPath(); labCtx.arc(lcx, lcy, 14, 0, Math.PI * 2); labCtx.fill();
+          } else if (activeUnit === 2) {
+            const spS = labState.tempK / 320;
+            gasPts.forEach(p => { if (motionEnabled) { p.x += p.vx * spS; p.y += p.vy * spS; if (p.x < 0.05 || p.x > 0.95) p.vx *= -1; if (p.y < 0.08 || p.y > 0.45) p.vy *= -1; } labCtx.fillStyle = spS > 1.4 ? '#E05A32' : '#3DD68C'; labCtx.beginPath(); labCtx.arc(p.x * lw, p.y * lh, 3.2, 0, Math.PI * 2); labCtx.fill(); });
+            labCtx.strokeStyle = '#E05A32'; labCtx.lineWidth = 2.5; labCtx.beginPath();
+            for (let i = 0; i <= 80; i++) { const v = i / 80, pk = 0.22 * spS, yV = Math.pow(v / pk, 2) * Math.exp(-Math.pow(v / pk, 2) * 0.9) * 1.1; const px = 24 + v * (lw - 48), py = lh - 24 - Math.min(1, yV) * (lh * 0.36); if (i === 0) labCtx.moveTo(px, py); else labCtx.lineTo(px, py); }
+            labCtx.stroke();
+          } else if (activeUnit === 3) {
+            const dm = { IE: [0.22,0.42,0.34,0.52,0.68,0.60,0.80,0.96], AR: [0.92,0.72,0.58,0.48,0.40,0.35,0.30,0.25], EN: [0.24,0.38,0.50,0.62,0.74,0.84,0.98,0.08] };
+            const els = ['Li','Be','B','C','N','O','F','Ne'], arr = dm[labState.trend], bw = (lw - 80) / 8;
+            arr.forEach((v, i) => { const h = v * (lh * 0.62), x = 40 + i * bw + 6, y = lh - 38 - h; labCtx.fillStyle = (i === 2 || i === 5) && labState.trend === 'IE' ? '#E05A32' : '#3DD68C'; labCtx.fillRect(x, y, bw - 12, h); labCtx.fillStyle = '#F5F3EE'; labCtx.font = '11px "JetBrains Mono", monospace'; labCtx.fillText(els[i], x + 4, lh - 18); });
+          } else {
+            const split = 25 + labState.deltaO * 75, isL = labState.deltaO > 0.55;
+            labCtx.fillStyle = 'hsla(' + Math.round(25 + labState.deltaO * 190) + ', 78%, 55%, 0.16)'; labCtx.beginPath(); labCtx.arc(lcx, lcy, 95, 0, Math.PI * 2); labCtx.fill();
+            const egY = lcy - split * 0.6, t2gY = lcy + split * 0.4;
+            const dL = (x, y, txt) => { labCtx.strokeStyle = '#F5F3EE'; labCtx.lineWidth = 2; labCtx.beginPath(); labCtx.moveTo(x - 18, y); labCtx.lineTo(x + 18, y); labCtx.stroke(); labCtx.fillStyle = '#E05A32'; labCtx.font = '600 16px "JetBrains Mono", monospace'; labCtx.fillText(txt, x - (txt.length > 1 ? 10 : 5), y - 7); };
+            dL(lcx - 36, egY, isL ? '' : '↑'); dL(lcx + 36, egY, isL ? '' : '↑'); dL(lcx - 62, t2gY, '↑↓'); dL(lcx, t2gY, isL ? '↑↓' : '↑'); dL(lcx + 62, t2gY, isL ? '↑↓' : '↑');
+          }
+
+          // E. 360° Ring
+          if (builderView === 'orbit') {
+            if (!orbitDragging) { orbitAng += orbitVel + (motionEnabled ? -0.09 : 0); orbitVel *= 0.94; }
+            orbitRing.style.transform = 'rotateY(' + orbitAng + 'deg)';
+          }
+
+          // F. Laser Timeline
+          const lr = laserTimeline.getBoundingClientRect();
+          const lProg = Math.min(1, Math.max(0, (window.innerHeight * 0.7 - lr.top) / (lr.height + 60)));
+          laserFill.style.transform = 'scaleY(' + lProg + ')';
+          laserSteps.forEach((st, i) => st.classList.toggle('lit', lProg >= i * 0.26 || i === 0));
+
+          // G. Reactor Burst
+          if (burstPts.length) {
+            burstCtx.clearRect(0, 0, burstCanvas.width, burstCanvas.height);
+            for (let i = burstPts.length - 1; i >= 0; i--) {
+              const pt = burstPts[i]; pt.x += pt.vx; pt.y += pt.vy; pt.life -= 0.025;
+              burstCtx.fillStyle = 'rgba(61, 214, 140, ' + pt.life + ')';
+              burstCtx.beginPath(); burstCtx.arc(pt.x, pt.y, 3.2 * pt.life, 0, Math.PI * 2); burstCtx.fill();
+              if (pt.life <= 0) burstPts.splice(i, 1);
+            }
+          }
+
+          // H. Velocity Marquee
+          if (!mPaused && motionEnabled) {
+            const boost = Math.min(8, Math.abs(scrollVel) * 0.14);
+            mX1 -= (0.75 + boost); mX2 += (0.75 + boost);
+            const h1 = mRow1.scrollWidth / 2 || 1000, h2 = mRow2.scrollWidth / 2 || 1000;
+            if (mX1 <= -h1) mX1 = 0; if (mX2 >= 0) mX2 = -h2;
+            const skew = Math.max(-5, Math.min(5, scrollVel * 0.08));
+            mRow1.style.transform = 'translate3d(' + mX1 + 'px, 0, 0) skewX(' + skew + 'deg)';
+            mRow2.style.transform = 'translate3d(' + mX2 + 'px, 0, 0) skewX(' + (-skew) + 'deg)';
+          }
+
+          // I. Footer Starfield
+          const fw = fStarCanvas.clientWidth, fh = fStarCanvas.clientHeight;
+          if (fStarCanvas.width !== fw || fStarCanvas.height !== fh) { fStarCanvas.width = fw; fStarCanvas.height = fh; }
+          fStarCtx.clearRect(0, 0, fw, fh); fStarCtx.fillStyle = 'rgba(245, 243, 238, 0.45)';
+          fStars.forEach(s => { if (motionEnabled) s.x = (s.x + s.vx + 1) % 1; fStarCtx.beginPath(); fStarCtx.arc(s.x * fw, s.y * fh, s.r, 0, Math.PI * 2); fStarCtx.fill(); });
+        }
+
+        requestAnimationFrame(masterLoop);
+      }
+
+      // Boot
+      window.addEventListener('load', () => {
+        loadStudyState();
+        updateNavCounts();
+        autoLoadRepoCards();
+        requestAnimationFrame(masterLoop);
+      });
+    })();
+  </script>
 </body>
 </html>
